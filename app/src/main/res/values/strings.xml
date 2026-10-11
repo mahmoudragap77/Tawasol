@@ -3,4 +3,10 @@
     <string name="charity_logo">Charity Logo</string>
     <string name="name">Tawasol Charity</string>
     <string name="skip">ٍSkip</string>
+    <string name="alsalam_aliekum">alsalam aliekum</string>
+    <string name="tawasol_charity">Tawasol Charity</string>
+    <string name="shoha_mansoura_egypt">Shoha - Mansoura - Egypt</string>
+    <string name="friday">Friday</string>
+    <string name="friday_donate_little_is_enough">Friday Donate , Little is Enough</string>
+    <string name="donate">Donate</string>
 </resources>

@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="charity_logo">Charity Logo</string>
+    <string name="charity_logo">لوجو الجمعية</string>
     <string name="app_name">تواصل</string>
     <string name="name">جمعية تواصل الخيرية</string>
     <string name="skip">تخطي</string>
+    <string name="alsalam_aliekum">السلام عليكم</string>
+    <string name="tawasol_charity">جمعية تواصل الخيرية</string>
+    <string name="shoha_mansoura_egypt">شها - المنصورة - مصر</string>
+    <string name="friday">صدقة الجمعة</string>
+    <string name="friday_donate_little_is_enough">اليوم الجمعة تبرع ولو بالقليل</string>
+    <string name="donate">تبرع</string>
 
 </resources>
