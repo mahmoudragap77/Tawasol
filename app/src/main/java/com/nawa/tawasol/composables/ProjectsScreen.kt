@@ -17,7 +17,7 @@ import com.nawa.tawasol.R
 fun ProjectsScreen(modifier: Modifier = Modifier.fillMaxSize(), onClick : (id :Int) -> Unit) {
 
     Box(
-        modifier = Modifier,
+        modifier = modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
         Button(
