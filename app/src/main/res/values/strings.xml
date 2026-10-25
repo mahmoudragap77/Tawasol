@@ -15,4 +15,5 @@
     <string name="Home">Home</string>
     <string name="Projects">Projects</string>
     <string name="Donate">Donate</string>
+    <string name="home_screen">Home Screen</string>
 </resources>

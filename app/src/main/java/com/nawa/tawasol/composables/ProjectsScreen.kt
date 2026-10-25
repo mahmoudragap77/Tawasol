@@ -8,22 +8,24 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import com.nawa.tawasol.R
 
 
 @Composable
-fun ProjectsScreen(id :Int ,modifier: Modifier = Modifier.fillMaxSize(), onClick : (id :Int) -> Unit) {
+fun ProjectsScreen(modifier: Modifier = Modifier.fillMaxSize(), onClick : (id :Int) -> Unit) {
 
     Box(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier,
         contentAlignment = Alignment.Center
     ) {
         Button(
-            onClick = { onClick },
-            modifier = modifier
+            onClick = { onClick(5) },
+            modifier = Modifier
         ) {
             Text(
-                text = "Projects Screen"
+                text = stringResource(R.string.Projects)
             )
         }
     }
@@ -34,5 +36,5 @@ fun ProjectsScreen(id :Int ,modifier: Modifier = Modifier.fillMaxSize(), onClick
 @Composable
 private fun ProjectsScreenPreview() {
 
-    ProjectsScreen(id = 0, onClick = {})
+    ProjectsScreen( onClick = {})
 }
