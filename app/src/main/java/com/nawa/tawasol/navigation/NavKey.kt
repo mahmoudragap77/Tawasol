@@ -1,0 +1,17 @@
+package com.nawa.tawasol.navigation
+
+import androidx.navigation3.runtime.NavKey
+import kotlinx.serialization.Serializable
+
+@Serializable
+data object HomeKey: NavKey
+
+@Serializable
+data object ProjectsKey: NavKey
+
+@Serializable
+data object DonateKey: NavKey
+
+@Serializable
+data class ProjectDetailKey(val id: Int): NavKey
+
