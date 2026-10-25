@@ -7,15 +7,15 @@ import androidx.compose.ui.tooling.preview.Preview
 
 
 @Composable
-fun ProjectDetailsScreen(modifier: Modifier = Modifier) {
+fun ProjectDetailsScreen(id: Int,modifier: Modifier = Modifier) {
 
     Text(
-        text = "Project Details"
+        text = "$id"
     )
 }
 
 @Preview
 @Composable
-private fun ProjectDetailsScreen() {
-    ProjectDetailsScreen()
+private fun ProjectDetailsScreenPreview() {
+    ProjectDetailsScreen(id = 30)
 }

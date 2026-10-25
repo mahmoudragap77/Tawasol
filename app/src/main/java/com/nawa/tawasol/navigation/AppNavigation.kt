@@ -1,9 +1,11 @@
 package com.nawa.tawasol.navigation
 
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -23,10 +25,10 @@ import com.nawa.tawasol.composables.HomeScreen
 import com.nawa.tawasol.composables.ProjectDetailsScreen
 import com.nawa.tawasol.composables.ProjectsScreen
 
-
+data class Tab(val key: NavKey, val label: String, val icon: Painter)
 @Composable
 fun AppNav(modifier: Modifier = Modifier) {
-    data class Tab(val key: NavKey, val label: String, val icon: Painter)
+
 
     val tabs = listOf(
         Tab(HomeKey, stringResource(R.string.Home), icon = painterResource(id = R.drawable.home)),
@@ -50,10 +52,10 @@ fun AppNav(modifier: Modifier = Modifier) {
                             backStack.add(tab.key)
                         },
                         icon = {
-                            tab.icon
+                            Icon(painter = tab.icon, contentDescription = tab.label)
                         },
                         label = {
-                            tab.label
+                            Text(text = tab.label)
                         }
                     )
                 }
@@ -67,8 +69,8 @@ fun AppNav(modifier: Modifier = Modifier) {
             entryProvider = entryProvider {
                 entry<HomeKey> { HomeScreen() }
                 entry<DonateKey> { DonateScreen() }
-                entry<ProjectsKey> { ProjectsScreen(id = 1, onClick = {}) }
-                entry<ProjectDetailKey> { ProjectDetailsScreen() }
+                entry<ProjectsKey> { ProjectsScreen( onClick = { backStack.add(ProjectDetailKey(it)) }) }
+                entry<ProjectDetailKey> {key-> ProjectDetailsScreen(id = key.id) }
             }
         )
     }

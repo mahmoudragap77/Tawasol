@@ -33,12 +33,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             TawasolTheme {
-
-                Scaffold(
-                    modifier = Modifier.fillMaxSize()
-                ) { innerPadding ->
-                        AppNav(modifier = Modifier.padding(innerPadding))
-                }
+                        AppNav(modifier = Modifier)
             }
         }
     }
