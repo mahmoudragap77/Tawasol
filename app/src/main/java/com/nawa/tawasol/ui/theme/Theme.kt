@@ -12,7 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
-val DarkColors = darkColorScheme(
+private val DarkColors = darkColorScheme(
     primary = AccentLime,                    // 99F222
     onPrimary = Color(0xFF152533),
     primaryContainer = Color(0xFF2F4A14),
@@ -39,7 +39,7 @@ val DarkColors = darkColorScheme(
     onErrorContainer = Color(0xFFFFDAD6),
 )
 
-val LightColors = lightColorScheme(
+private val LightColors = lightColorScheme(
     primary = Primary,                       // 152533 كحلي
     onPrimary = Color.White,
     primaryContainer = PrimaryContainer,     // E9F9CC
@@ -70,7 +70,7 @@ val LightColors = lightColorScheme(
 fun TawasolTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
