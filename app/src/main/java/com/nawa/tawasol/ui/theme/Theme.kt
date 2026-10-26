@@ -1,6 +1,5 @@
 package com.nawa.tawasol.ui.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -29,6 +28,7 @@ private val DarkColors = darkColorScheme(
     onBackground = Color(0xFFE6EDF3),
     surface = Color(0xFF152533),
     onSurface = Color(0xFFE6EDF3),
+    surfaceContainer = Color(0xFF152533),
     surfaceVariant = Color(0xFF1F3246),
     onSurfaceVariant = Color(0xFFB5C2CE),
     outline = Color(0xFF3E5063),
@@ -57,6 +57,7 @@ private val LightColors = lightColorScheme(
     surface = Surface,
     onSurface = TextPrimary,
     surfaceVariant = SurfaceVariant,
+    surfaceContainer = SurfaceSubtle,
     onSurfaceVariant = TextSecondary,
     outline = Outline,
     outlineVariant = OutlineVariant,
