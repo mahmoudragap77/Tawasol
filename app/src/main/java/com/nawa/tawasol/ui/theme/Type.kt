@@ -1,34 +1,31 @@
 package com.nawa.tawasol.ui.theme
 
 import androidx.compose.material3.Typography
-import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
+import com.nawa.tawasol.R
 
-// Set of Material typography styles to start with
+val IbmFont = FontFamily(
+    Font(R.font.ibmfont, FontWeight.Normal)
+)
+
+private val base = Typography()
+
 val Typography = Typography(
-    bodyLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 16.sp,
-        lineHeight = 24.sp,
-        letterSpacing = 0.5.sp
-    )
-    /* Other default text styles to override
-    titleLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-        letterSpacing = 0.sp
-    ),
-    labelSmall = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Medium,
-        fontSize = 11.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.5.sp
-    )
-    */
+    displayLarge = base.displayLarge.copy(fontFamily = IbmFont),
+    displayMedium = base.displayMedium.copy(fontFamily = IbmFont),
+    displaySmall = base.displaySmall.copy(fontFamily = IbmFont),
+    headlineLarge = base.headlineLarge.copy(fontFamily = IbmFont),
+    headlineMedium = base.headlineMedium.copy(fontFamily = IbmFont),
+    headlineSmall = base.headlineSmall.copy(fontFamily = IbmFont),
+    titleLarge = base.titleLarge.copy(fontFamily = IbmFont),
+    titleMedium = base.titleMedium.copy(fontFamily = IbmFont),
+    titleSmall = base.titleSmall.copy(fontFamily = IbmFont),
+    bodyLarge = base.bodyLarge.copy(fontFamily = IbmFont),
+    bodyMedium = base.bodyMedium.copy(fontFamily = IbmFont),
+    bodySmall = base.bodySmall.copy(fontFamily = IbmFont),
+    labelLarge = base.labelLarge.copy(fontFamily = IbmFont),
+    labelMedium = base.labelMedium.copy(fontFamily = IbmFont),
+    labelSmall = base.labelSmall.copy(fontFamily = IbmFont),
 )
