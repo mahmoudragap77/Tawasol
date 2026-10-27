@@ -20,10 +20,10 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.nawa.tawasol.R
-import com.nawa.tawasol.composables.DonateScreen
-import com.nawa.tawasol.composables.HomeScreen
-import com.nawa.tawasol.composables.ProjectDetailsScreen
-import com.nawa.tawasol.composables.ProjectsScreen
+import com.nawa.tawasol.screens.DonateScreen
+import com.nawa.tawasol.screens.HomeScreen
+import com.nawa.tawasol.screens.ProjectDetailsScreen
+import com.nawa.tawasol.screens.ProjectsScreen
 
 data class Tab(val key: NavKey, val label: String, val icon: Painter)
 @Composable
@@ -31,10 +31,10 @@ fun AppNav(modifier: Modifier = Modifier) {
 
 
     val tabs = listOf(
-        Tab(HomeKey, stringResource(R.string.Home), icon = painterResource(id = R.drawable.home)),
+        Tab(HomeKey, stringResource(R.string.home), icon = painterResource(id = R.drawable.home)),
         Tab(ProjectsKey,
-            stringResource(R.string.Projects), icon = painterResource(id = R.drawable.grid)),
-        Tab(DonateKey, stringResource(R.string.Donate), icon = painterResource(R.drawable.heart)),
+            stringResource(R.string.projects), icon = painterResource(id = R.drawable.grid)),
+        Tab(DonateKey, stringResource(R.string.donate), icon = painterResource(R.drawable.heart)),
     )
     val backStack = rememberNavBackStack(HomeKey)
     var selectedTab by rememberSaveable { mutableStateOf(0) }

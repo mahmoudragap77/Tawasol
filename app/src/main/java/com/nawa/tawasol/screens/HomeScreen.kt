@@ -1,4 +1,4 @@
-package com.nawa.tawasol.composables
+package com.nawa.tawasol.screens
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -21,7 +21,7 @@ fun HomeScreen(
         contentAlignment = Alignment.Center
     ) {
         Text(
-            text = stringResource(R.string.Home),
+            text = stringResource(R.string.home),
         )
     }
 
