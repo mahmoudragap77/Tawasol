@@ -9,12 +9,11 @@
     <string name="shoha_mansoura_egypt">شها - المنصورة - مصر</string>
     <string name="friday">صدقة الجمعة</string>
     <string name="friday_donate_little_is_enough">اليوم الجمعة تبرع ولو بالقليل</string>
-    <string name="donate">تبرع</string>
     <string name="season_project">مشروع موسمي</string>
     <string name="winter_blanket_for_need">بطانية الشتاء للاشر المحتاجة</string>
     <string name="Info">تدفئة الأسر المحتاجة مع دخول الشتاء</string>
-    <string name="Home">الرئيسية</string>
-    <string name="Projects">المشاريع</string>
-    <string name="Donate">تبرع</string>
+    <string name="home">الرئيسية</string>
+    <string name="projects">المشاريع</string>
+    <string name="donate">تبرع</string>
 
 </resources>
