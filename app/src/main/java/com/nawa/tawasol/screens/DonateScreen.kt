@@ -1,4 +1,4 @@
-package com.nawa.tawasol.composables
+package com.nawa.tawasol.screens
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -20,7 +20,7 @@ fun DonateScreen(modifier: Modifier = Modifier.fillMaxSize()) {
         contentAlignment = Alignment.Center
     ) {
         Text(
-            text = stringResource(R.string.Donate),
+            text = stringResource(R.string.donate),
             textAlign = TextAlign.Center,
         )
     }

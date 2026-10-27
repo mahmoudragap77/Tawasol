@@ -12,31 +12,31 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColors = darkColorScheme(
-    primary = AccentLime,                    // 99F222
-    onPrimary = Color(0xFF152533),
-    primaryContainer = Color(0xFF2F4A14),
-    onPrimaryContainer = PrimaryContainer,   // E9F9CC
-    secondary = PrimaryBorder,               // CBEA94
-    onSecondary = Color(0xFF152533),
-    secondaryContainer = Color(0xFF1F3246),
-    onSecondaryContainer = Color(0xFFE6EDF3),
-    tertiary = Color(0xFFF3C968),
-    onTertiary = Color(0xFF3F2900),
-    tertiaryContainer = Color(0xFF5A3C00),
-    onTertiaryContainer = WarningContainer,
-    background = Color(0xFF0F1A24),
-    onBackground = Color(0xFFE6EDF3),
-    surface = Color(0xFF152533),
-    onSurface = Color(0xFFE6EDF3),
-    surfaceContainer = Color(0xFF152533),
-    surfaceVariant = Color(0xFF1F3246),
-    onSurfaceVariant = Color(0xFFB5C2CE),
-    outline = Color(0xFF3E5063),
-    outlineVariant = Color(0xFF2A3C4E),
-    error = Color(0xFFFFB4AB),
-    onError = Color(0xFF5C0F0B),
-    errorContainer = Color(0xFF5C1A16),
-    onErrorContainer = Color(0xFFFFDAD6),
+    primary = PrimaryDark,                    // 99F222
+    onPrimary = OnPrimaryDark,
+    primaryContainer = PrimaryContainerDark,
+    onPrimaryContainer = OnPrimaryContainerDark,   // E9F9CC
+    secondary = SecondaryDark,               // CBEA94
+    onSecondary = OnSecondaryDark,
+    secondaryContainer = SecondaryContainerDark,
+    onSecondaryContainer = OnPrimaryContainerDark,
+    tertiary = TertiaryDark,
+    onTertiary = OnTertiaryDark,
+    tertiaryContainer = TertiaryContainerDark,
+    onTertiaryContainer = OnPrimaryContainerDark,
+    background = BackgroundDark,
+    onBackground = OnBackgroundDark,
+    surface = SurfaceDark,
+    onSurface = OnSurfaceDark,
+    surfaceContainer = SurfaceContainerDark,
+    surfaceVariant = SurfaceVariantDark,
+    onSurfaceVariant = OnSurfaceVariantDark,
+    outline = OutlineDark,
+    outlineVariant = OutlineVariantDark,
+    error = ErrorDark,
+    onError = OnErrorDark,
+    errorContainer = ErrorContainerDark,
+    onErrorContainer = OnErrorContainerDark,
 )
 
 private val LightColors = lightColorScheme(
