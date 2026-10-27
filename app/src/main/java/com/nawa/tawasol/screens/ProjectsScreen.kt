@@ -1,6 +1,5 @@
-package com.nawa.tawasol.composables
+package com.nawa.tawasol.screens
 
-import android.R.attr.text
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Button
@@ -25,7 +24,7 @@ fun ProjectsScreen(modifier: Modifier = Modifier.fillMaxSize(), onClick : (id :I
             modifier = Modifier
         ) {
             Text(
-                text = stringResource(R.string.Projects)
+                text = stringResource(R.string.projects)
             )
         }
     }
