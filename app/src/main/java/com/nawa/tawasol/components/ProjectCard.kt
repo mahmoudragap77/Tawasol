@@ -36,9 +36,10 @@ import com.nawa.tawasol.ui.theme.TawasolTheme
 fun ProjectCard(
     modifier: Modifier = Modifier,
     category: ProjectType,
-    title: String ,
+    title: String,
     description: String,
-    onClick: () -> Unit = {}
+    onClick: () -> Unit = {},
+    badge: Int
 ) {
         Card(
             modifier = Modifier
@@ -124,11 +125,10 @@ private fun ProjectCardPreview() {
     TawasolTheme {
         Box(modifier = Modifier.padding(16.dp)) {
             ProjectCard(
-                modifier = Modifier,
                 category = ProjectType.Monthly,
                 title = "كفالة شهرية",
                 description = "كفالة ماديه ومعنوية للايتام",
-                onClick = {}
+                badge = 1
             )
         }
     }

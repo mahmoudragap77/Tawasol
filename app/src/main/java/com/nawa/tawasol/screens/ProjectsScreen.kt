@@ -65,6 +65,7 @@ fun ProjectsScreen(modifier: Modifier = Modifier.fillMaxSize(), onClick : (id :I
           items(projects){project->
               ProjectCard(
                   category = project.type,
+                  badge = project.badge,
                   title = stringResource(id = project.title),
                   description = stringResource(id = project.description),
                   onClick = {onClick(project.id)}
