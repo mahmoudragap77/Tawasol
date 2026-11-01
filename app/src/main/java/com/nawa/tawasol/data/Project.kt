@@ -1,0 +1,13 @@
+package com.nawa.tawasol.data
+
+import androidx.annotation.StringRes
+
+data class Project(
+    val id: Int,
+    @StringRes val badge: Int,
+    @StringRes val title: Int,
+    @StringRes val description: Int,
+    val type: ProjectType,
+    val raised: Int? = null,   // لهدف التمويل بس
+    val goal: Int? = null,
+)

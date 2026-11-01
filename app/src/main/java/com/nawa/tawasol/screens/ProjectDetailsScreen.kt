@@ -9,9 +9,10 @@ import androidx.compose.ui.tooling.preview.Preview
 @Composable
 fun ProjectDetailsScreen(id: Int,modifier: Modifier = Modifier) {
 
-    Text(
-        text = "$id"
-    )
+
+        Text(
+            text = "${projects[id].title}"
+        )
 }
 
 @Preview
