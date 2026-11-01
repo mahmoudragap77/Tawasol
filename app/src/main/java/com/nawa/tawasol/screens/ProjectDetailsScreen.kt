@@ -8,10 +8,10 @@ import androidx.compose.ui.tooling.preview.Preview
 
 @Composable
 fun ProjectDetailsScreen(id: Int,modifier: Modifier = Modifier) {
-
+val projectDes =projects.filter { it.id == id }.map { it.description }
 
         Text(
-            text = "${projects[id].title}"
+            text = "$projectDes",
         )
 }
 

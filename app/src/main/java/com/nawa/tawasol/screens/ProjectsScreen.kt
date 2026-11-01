@@ -1,5 +1,6 @@
 package com.nawa.tawasol.screens
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
@@ -33,12 +34,12 @@ val projects = listOf(
         id = 2,
         badge = R.string.season,
         title = R.string.winter_blanket,
-        description = R.string.winter_blanket,
+        description = R.string.winter_blanket_description,
         type = ProjectType.Seasonal,
     ),
     Project(
         id = 3,
-        badge = R.string.patient_card,
+        badge = R.string.monthly,
         title = R.string.patient_card,
         description = R.string.patient_card_description,
         type = ProjectType.Monthly,
@@ -57,6 +58,7 @@ fun ProjectsScreen(modifier: Modifier = Modifier.fillMaxSize(), onClick : (id :I
 
     LazyColumn(
         modifier = Modifier,
+        verticalArrangement = Arrangement.spacedBy(12.dp),
         contentPadding = PaddingValues( horizontal = 20.dp),
 
     ) {

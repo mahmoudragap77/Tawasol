@@ -19,15 +19,13 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nawa.tawasol.data.ProjectType
@@ -42,10 +40,8 @@ fun ProjectCard(
     description: String,
     onClick: () -> Unit = {}
 ) {
-    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Card(
             modifier = Modifier
-                .padding(vertical = 12.dp)
                 .fillMaxWidth()
                 .height(124.dp)
                 .clickable(onClick = onClick),
@@ -95,7 +91,7 @@ fun ProjectCard(
                             color = MaterialTheme.colorScheme.onSurface,
                             fontSize = 22.sp
                         ),
-                        maxLines = 1
+                        overflow = TextOverflow.Ellipsis
                     )
 
                     Spacer(modifier = Modifier.height(4.dp))
@@ -106,7 +102,7 @@ fun ProjectCard(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         ,
-                        maxLines = 1
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
 
@@ -121,7 +117,6 @@ fun ProjectCard(
             }
         }
     }
-}
 
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
