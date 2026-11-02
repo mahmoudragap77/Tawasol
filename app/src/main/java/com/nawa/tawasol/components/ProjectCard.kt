@@ -1,6 +1,7 @@
 package com.nawa.tawasol.components
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -22,12 +23,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.nawa.tawasol.R
 import com.nawa.tawasol.data.ProjectType
 import com.nawa.tawasol.ui.theme.TawasolTheme
 
@@ -45,7 +48,8 @@ fun ProjectCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(124.dp)
-                .clickable(onClick = onClick),
+                .clickable(onClick = onClick)
+                ,
             shape = RoundedCornerShape(24.dp),
             colors = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.surface
@@ -54,7 +58,7 @@ fun ProjectCard(
                 width = 1.dp,
                 color = MaterialTheme.colorScheme.outlineVariant
             ),
-            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         ) {
             Row(
                 modifier = Modifier
@@ -109,11 +113,14 @@ fun ProjectCard(
 
                 Spacer(modifier = Modifier.width(16.dp))
 
-                Box(
+                Image(
+                    painter = painterResource(id = R.drawable.kafala),
+                    contentDescription = null,
                     modifier = Modifier
-                        .size(84.dp)
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(Color(0xFFDCE5EC))
+                        .size(88.dp)
+                        .clip(RoundedCornerShape(12.dp)),
+                    contentScale = ContentScale.Crop,
+                    alignment = Alignment.CenterStart
                 )
             }
         }
@@ -128,7 +135,7 @@ private fun ProjectCardPreview() {
                 category = ProjectType.Monthly,
                 title = "كفالة شهرية",
                 description = "كفالة ماديه ومعنوية للايتام",
-                badge = 1
+                badge = R.string.monthly
             )
         }
     }

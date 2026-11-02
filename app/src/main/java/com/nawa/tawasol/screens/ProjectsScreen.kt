@@ -10,67 +10,36 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.nawa.tawasol.R
 import com.nawa.tawasol.components.ProjectCard
 import com.nawa.tawasol.data.Project
-import com.nawa.tawasol.data.ProjectType
 
-val projects = listOf(
-    Project(
-        id = 0,
-        badge = R.string.monthly,
-        title = R.string.orphan_kafala,
-        description = R.string.kafala_description,
-        type = ProjectType.Monthly,
-    ),
-    Project(
-        id = 1,
-        badge = R.string.monthly,
-        title = R.string.food_bag,
-        description = R.string.food_bag_Description,
-        type = ProjectType.Monthly,
-    ),
-    Project(
-        id = 2,
-        badge = R.string.season,
-        title = R.string.winter_blanket,
-        description = R.string.winter_blanket_description,
-        type = ProjectType.Seasonal,
-    ),
-    Project(
-        id = 3,
-        badge = R.string.monthly,
-        title = R.string.patient_card,
-        description = R.string.patient_card_description,
-        type = ProjectType.Monthly,
-    ),
-    Project(
-        id = 4,
-        badge = R.string.gaol,
-        title = R.string.full_charity_hospital,
-        description = R.string.full_charity_hospital_description,
-        type = ProjectType.FundingGoal,
-    ),
-)
+
 @Composable
-fun ProjectsScreen(modifier: Modifier = Modifier.fillMaxSize(), onClick : (id :Int) -> Unit) {
+fun ProjectsScreen(
+    modifier: Modifier = Modifier.fillMaxSize(),
+    projectList: List<Project>,
+    onClick: (id: Int) -> Unit
+) {
 
 
     LazyColumn(
         modifier = Modifier,
         verticalArrangement = Arrangement.spacedBy(12.dp),
-        contentPadding = PaddingValues( horizontal = 20.dp),
+        contentPadding = PaddingValues(horizontal = 20.dp),
 
-    ) {
-          items(projects){project->
-              ProjectCard(
-                  category = project.type,
-                  badge = project.badge,
-                  title = stringResource(id = project.title),
-                  description = stringResource(id = project.description),
-                  onClick = {onClick(project.id)}
-              )
-          }
+        ) {
+        items(
+            projectList,
+            key = { projectList -> projectList.id }
+        ) { projectList ->
+            ProjectCard(
+                category = projectList.type,
+                badge = projectList.badge,
+                title = stringResource(id = projectList.title),
+                description = stringResource(id = projectList.description),
+                onClick = { onClick(projectList.id) }
+            )
+        }
     }
 
 }
@@ -79,5 +48,5 @@ fun ProjectsScreen(modifier: Modifier = Modifier.fillMaxSize(), onClick : (id :I
 @Composable
 private fun ProjectsScreenPreview() {
 
-    ProjectsScreen( onClick = {})
+    ProjectsScreen(onClick = {} , projectList = listOf())
 }
