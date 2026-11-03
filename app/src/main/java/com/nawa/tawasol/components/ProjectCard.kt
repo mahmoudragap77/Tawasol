@@ -23,8 +23,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -44,6 +46,8 @@ fun ProjectCard(
     onClick: () -> Unit = {},
     badge: Int
 ) {
+
+    val (container ,content ) = badgeColor(category)
         Card(
             modifier = Modifier
                 .fillMaxWidth()
@@ -67,22 +71,33 @@ fun ProjectCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
+                Image(
+                    painter = painterResource(id = R.drawable.kafala),
+                    contentDescription = null,
+                    modifier = Modifier
+                        .size(88.dp)
+                        .clip(RoundedCornerShape(12.dp)),
+                    contentScale = ContentScale.Crop,
+                    alignment = Alignment.CenterEnd
+                )
+
                 Column(
-                    modifier = Modifier.weight(1f),
-                    horizontalAlignment = Alignment.End
+                    modifier = Modifier.weight(1f)
+                        .padding(start = 16.dp),
+                    horizontalAlignment = Alignment.Start
                 ) {
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(50))
-                            .background(MaterialTheme.colorScheme.primaryContainer)
+                            .background(container)
                             .padding(horizontal = 12.dp, vertical = 4.dp)
                     ) {
 
                         Text(
-                            text = "$category",
+                            text = stringResource( badge),
                             style = MaterialTheme.typography.labelMedium.copy(
                                 fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer
+                                color = content
                             ),
                         )
                     }
@@ -96,7 +111,8 @@ fun ProjectCard(
                             color = MaterialTheme.colorScheme.onSurface,
                             fontSize = 22.sp
                         ),
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
+                        maxLines = 1
                     )
 
                     Spacer(modifier = Modifier.height(4.dp))
@@ -107,28 +123,31 @@ fun ProjectCard(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         ,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
+                        maxLines = 1
                     )
                 }
 
                 Spacer(modifier = Modifier.width(16.dp))
 
-                Image(
-                    painter = painterResource(id = R.drawable.kafala),
-                    contentDescription = null,
-                    modifier = Modifier
-                        .size(88.dp)
-                        .clip(RoundedCornerShape(12.dp)),
-                    contentScale = ContentScale.Crop,
-                    alignment = Alignment.CenterStart
-                )
+
             }
         }
     }
 
-@Preview(showBackground = true, showSystemUi = true)
 @Composable
-private fun ProjectCardPreview() {
+fun badgeColor(type : ProjectType) : Pair<Color,Color>{
+    val colors = MaterialTheme.colorScheme
+    return when(type){
+        ProjectType.Monthly -> colors.primaryContainer to colors.onPrimaryContainer
+        ProjectType.Seasonal ->  colors.tertiaryContainer to colors.tertiary
+        ProjectType.FundingGoal ->  colors.surfaceVariant to colors.onSurfaceVariant
+    }
+}
+
+@Preview(showBackground = true, showSystemUi = true, locale = "ar")
+@Composable
+private fun ProjectCardMonthlyPreview() {
     TawasolTheme {
         Box(modifier = Modifier.padding(16.dp)) {
             ProjectCard(
@@ -136,6 +155,20 @@ private fun ProjectCardPreview() {
                 title = "كفالة شهرية",
                 description = "كفالة ماديه ومعنوية للايتام",
                 badge = R.string.monthly
+            )
+        }
+    }
+}
+@Preview(showBackground = true, showSystemUi = true, locale = "ar")
+@Composable
+private fun ProjectCardSeasonPreview() {
+    TawasolTheme {
+        Box(modifier = Modifier.padding(16.dp)) {
+            ProjectCard(
+                category = ProjectType.Seasonal,
+                title = "كفالة شهرية",
+                description = "كفالة ماديه ومعنوية للايتام",
+                badge = R.string.season_project
             )
         }
     }

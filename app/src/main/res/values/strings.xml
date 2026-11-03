@@ -27,4 +27,5 @@
     <string name="patient_card_description">Patient Card</string>
     <string name="full_charity_hospital">Full Charity Hospital</string>
     <string name="full_charity_hospital_description">Full Charity Hospital Description</string>
+    <string name="project_not_found">Project not found</string>
 </resources>

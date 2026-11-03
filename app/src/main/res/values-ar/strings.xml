@@ -28,5 +28,6 @@
     <string name="patient_card_description">مبلغ شهري حسب حالة المريض</string>
     <string name="full_charity_hospital">مستشفى خيري متكامل</string>
     <string name="full_charity_hospital_description">مستشفى خيري متكامل</string>
+    <string name="project_not_found">لا يوجد مشروع </string>
 
 </resources>
