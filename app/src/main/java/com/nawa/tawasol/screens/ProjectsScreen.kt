@@ -16,7 +16,8 @@ import com.nawa.tawasol.data.Project
 
 @Composable
 fun ProjectsScreen(
-    modifier: Modifier = Modifier.fillMaxSize(),
+    modifier: Modifier = Modifier.fillMaxSize()
+       ,
     projectList: List<Project>,
     onClick: (id: Int) -> Unit
 ) {
@@ -25,7 +26,7 @@ fun ProjectsScreen(
     LazyColumn(
         modifier = Modifier,
         verticalArrangement = Arrangement.spacedBy(12.dp),
-        contentPadding = PaddingValues(horizontal = 20.dp),
+        contentPadding = PaddingValues(horizontal = 20.dp,vertical = 16.dp),
 
         ) {
         items(
