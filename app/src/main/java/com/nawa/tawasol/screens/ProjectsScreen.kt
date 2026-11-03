@@ -1,39 +1,53 @@
 package com.nawa.tawasol.screens
 
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Button
-import androidx.compose.material3.Text
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import com.nawa.tawasol.R
+import androidx.compose.ui.unit.dp
+import com.nawa.tawasol.components.ProjectCard
+import com.nawa.tawasol.data.Project
 
 
 @Composable
-fun ProjectsScreen(modifier: Modifier = Modifier.fillMaxSize(), onClick : (id :Int) -> Unit) {
+fun ProjectsScreen(
+    modifier: Modifier = Modifier.fillMaxSize()
+       ,
+    projectList: List<Project>,
+    onClick: (id: Int) -> Unit
+) {
 
-    Box(
-        modifier = modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ) {
-        Button(
-            onClick = { onClick(5) },
-            modifier = Modifier
+
+    LazyColumn(
+        modifier = Modifier,
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+        contentPadding = PaddingValues(horizontal = 20.dp,vertical = 16.dp),
+
         ) {
-            Text(
-                text = stringResource(R.string.projects)
+        items(
+            projectList,
+            key = { projectList -> projectList.id }
+        ) { projectList ->
+            ProjectCard(
+                category = projectList.type,
+                badge = projectList.badge,
+                title = stringResource(id = projectList.title),
+                description = stringResource(id = projectList.description),
+                onClick = { onClick(projectList.id) }
             )
         }
     }
 
 }
 
-@Preview(showSystemUi = true)
+@Preview(showSystemUi = true, locale = "ar")
 @Composable
 private fun ProjectsScreenPreview() {
 
-    ProjectsScreen( onClick = {})
+    ProjectsScreen(onClick = {} , projectList = listOf())
 }

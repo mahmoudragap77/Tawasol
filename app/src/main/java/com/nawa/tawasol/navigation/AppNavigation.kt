@@ -20,6 +20,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.nawa.tawasol.R
+import com.nawa.tawasol.data.projects
 import com.nawa.tawasol.screens.DonateScreen
 import com.nawa.tawasol.screens.HomeScreen
 import com.nawa.tawasol.screens.ProjectDetailsScreen
@@ -69,8 +70,8 @@ fun AppNav(modifier: Modifier = Modifier) {
             entryProvider = entryProvider {
                 entry<HomeKey> { HomeScreen() }
                 entry<DonateKey> { DonateScreen() }
-                entry<ProjectsKey> { ProjectsScreen( onClick = { backStack.add(ProjectDetailKey(it)) }) }
-                entry<ProjectDetailKey> {key-> ProjectDetailsScreen(id = key.id) }
+                entry<ProjectsKey> { ProjectsScreen(projectList = projects, onClick = { backStack.add(ProjectDetailKey(it)) }) }
+                entry<ProjectDetailKey> {key-> ProjectDetailsScreen(itemId = key.id, projects = projects) }
             }
         )
     }
