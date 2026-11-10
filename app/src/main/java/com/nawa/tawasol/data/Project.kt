@@ -3,15 +3,35 @@ package com.nawa.tawasol.data
 import androidx.annotation.StringRes
 import com.nawa.tawasol.R
 
+sealed class ProjectItem() {
+    data class Project(
+        val id: Int,
+        @StringRes val badge: Int,
+        @StringRes val title: Int,
+        @StringRes val description: Int,
+        val type: ProjectType,
+    ) : ProjectItem()
+
+    data class ProjectWithGoal(
+        val id: Int,
+        @StringRes val badge: Int,
+        @StringRes val title: Int,
+        val type: ProjectType,
+        val raised: Float? = 0.0f,   // لهدف التمويل بس
+        val goal: Float? = 0.0f,
+    ) : ProjectItem()
+}
+
 data class Project(
     val id: Int,
     @StringRes val badge: Int,
     @StringRes val title: Int,
     @StringRes val description: Int,
     val type: ProjectType,
-    val raised: Int? = null,   // لهدف التمويل بس
-    val goal: Int? = null,
+    val raised: Float? = 1400f,   // لهدف التمويل بس
+    val goal: Float? = 2000f,
 )
+
 val projects = listOf(
     Project(
         id = 0,

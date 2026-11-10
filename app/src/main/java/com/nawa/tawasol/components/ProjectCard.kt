@@ -101,7 +101,7 @@ fun ProjectCard(
                         )
                     }
 
-                    Spacer(modifier = Modifier.height(6.dp))
+                    Spacer(modifier = Modifier.height(4.dp))
 
                     Text(
                         text = title,
@@ -125,6 +125,7 @@ fun ProjectCard(
                         overflow = TextOverflow.Ellipsis,
                         maxLines = 1
                     )
+
                 }
 
 
