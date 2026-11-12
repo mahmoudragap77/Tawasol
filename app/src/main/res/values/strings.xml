@@ -16,11 +16,11 @@
     <string name="donate">Donate</string>
     <string name="monthly">Monthly</string>
     <string name="season">Season</string>
-    <string name="gaol">Goal</string>
+    <string name="goal">Goal</string>
     <string name="orphan_kafala">Orphan Kafala</string>
     <string name="kafala_description">Kafala Description</string>
     <string name="food_bag">Food Bag</string>
-    <string name="food_bag_Description">Food Bag Description</string>
+    <string name="food_bag_description">Food Bag Description</string>
     <string name="winter_blanket">winter blanket</string>
     <string name="winter_blanket_description">winter blanket for needs</string>
     <string name="patient_card">Patient Card</string>
@@ -28,4 +28,6 @@
     <string name="full_charity_hospital">Full Charity Hospital</string>
     <string name="full_charity_hospital_description">Full Charity Hospital Description</string>
     <string name="project_not_found">Project not found</string>
+    <string name="raised_of_goal">%1$d from %2$d EGP</string>
+    <string name="projects_list">Projects</string>
 </resources>

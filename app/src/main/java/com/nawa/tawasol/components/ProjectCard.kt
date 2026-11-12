@@ -1,5 +1,6 @@
 package com.nawa.tawasol.components
 
+import android.content.res.Configuration
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -41,19 +42,27 @@ fun ProjectCard(
     modifier: Modifier = Modifier,
     category: ProjectType,
     title: String,
-    description: String,
+    description: String ="",
+    badge: Int,
+    raised:Int? = null,
+    goal:Int?=null,
     onClick: () -> Unit = {},
-    badge: Int
 ) {
+    val progress = if (raised != null && goal != null && goal > 0) {
+        (raised.toFloat() / goal).coerceIn(0f, 1f)
+    } else {
+        0f // default to 0 if values are missing or invalid
+    }
 
-    val (container ,content ) = badgeColor(category)
-        Card(
-            modifier = Modifier
+           val (container ,content ) = badgeColor(category)
+
+         Card(
+            modifier = modifier
                 .fillMaxWidth()
-                .height(124.dp)
+                .height(120.dp)
                 .clickable(onClick = onClick)
                 ,
-            shape = RoundedCornerShape(24.dp),
+            shape = RoundedCornerShape(18.dp),
             colors = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.surface
             ),
@@ -81,7 +90,8 @@ fun ProjectCard(
                 )
 
                 Column(
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier
+                        .weight(1f)
                         .padding(start = 16.dp),
                     horizontalAlignment = Alignment.Start
                 ) {
@@ -101,30 +111,46 @@ fun ProjectCard(
                         )
                     }
 
-                    Spacer(modifier = Modifier.height(6.dp))
+
 
                     Text(
                         text = title,
                         style = MaterialTheme.typography.titleLarge.copy(
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface,
-                            fontSize = 22.sp
+                            fontSize = 16.sp
                         ),
                         overflow = TextOverflow.Ellipsis,
                         maxLines = 1
                     )
 
-                    Spacer(modifier = Modifier.height(4.dp))
+                    Spacer(modifier = Modifier.height(2.dp))
 
-                    Text(
-                        text = description,
-                        style = MaterialTheme.typography.bodyMedium.copy(
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                    if (raised !=null &&goal != null){
+                       Column(modifier = Modifier
+                           .fillMaxWidth()
+                           .padding(top = 4.dp)) {
+                           ProgressIndicator(currentProgress = progress )
+                           Text(
+                               text = stringResource(R.string.raised_of_goal, raised, goal),
+                               style = MaterialTheme.typography.bodySmall,
+                               color = MaterialTheme.colorScheme.onSurfaceVariant
+                           )
+                       }
+                    }
+                    else{
+                        Text(
+                            text = description,
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            ,
+                            overflow = TextOverflow.Ellipsis,
+                            maxLines = 1
                         )
-                        ,
-                        overflow = TextOverflow.Ellipsis,
-                        maxLines = 1
-                    )
+                    }
+
+
                 }
 
 
@@ -168,6 +194,23 @@ private fun ProjectCardSeasonPreview() {
                 title = "كفالة شهرية",
                 description = "كفالة ماديه ومعنوية للايتام",
                 badge = R.string.season_project
+            )
+        }
+    }
+}
+@Preview(showBackground = true, showSystemUi = true, locale = "ar",
+    uiMode = Configuration.UI_MODE_NIGHT_YES or Configuration.UI_MODE_TYPE_NORMAL
+)
+@Composable
+private fun ProjectCardGoalPreview() {
+    TawasolTheme {
+        Box(modifier = Modifier.padding(16.dp)) {
+            ProjectCard(
+                category = ProjectType.FundingGoal,
+                title = "مستشفي خيرية",
+                badge = R.string.goal,
+                raised = 4000,
+                goal = 8500
             )
         }
     }

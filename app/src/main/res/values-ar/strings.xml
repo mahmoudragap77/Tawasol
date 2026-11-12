@@ -17,11 +17,11 @@
     <string name="donate">تبرع</string>
     <string name="monthly">شهري</string>
     <string name="season">موسمي</string>
-    <string name="gaol">هدف تمويل</string>
+    <string name="goal">هدف تمويل</string>
     <string name="orphan_kafala">كفالة الأيتام</string>
     <string name="kafala_description">كفالة مادية ومعنوية للأيتام</string>
     <string name="food_bag">شنطة الإطعام</string>
-    <string name="food_bag_Description">أصناف متنوعة من الطعام الجاف</string>
+    <string name="food_bag_description">أصناف متنوعة من الطعام الجاف</string>
     <string name="winter_blanket">بطانية الشتاء</string>
     <string name="winter_blanket_description">تدفئة الأسر المحتاجة مع دخول الشتاء</string>
     <string name="patient_card">كارت المرضى الشهري</string>
@@ -29,5 +29,7 @@
     <string name="full_charity_hospital">مستشفى خيري متكامل</string>
     <string name="full_charity_hospital_description">مستشفى خيري متكامل</string>
     <string name="project_not_found">لا يوجد مشروع </string>
+    <string name="raised_of_goal">%1$d من %2$d ج.م</string>
+    <string name="projects_list">المشاريع</string>
 
 </resources>
