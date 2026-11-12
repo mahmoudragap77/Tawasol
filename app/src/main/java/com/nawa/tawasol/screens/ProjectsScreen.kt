@@ -11,9 +11,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.nawa.tawasol.components.ProjectCard
-import com.nawa.tawasol.components.ProjectCardWithGoal
 import com.nawa.tawasol.data.Project
-import com.nawa.tawasol.data.ProjectType
+import com.nawa.tawasol.data.projects
 
 
 @Composable
@@ -25,7 +24,7 @@ fun ProjectsScreen(
 
 
     LazyColumn(
-        modifier = Modifier,
+        modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(12.dp),
         contentPadding = PaddingValues(horizontal = 20.dp, vertical = 16.dp),
 
@@ -33,33 +32,17 @@ fun ProjectsScreen(
         items(
             projectList,
             key = { projectList -> projectList.id }
-        ) { projectList ->
-            when (projectList.type) {
-                ProjectType.Monthly -> ProjectCard(
-                    category = projectList.type,
-                    badge = projectList.badge,
-                    title = stringResource(id = projectList.title),
-                    description = stringResource(id = projectList.description),
-                    onClick = { onClick(projectList.id) }
-                )
+        ) { project ->
 
-                ProjectType.Seasonal -> ProjectCard(
-                    category = projectList.type,
-                    badge = projectList.badge,
-                    title = stringResource(id = projectList.title),
-                    description = stringResource(id = projectList.description),
-                    onClick = { onClick(projectList.id) }
-                )
-
-                ProjectType.FundingGoal -> ProjectCardWithGoal(
-                    category = projectList.type,
-                    badge = projectList.badge,
-                    title = stringResource(id = projectList.title),
-                    raised = projectList.raised,
-                    goal = projectList.goal,
-                    onClick = { onClick(projectList.id) }
-                )
-            }
+            ProjectCard(
+                category = project.type,
+                badge = project.badge,
+                title = stringResource(project.title),
+                description = stringResource(project.description),
+                raised = project.raised,
+                goal = project.goal,
+                onClick= { onClick(project.id) }
+            )
 
         }
     }
@@ -70,5 +53,5 @@ fun ProjectsScreen(
 @Composable
 private fun ProjectsScreenPreview() {
 
-    ProjectsScreen(onClick = {}, projectList = listOf())
+    ProjectsScreen(onClick = {}, projectList = projects)
 }

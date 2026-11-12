@@ -14,8 +14,8 @@ import androidx.compose.ui.unit.dp
 fun ProgressIndicator(currentProgress :Float ,modifier: Modifier = Modifier) {
 
         LinearProgressIndicator(
-            modifier = Modifier.fillMaxWidth().height(6.dp),
-            trackColor = MaterialTheme.colorScheme.background,
+            modifier = modifier.fillMaxWidth().height(6.dp),
+            trackColor = MaterialTheme.colorScheme.outlineVariant,
             color = MaterialTheme.colorScheme.primary,
             gapSize = 0.dp,
             progress = { currentProgress },
