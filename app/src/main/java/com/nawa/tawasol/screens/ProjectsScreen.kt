@@ -33,7 +33,7 @@ fun ProjectsScreen(
     Column(modifier = modifier) {
         Text(
             text = stringResource(R.string.projects_list),
-            style = MaterialTheme.typography.bodyMedium.copy(
+            style = MaterialTheme.typography.titleLarge.copy(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             ),
             fontWeight = FontWeight.Bold,
@@ -52,7 +52,7 @@ fun ProjectsScreen(
 
             items(
                 projectList,
-                key = { projectList -> projectList.id }
+                key = { it.id }
             ) { project ->
 
                 ProjectCard(

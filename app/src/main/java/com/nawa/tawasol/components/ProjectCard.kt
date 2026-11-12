@@ -48,19 +48,18 @@ fun ProjectCard(
     goal:Int?=null,
     onClick: () -> Unit = {},
 ) {
-    val progress = if (raised != null && goal != null && goal > 0f) {
+    val progress = if (raised != null && goal != null && goal > 0) {
         (raised.toFloat() / goal).coerceIn(0f, 1f)
     } else {
         0f // default to 0 if values are missing or invalid
     }
 
-     val (container ,content ) = badgeColor(category)
+           val (container ,content ) = badgeColor(category)
 
-        Card(
-            modifier = Modifier
+         Card(
+            modifier = modifier
                 .fillMaxWidth()
                 .height(120.dp)
-                .clip(RoundedCornerShape(18.dp))
                 .clickable(onClick = onClick)
                 ,
             shape = RoundedCornerShape(18.dp),
@@ -134,7 +133,7 @@ fun ProjectCard(
                            ProgressIndicator(currentProgress = progress )
                            Text(
                                text = stringResource(R.string.raised_of_goal, raised, goal),
-                               fontSize = 12.sp,
+                               style = MaterialTheme.typography.bodySmall,
                                color = MaterialTheme.colorScheme.onSurfaceVariant
                            )
                        }
