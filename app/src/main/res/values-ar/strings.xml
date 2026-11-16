@@ -31,5 +31,6 @@
     <string name="project_not_found">لا يوجد مشروع </string>
     <string name="raised_of_goal">%1$d من %2$d ج.م</string>
     <string name="projects_list">المشاريع</string>
+    <string name="project_image">Project Image</string>
 
 </resources>
