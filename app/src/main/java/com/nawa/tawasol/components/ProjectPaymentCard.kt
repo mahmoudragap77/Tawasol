@@ -97,7 +97,7 @@ fun ProjectPaymentCard(
                modifier = Modifier.fillMaxWidth()
                    .clip(RoundedCornerShape(16.dp))
                    .height(170.dp)
-                   .background(MaterialTheme.colorScheme.secondary)
+                   .background(MaterialTheme.colorScheme.primary)
                    .padding(8.dp)
 
            ){
