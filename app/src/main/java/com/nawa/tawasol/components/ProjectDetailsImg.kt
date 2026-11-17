@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -48,13 +47,11 @@ fun ProjectImage(painter : Painter ,description :String ,modifier: Modifier = Mo
                     .clip(RoundedCornerShape(24.dp))
                     .background(MaterialTheme.colorScheme.surface)
             ){
-                Icon(
-                    painter = painterResource(R.drawable.share),
-                    contentDescription = null,
-                    modifier = Modifier
-                        .size(20.dp)
+                HeaderIcon(
+                    painterResource(R.drawable.share),
+                    description = "Share"
+                ) { }
 
-                )
             }
             Box(
                 contentAlignment = Alignment.Center,
@@ -62,12 +59,11 @@ fun ProjectImage(painter : Painter ,description :String ,modifier: Modifier = Mo
                     .clip(RoundedCornerShape(24.dp))
                     .background(MaterialTheme.colorScheme.surface)
             ){
-                Icon(
-                    painter = painterResource(R.drawable.arrow_right),
-                    contentDescription = null,
-                    modifier = Modifier
-                        .size(20.dp),
-                )
+                HeaderIcon(
+                    painterResource(R.drawable.arrow_right),
+                    description = "Share"
+                ) { }
+
             }
 
 
