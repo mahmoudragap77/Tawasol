@@ -135,7 +135,7 @@ fun ProjectPaymentCard(
                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                    ) {
                        amounts.forEach { amount ->
-                           AmountChipSheet(
+                           AmountChip(
                                amount = amount,
                                selected = amount == selectedAmount,
                                onClick = { onAmountSelected(amount) },

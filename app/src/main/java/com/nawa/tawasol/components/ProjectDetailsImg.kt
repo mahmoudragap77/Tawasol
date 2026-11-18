@@ -61,7 +61,7 @@ fun ProjectImage(painter : Painter ,description :String ,modifier: Modifier = Mo
             ){
                 HeaderIcon(
                     painterResource(R.drawable.arrow_right),
-                    description = "Share"
+                    description = "Back "
                 ) { }
 
             }
