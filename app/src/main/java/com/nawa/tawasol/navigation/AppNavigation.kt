@@ -23,7 +23,7 @@ import com.nawa.tawasol.R
 import com.nawa.tawasol.data.projects
 import com.nawa.tawasol.screens.DonateScreen
 import com.nawa.tawasol.screens.HomeScreen
-import com.nawa.tawasol.screens.ProjectDetailsScreen
+import com.nawa.tawasol.screens.ProjectDetailsScreenRoute
 import com.nawa.tawasol.screens.ProjectsScreen
 
 data class Tab(val key: NavKey, val label: String, val icon: Painter)
@@ -71,7 +71,7 @@ fun AppNav(modifier: Modifier = Modifier) {
                 entry<HomeKey> { HomeScreen() }
                 entry<DonateKey> { DonateScreen() }
                 entry<ProjectsKey> { ProjectsScreen(projectList = projects, onClick = { backStack.add(ProjectDetailKey(it)) }) }
-                entry<ProjectDetailKey> {key-> ProjectDetailsScreen(itemId = key.id, projects = projects) }
+                entry<ProjectDetailKey> {key-> ProjectDetailsScreenRoute(itemId = key.id , onBackClick = { backStack.removeLastOrNull() } , onShareClick = {}) }
             }
         )
     }

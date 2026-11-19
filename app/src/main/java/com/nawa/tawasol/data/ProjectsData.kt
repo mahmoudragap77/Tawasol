@@ -2,7 +2,8 @@ package com.nawa.tawasol.data
 
 import com.nawa.tawasol.R
 
-
+val defaultAmounts = listOf(100, 200, 300, 500)
+const val DEFAULT_AMOUNT = 200
 val projects = listOf(
     Project(
         id = 0,

@@ -23,7 +23,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -160,15 +159,7 @@ fun ProjectCard(
         }
     }
 
-@Composable
-fun badgeColor(type : ProjectType) : Pair<Color,Color>{
-    val colors = MaterialTheme.colorScheme
-    return when(type){
-        ProjectType.Monthly -> colors.primaryContainer to colors.onPrimaryContainer
-        ProjectType.Seasonal ->  colors.tertiaryContainer to colors.tertiary
-        ProjectType.FundingGoal ->  colors.surfaceVariant to colors.onSurfaceVariant
-    }
-}
+
 
 @Preview(showBackground = true, showSystemUi = true, locale = "ar")
 @Composable
