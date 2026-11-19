@@ -10,7 +10,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun HeaderTexts(text: String, modifier: Modifier = Modifier) {
+fun SectionTitle(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
         style = MaterialTheme.typography.titleLarge.copy(
@@ -19,13 +19,13 @@ fun HeaderTexts(text: String, modifier: Modifier = Modifier) {
             fontSize = 22.sp
         ),
         overflow = TextOverflow.Ellipsis,
-        maxLines = 1,
+        maxLines = 2,
         modifier = modifier
     )
 }
 
 @Composable
-fun DescriptionTexts(
+fun SectionDescription(
     text: String,
     modifier: Modifier = Modifier,
     style: TextStyle = MaterialTheme.typography.titleMedium.copy(
@@ -36,7 +36,7 @@ fun DescriptionTexts(
         text = text,
         style = style,
         overflow = TextOverflow.Ellipsis,
-        maxLines = 1,
+        maxLines = 2,
         modifier = modifier
     )
 }

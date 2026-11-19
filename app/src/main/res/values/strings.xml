@@ -30,10 +30,15 @@
     <string name="project_not_found">Project not found</string>
     <string name="raised_of_goal">%1$d from %2$d EGP</string>
     <string name="projects_list">Projects</string>
-    <string name="project_image">Project Image</string>
     <string name="choose_amount">Choose amount for %1$s</string>
     <string name="amount_in_egp">Amounts in EGP, monthly</string>
     <string name="back">back</string>
     <string name="share">share</string>
     <string name="amount_stop_anytime">You can stop anytime from My donations.</string>
+    <string name="privacy_note">To protect families\' dignity, we never show beneficiaries\' names or photos, only aggregate numbers and general updates.</string>
+    <string name="registration_note">Registered under No. 2800 of 2021 · We send you a receipt after your donation is confirmed</string>
+    <string name="donate_now">Sponsor now</string>
+    <string name="save">Save</string>
+    <string name="about">about %1$s</string>
+    <string name="where_ur_donation_goes">Where Your Donation Goes</string>
 </resources>

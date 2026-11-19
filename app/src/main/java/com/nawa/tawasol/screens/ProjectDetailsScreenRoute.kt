@@ -30,10 +30,12 @@ fun ProjectDetailsScreenRoute(
         ProjectDetailsScreen(
             project = project,
             selectedAmount = selectedAmount,
-            onAmountSelected = { selectedAmount = it},
+            onAmountSelected = { selectedAmount = it },
             onBackClick = onBackClick,
             onShareClick = onShareClick,
-            modifier = modifier
+            modifier = modifier,
+            onDonateClick = {},
+            onSaveClick = {}
         )
     } else {
         Text(

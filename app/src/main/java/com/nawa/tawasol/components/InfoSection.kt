@@ -1,0 +1,33 @@
+package com.nawa.tawasol.components
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+
+@Composable
+fun InfoSection(text :String ,description :String ,modifier: Modifier = Modifier) {
+
+    Column(
+        modifier = modifier.fillMaxSize(),
+    ) {
+        SectionTitle(
+            text = text
+        )
+
+        SectionDescription(
+            text = description
+        )
+
+    }
+}
+
+@Preview(locale = "ar", showSystemUi = true)
+@Composable
+private fun InfoSectionPreview() {
+    InfoSection(
+        text ="عن الكفالة ",
+        description = "كفالة مادية ومعنوية للأيتام. نتابع حالة كل يتيم ونوصّل المبلغ لأسرته كل شهر"
+    )
+}
