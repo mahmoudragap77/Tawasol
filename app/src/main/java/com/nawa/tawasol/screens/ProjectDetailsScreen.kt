@@ -86,7 +86,7 @@ fun ProjectDetailsScreen(
                         onAmountSelected = onAmountSelected
                     )
                 InfoSection(
-                    text = stringResource(R.string.about, project.title),
+                    text = stringResource(R.string.about,stringResource(project.title)),
                     description = stringResource(project.description)
                 )
                 DonationPlaceCard(

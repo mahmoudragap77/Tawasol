@@ -39,5 +39,6 @@
     <string name="registration_note">Registered under No. 2800 of 2021 · We send you a receipt after your donation is confirmed</string>
     <string name="donate_now">Sponsor now</string>
     <string name="save">Save</string>
-    <string name="about">about %1$d</string>
+    <string name="about">about %1$s</string>
+    <string name="where_ur_donation_goes">Where Your Donation Goes</string>
 </resources>

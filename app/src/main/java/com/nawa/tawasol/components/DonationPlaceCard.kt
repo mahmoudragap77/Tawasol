@@ -14,6 +14,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.nawa.tawasol.R
@@ -25,7 +26,7 @@ import com.nawa.tawasol.data.ProjectType
 fun DonationPlaceCard(project: Project, modifier: Modifier = Modifier) {
 
     SectionTitle(
-        text = "أين يذهب تبرعك"
+        text = stringResource(R.string.where_ur_donation_goes)
     )
     Card(
         modifier = modifier
