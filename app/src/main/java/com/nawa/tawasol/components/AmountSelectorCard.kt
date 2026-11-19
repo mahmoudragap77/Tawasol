@@ -22,7 +22,7 @@ import com.nawa.tawasol.data.defaultAmounts
 
 @Composable
 fun AmountSelectorCard(
-    title: String,
+    projectTitle: String,
     subtitle: String,
     selectedAmount: Int,
     onAmountSelected: (Int) -> Unit,
@@ -38,16 +38,16 @@ fun AmountSelectorCard(
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            HeaderTexts(
+            SectionTitle(
                 text = stringResource(
                     R.string.choose_amount,
-                    title
+                    projectTitle
                 ),
             )
 
             Spacer(modifier = Modifier.height(2.dp))
 
-            DescriptionTexts(
+            SectionDescription(
                 text = subtitle,
             )
 
@@ -69,7 +69,7 @@ fun AmountSelectorCard(
             }
 
             Spacer(modifier = Modifier.height(8.dp))
-            DescriptionTexts(
+            SectionDescription(
                 text = stringResource(R.string.amount_in_egp),
                 style = MaterialTheme.typography.titleSmall.copy(
                     color = MaterialTheme.colorScheme.onSurfaceVariant

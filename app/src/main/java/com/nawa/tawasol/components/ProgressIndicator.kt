@@ -6,22 +6,29 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
 
 @Composable
-fun ProgressIndicator(currentProgress :Float ,modifier: Modifier = Modifier) {
+fun ProgressIndicator(
+    currentProgress: Float,
+    modifier: Modifier = Modifier,
+    color: Color = MaterialTheme.colorScheme.primary
+) {
 
-        LinearProgressIndicator(
-            modifier = modifier.fillMaxWidth().height(6.dp),
-            trackColor = MaterialTheme.colorScheme.outlineVariant,
-            color = MaterialTheme.colorScheme.primary,
-            gapSize = 0.dp,
-            progress = { currentProgress },
-            drawStopIndicator = {}
+    LinearProgressIndicator(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(6.dp),
+        trackColor = MaterialTheme.colorScheme.outlineVariant,
+        color = color,
+        gapSize = 0.dp,
+        progress = { currentProgress },
+        drawStopIndicator = {}
 
-        )
+    )
 }
 
 @Preview(showSystemUi = true, locale = "ar")
