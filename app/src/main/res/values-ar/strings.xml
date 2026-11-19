@@ -31,7 +31,6 @@
     <string name="project_not_found">لا يوجد مشروع </string>
     <string name="raised_of_goal">%1$d من %2$d ج.م</string>
     <string name="projects_list">المشاريع</string>
-    <string name="project_image">Project Image</string>
     <string name="choose_amount">اختر مبلغ %1$s</string>
     <string name="amount_in_egp">المبالغ بالجنيه المصري (ج.م) شهريا</string>
     <string name="back">رجوع</string>

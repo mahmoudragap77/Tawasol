@@ -41,13 +41,13 @@ fun ProjectInfoHeader(project: Project, modifier: Modifier = Modifier) {
             )
         }
 
-        HeaderTexts(
+        SectionTitle(
             text = stringResource(project.title)
         )
 
         Spacer(modifier = Modifier.height(2.dp))
 
-        DescriptionTexts(
+        SectionDescription(
             text = stringResource(project.description)
         )
 

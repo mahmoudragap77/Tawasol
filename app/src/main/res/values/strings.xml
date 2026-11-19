@@ -30,7 +30,6 @@
     <string name="project_not_found">Project not found</string>
     <string name="raised_of_goal">%1$d from %2$d EGP</string>
     <string name="projects_list">Projects</string>
-    <string name="project_image">Project Image</string>
     <string name="choose_amount">Choose amount for %1$s</string>
     <string name="amount_in_egp">Amounts in EGP, monthly</string>
     <string name="back">back</string>

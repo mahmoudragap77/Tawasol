@@ -62,7 +62,7 @@ fun ProjectDetailsScreen(
                 ProjectInfoHeader(project = project)
                 Spacer(modifier = Modifier.height(16.dp))
                 AmountSelectorCard(
-                    title = stringResource( project.title),
+                    projectTitle = stringResource( project.title),
                     subtitle = stringResource(R.string.amount_stop_anytime),
                     selectedAmount = selectedAmount,
                     onAmountSelected = onAmountSelected
