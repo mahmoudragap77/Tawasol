@@ -36,5 +36,10 @@
     <string name="back">رجوع</string>
     <string name="share">مشاركة</string>
     <string name="amount_stop_anytime">تقدر توقف الكفالة في أي وقت من تبرعاتي</string>
+    <string name="privacy_note">حفاظًا على كرامة الأسر، لا نعرض أسماء ولا صور المستفيدين، ونكتفي بأرقام مجمّعة وتحديثات عامة.</string>
+    <string name="registration_note">مشهرة برقم 2800 لسنة 2021 · نرسل لك إيصالًا بعد تأكيد التبرع</string>
+    <string name="donate_now">اكفل الآن</string>
+    <string name="save">حفظ</string>
+    <string name="about">about %1$d</string>
 
 </resources>
