@@ -71,7 +71,7 @@ fun AppNav(modifier: Modifier = Modifier) {
                 entry<HomeKey> { HomeScreen() }
                 entry<DonateKey> { DonateScreen() }
                 entry<ProjectsKey> { ProjectsScreen(projectList = projects, onClick = { backStack.add(ProjectDetailKey(it)) }) }
-                entry<ProjectDetailKey> {key-> ProjectDetailsScreenRoute(itemId = key.id) }
+                entry<ProjectDetailKey> {key-> ProjectDetailsScreenRoute(itemId = key.id , onBackClick = { backStack.removeLastOrNull() } , onShareClick = {}) }
             }
         )
     }
