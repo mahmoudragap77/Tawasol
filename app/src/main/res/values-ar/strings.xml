@@ -41,6 +41,8 @@
     <string name="donate_now">اكفل الآن</string>
     <string name="save">حفظ</string>
     <string name="about">about %1$s</string>
-    <string name="where_ur_donation_goes">أين يذهب تبرعك</string>
+    <string name="where_your_donation_goes">أين يذهب تبرعك</string>
+    <string name="for_charity">يصل للمستفيدين</string>
+    <string name="expanses_management">تشغيل واداره</string>
 
 </resources>

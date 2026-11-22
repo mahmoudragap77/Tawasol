@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
@@ -26,13 +25,12 @@ import com.nawa.tawasol.data.ProjectType
 fun DonationPlaceCard(project: Project, modifier: Modifier = Modifier) {
 
     SectionTitle(
-        text = stringResource(R.string.where_ur_donation_goes)
+        text = stringResource(R.string.where_your_donation_goes)
     )
     Card(
         modifier = modifier
             .fillMaxWidth()
-            .height(120.dp)
-            ,
+        ,
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
@@ -49,10 +47,10 @@ fun DonationPlaceCard(project: Project, modifier: Modifier = Modifier) {
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 SectionDescription(
-                    text = "يصل للمستفيدين"
+                    text = stringResource(R.string.for_charity)
                 )
                 SectionDescription(
-                    text = "%"
+                    text = "${(project.beneficiariesPercent)*100}%"
                 )
             }
             Spacer(modifier = Modifier.padding(vertical = 2.dp))
@@ -60,17 +58,17 @@ fun DonationPlaceCard(project: Project, modifier: Modifier = Modifier) {
             ProgressIndicator(
                 currentProgress = project.beneficiariesPercent,
 
-            )
+                )
             Spacer(modifier = Modifier.padding(vertical = 4.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 SectionDescription(
-                    text = "تشغيل وادارة"
+                    text = stringResource(R.string.expanses_management)
                 )
                 SectionDescription(
-                    text = "%"
+                    text = "${String.format("%.1f",(1-project.beneficiariesPercent)*100)}%"
                 )
             }
             Spacer(modifier = Modifier.padding(vertical = 2.dp))

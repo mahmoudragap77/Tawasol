@@ -1,7 +1,7 @@
 package com.nawa.tawasol.components
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
@@ -10,7 +10,7 @@ import androidx.compose.ui.tooling.preview.Preview
 fun InfoSection(text :String ,description :String ,modifier: Modifier = Modifier) {
 
     Column(
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier.fillMaxWidth(),
     ) {
         SectionTitle(
             text = text

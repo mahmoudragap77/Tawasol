@@ -1,5 +1,8 @@
 package com.nawa.tawasol.navigation
 
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -27,51 +30,69 @@ import com.nawa.tawasol.screens.ProjectDetailsScreenRoute
 import com.nawa.tawasol.screens.ProjectsScreen
 
 data class Tab(val key: NavKey, val label: String, val icon: Painter)
+
 @Composable
 fun AppNav(modifier: Modifier = Modifier) {
 
 
     val tabs = listOf(
         Tab(HomeKey, stringResource(R.string.home), icon = painterResource(id = R.drawable.home)),
-        Tab(ProjectsKey,
-            stringResource(R.string.projects), icon = painterResource(id = R.drawable.grid)),
+        Tab(
+            ProjectsKey,
+            stringResource(R.string.projects), icon = painterResource(id = R.drawable.grid)
+        ),
         Tab(DonateKey, stringResource(R.string.donate), icon = painterResource(R.drawable.heart)),
     )
     val backStack = rememberNavBackStack(HomeKey)
     var selectedTab by rememberSaveable { mutableStateOf(0) }
-
+    val currentKey = backStack.lastOrNull()
     Scaffold(
         modifier = Modifier,
         bottomBar = {
-            NavigationBar {
-                tabs.forEachIndexed { index, tab ->
-                    NavigationBarItem(
-                        selected = selectedTab == index,
-                        onClick = {
-                            selectedTab = index
-                            backStack.clear()
-                            backStack.add(tab.key)
-                        },
-                        icon = {
-                            Icon(painter = tab.icon, contentDescription = tab.label)
-                        },
-                        label = {
-                            Text(text = tab.label)
-                        }
-                    )
+            if (currentKey !is ProjectDetailKey){
+                NavigationBar {
+                    tabs.forEachIndexed { index, tab ->
+                        NavigationBarItem(
+                            selected = selectedTab == index,
+                            onClick = {
+                                selectedTab = index
+                                backStack.clear()
+                                backStack.add(tab.key)
+                            },
+                            icon = {
+                                Icon(painter = tab.icon, contentDescription = tab.label)
+                            },
+                            label = {
+                                Text(text = tab.label)
+                            }
+                        )
+                    }
                 }
             }
+
         }
     )
     { innerPadding ->
         NavDisplay(
             backStack = backStack,
             modifier = modifier.padding(innerPadding),
+            transitionSpec = { EnterTransition.None togetherWith ExitTransition.None },
+            popTransitionSpec = { EnterTransition.None togetherWith ExitTransition.None },
+            predictivePopTransitionSpec = { EnterTransition.None togetherWith ExitTransition.None },
             entryProvider = entryProvider {
                 entry<HomeKey> { HomeScreen() }
                 entry<DonateKey> { DonateScreen() }
-                entry<ProjectsKey> { ProjectsScreen(projectList = projects, onClick = { backStack.add(ProjectDetailKey(it)) }) }
-                entry<ProjectDetailKey> {key-> ProjectDetailsScreenRoute(itemId = key.id , onBackClick = { backStack.removeLastOrNull() } , onShareClick = {}) }
+                entry<ProjectsKey> {
+                    ProjectsScreen(
+                        projectList = projects,
+                        onClick = { backStack.add(ProjectDetailKey(it)) })
+                }
+                entry<ProjectDetailKey> { key ->
+                    ProjectDetailsScreenRoute(
+                        itemId = key.id,
+                        onBackClick = { backStack.removeLastOrNull() },
+                        onShareClick = {})
+                }
             }
         )
     }
