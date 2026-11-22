@@ -40,5 +40,7 @@
     <string name="donate_now">Sponsor now</string>
     <string name="save">Save</string>
     <string name="about">about %1$s</string>
-    <string name="where_ur_donation_goes">Where Your Donation Goes</string>
+    <string name="where_your_donation_goes">Where Your Donation Goes</string>
+    <string name="for_charity">For Charity</string>
+    <string name="expanses_management">Expanses And Management</string>
 </resources>
