@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import com.nawa.tawasol.R
 import com.nawa.tawasol.data.Project
 import com.nawa.tawasol.data.ProjectType
+import com.nawa.tawasol.ui.theme.TawasolTheme
 
 @Composable
 fun ProjectInfoHeader(project: Project, modifier: Modifier = Modifier) {
@@ -57,13 +58,15 @@ fun ProjectInfoHeader(project: Project, modifier: Modifier = Modifier) {
 @Preview(locale = "ar", showSystemUi = true)
 @Composable
 private fun ProjectInfoHeaderPreview() {
-    ProjectInfoHeader(
-        project =  Project(
-            id = 0,
-            badge = R.string.monthly,
-            title = R.string.orphan_kafala,
-            description = R.string.kafala_description,
-            type = ProjectType.Monthly,
+    TawasolTheme {
+        ProjectInfoHeader(
+            project = Project(
+                id = 0,
+                badge = R.string.monthly,
+                title = R.string.orphan_kafala,
+                description = R.string.kafala_description,
+                type = ProjectType.Monthly,
+            )
         )
-    )
+    }
 }

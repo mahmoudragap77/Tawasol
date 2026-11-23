@@ -17,6 +17,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.nawa.tawasol.R
+import com.nawa.tawasol.ui.theme.TawasolTheme
 
 
 @Composable
@@ -67,10 +68,13 @@ fun ProjectImage(
 @Preview(showSystemUi = true)
 @Composable
 private fun ProjectImagePreview() {
-    ProjectImage(
-        painterResource(R.drawable.kafala),
-        description = "Kafala Project",
-        onBackClick = {},
-        onShareClick = {},
-    )
+    TawasolTheme {
+        ProjectImage(
+            painterResource(R.drawable.kafala),
+            description = "Kafala Project",
+            onBackClick = {},
+            onShareClick = {},
+        )
+    }
+
 }

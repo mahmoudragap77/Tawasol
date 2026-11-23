@@ -11,7 +11,7 @@
     <string name="friday_donate_little_is_enough">اليوم الجمعة تبرع ولو بالقليل</string>
     <string name="season_project">مشروع موسمي</string>
     <string name="winter_blanket_for_need">بطانية الشتاء للاشر المحتاجة</string>
-    <string name="Info">تدفئة الأسر المحتاجة مع دخول الشتاء</string>
+    <string name="info">تدفئة الأسر المحتاجة مع دخول الشتاء</string>
     <string name="home">الرئيسية</string>
     <string name="projects">المشاريع</string>
     <string name="donate">تبرع</string>
@@ -40,9 +40,10 @@
     <string name="registration_note">مشهرة برقم 2800 لسنة 2021 · نرسل لك إيصالًا بعد تأكيد التبرع</string>
     <string name="donate_now">اكفل الآن</string>
     <string name="save">حفظ</string>
-    <string name="about">about %1$s</string>
+    <string name="about">عن %1$s</string>
     <string name="where_your_donation_goes">أين يذهب تبرعك</string>
     <string name="for_charity">يصل للمستفيدين</string>
-    <string name="expanses_management">تشغيل واداره</string>
+    <string name="expenses_management">تشغيل واداره</string>
+    <string name="percent">%1$d%%</string>
 
 </resources>

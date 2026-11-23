@@ -1,8 +1,5 @@
 package com.nawa.tawasol.navigation
 
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -49,7 +46,7 @@ fun AppNav(modifier: Modifier = Modifier) {
     Scaffold(
         modifier = Modifier,
         bottomBar = {
-            if (currentKey !is ProjectDetailKey){
+            if (currentKey !is ProjectDetailKey) {
                 NavigationBar {
                     tabs.forEachIndexed { index, tab ->
                         NavigationBarItem(
@@ -76,9 +73,6 @@ fun AppNav(modifier: Modifier = Modifier) {
         NavDisplay(
             backStack = backStack,
             modifier = modifier.padding(innerPadding),
-            transitionSpec = { EnterTransition.None togetherWith ExitTransition.None },
-            popTransitionSpec = { EnterTransition.None togetherWith ExitTransition.None },
-            predictivePopTransitionSpec = { EnterTransition.None togetherWith ExitTransition.None },
             entryProvider = entryProvider {
                 entry<HomeKey> { HomeScreen() }
                 entry<DonateKey> { DonateScreen() }
@@ -89,9 +83,11 @@ fun AppNav(modifier: Modifier = Modifier) {
                 }
                 entry<ProjectDetailKey> { key ->
                     ProjectDetailsScreenRoute(
+                        projects = projects,
                         itemId = key.id,
                         onBackClick = { backStack.removeLastOrNull() },
-                        onShareClick = {})
+                        onShareClick = {}
+                    )
                 }
             }
         )

@@ -19,18 +19,19 @@ import androidx.compose.ui.unit.dp
 import com.nawa.tawasol.R
 import com.nawa.tawasol.data.Project
 import com.nawa.tawasol.data.ProjectType
+import com.nawa.tawasol.ui.theme.TawasolTheme
+import kotlin.math.roundToInt
 
 
 @Composable
-fun DonationPlaceCard(project: Project, modifier: Modifier = Modifier) {
-
+fun DonationBreakdownCard(project: Project, modifier: Modifier = Modifier) {
+    val beneficiaries = (project.beneficiariesPercent * 100).roundToInt()
+    val operations = 100 - beneficiaries
     SectionTitle(
         text = stringResource(R.string.where_your_donation_goes)
     )
     Card(
-        modifier = modifier
-            .fillMaxWidth()
-        ,
+        modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
@@ -43,39 +44,36 @@ fun DonationPlaceCard(project: Project, modifier: Modifier = Modifier) {
                 .padding(12.dp)
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
+                modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 SectionDescription(
                     text = stringResource(R.string.for_charity)
                 )
                 SectionDescription(
-                    text = "${(project.beneficiariesPercent)*100}%"
+                    text = stringResource(R.string.percent, beneficiaries)
                 )
             }
             Spacer(modifier = Modifier.padding(vertical = 2.dp))
 
             ProgressIndicator(
-                currentProgress = project.beneficiariesPercent,
+                currentProgress = beneficiaries / 100f,
 
                 )
             Spacer(modifier = Modifier.padding(vertical = 4.dp))
             Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
+                modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 SectionDescription(
-                    text = stringResource(R.string.expanses_management)
+                    text = stringResource(R.string.expenses_management)
                 )
                 SectionDescription(
-                    text = "${String.format("%.1f",(1-project.beneficiariesPercent)*100)}%"
+                    text = stringResource(R.string.percent, operations)
                 )
             }
             Spacer(modifier = Modifier.padding(vertical = 2.dp))
 
             ProgressIndicator(
-                currentProgress = 1-project.beneficiariesPercent,
-                color = MaterialTheme.colorScheme.tertiary
+                currentProgress = operations / 100f, color = MaterialTheme.colorScheme.tertiary
             )
         }
     }
@@ -83,14 +81,16 @@ fun DonationPlaceCard(project: Project, modifier: Modifier = Modifier) {
 
 @Preview(showSystemUi = true, locale = "ar")
 @Composable
-private fun DonationPlaceCardPreview() {
-    DonationPlaceCard(
-        project =  Project(
-            id = 0,
-            badge = R.string.monthly,
-            title = R.string.orphan_kafala,
-            description = R.string.kafala_description,
-            type = ProjectType.Monthly,
-        ),
-    )
+private fun DonationBreakdownCardPreview() {
+    TawasolTheme {
+        DonationBreakdownCard(
+            project = Project(
+                id = 0,
+                badge = R.string.monthly,
+                title = R.string.orphan_kafala,
+                description = R.string.kafala_description,
+                type = ProjectType.Monthly,
+            ),
+        )
+    }
 }
