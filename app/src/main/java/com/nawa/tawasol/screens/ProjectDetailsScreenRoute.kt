@@ -24,12 +24,12 @@ import com.nawa.tawasol.ui.theme.TawasolTheme
 @Composable
 fun ProjectDetailsScreenRoute(
     itemId: Int,
-    project : List<Project>,
+    projects : List<Project>,
     onBackClick: () -> Unit,
     onShareClick: () -> Unit,
     modifier : Modifier = Modifier
 ) {
-    val project = remember(itemId,project) { project.firstOrNull { it.id == itemId } }
+    val project = remember(itemId,projects) { projects.firstOrNull { it.id == itemId } }
     var selectedAmount by rememberSaveable { mutableIntStateOf(DEFAULT_AMOUNT) }
 
     if (project != null) {
@@ -45,7 +45,7 @@ fun ProjectDetailsScreenRoute(
         )
     } else {
         Column(
-            modifier = Modifier.fillMaxSize(),
+            modifier = modifier.fillMaxSize(),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -64,7 +64,7 @@ fun ProjectDetailsScreenRoute(
 private fun ProjectDetailsScreenRoutePreview() {
     TawasolTheme {
         ProjectDetailsScreenRoute(
-            project = projects,
+            projects = projects,
             itemId = 1,
             onBackClick = {},
             onShareClick = {}

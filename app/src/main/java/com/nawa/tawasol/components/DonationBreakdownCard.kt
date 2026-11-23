@@ -24,16 +24,14 @@ import kotlin.math.roundToInt
 
 
 @Composable
-fun DonationPlaceCard(project: Project, modifier: Modifier = Modifier) {
+fun DonationBreakdownCard(project: Project, modifier: Modifier = Modifier) {
     val beneficiaries = (project.beneficiariesPercent * 100).roundToInt()
     val operations = 100 - beneficiaries
     SectionTitle(
         text = stringResource(R.string.where_your_donation_goes)
     )
     Card(
-        modifier = modifier
-            .fillMaxWidth()
-        ,
+        modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
@@ -46,8 +44,7 @@ fun DonationPlaceCard(project: Project, modifier: Modifier = Modifier) {
                 .padding(12.dp)
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
+                modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 SectionDescription(
                     text = stringResource(R.string.for_charity)
@@ -59,13 +56,12 @@ fun DonationPlaceCard(project: Project, modifier: Modifier = Modifier) {
             Spacer(modifier = Modifier.padding(vertical = 2.dp))
 
             ProgressIndicator(
-                currentProgress = beneficiaries/100f,
+                currentProgress = beneficiaries / 100f,
 
                 )
             Spacer(modifier = Modifier.padding(vertical = 4.dp))
             Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
+                modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 SectionDescription(
                     text = stringResource(R.string.expenses_management)
@@ -77,8 +73,7 @@ fun DonationPlaceCard(project: Project, modifier: Modifier = Modifier) {
             Spacer(modifier = Modifier.padding(vertical = 2.dp))
 
             ProgressIndicator(
-                currentProgress = operations/100f,
-                color = MaterialTheme.colorScheme.tertiary
+                currentProgress = operations / 100f, color = MaterialTheme.colorScheme.tertiary
             )
         }
     }
@@ -86,9 +81,9 @@ fun DonationPlaceCard(project: Project, modifier: Modifier = Modifier) {
 
 @Preview(showSystemUi = true, locale = "ar")
 @Composable
-private fun DonationPlaceCardPreview() {
+private fun DonationBreakdownCardPreview() {
     TawasolTheme {
-        DonationPlaceCard(
+        DonationBreakdownCard(
             project = Project(
                 id = 0,
                 badge = R.string.monthly,

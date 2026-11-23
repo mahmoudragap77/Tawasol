@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.dp
 import com.nawa.tawasol.R
 import com.nawa.tawasol.components.AmountSelectorCard
 import com.nawa.tawasol.components.DonateBottomBar
-import com.nawa.tawasol.components.DonationPlaceCard
+import com.nawa.tawasol.components.DonationBreakdownCard
 import com.nawa.tawasol.components.InfoSection
 import com.nawa.tawasol.components.PrivacyNoteCard
 import com.nawa.tawasol.components.ProjectImage
@@ -89,7 +89,7 @@ fun ProjectDetailsScreen(
                     text = stringResource(R.string.about, stringResource(project.title)),
                     description = stringResource(project.description)
                 )
-                DonationPlaceCard(
+                DonationBreakdownCard(
                     project = project
                 )
                 PrivacyNoteCard()

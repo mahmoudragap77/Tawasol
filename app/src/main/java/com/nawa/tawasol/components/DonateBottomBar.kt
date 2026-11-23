@@ -1,4 +1,5 @@
 package com.nawa.tawasol.components
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -61,7 +62,7 @@ fun DonateBottomBar(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Icon(
-                        painter =painterResource(R.drawable.heart) ,
+                        painter = painterResource(R.drawable.heart),
                         contentDescription = null,
                         modifier = Modifier.size(20.dp)
                     )
