@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.dp
 import com.nawa.tawasol.R
 import com.nawa.tawasol.components.AmountSelectorCard
 import com.nawa.tawasol.components.DonateBottomBar
-import com.nawa.tawasol.components.DonationPlaceCard
+import com.nawa.tawasol.components.DonationBreakdownCard
 import com.nawa.tawasol.components.InfoSection
 import com.nawa.tawasol.components.PrivacyNoteCard
 import com.nawa.tawasol.components.ProjectImage
@@ -68,7 +68,7 @@ fun ProjectDetailsScreen(
                 onShareClick = onShareClick
 
             )
-            Column (
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .offset(y = (-16).dp)
@@ -78,19 +78,19 @@ fun ProjectDetailsScreen(
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
 
-                    ProjectInfoHeader(project = project)
-                    AmountSelectorCard(
-                        projectTitle = stringResource(project.title),
-                        subtitle = stringResource(R.string.amount_stop_anytime),
-                        selectedAmount = selectedAmount,
-                        onAmountSelected = onAmountSelected
-                    )
+                ProjectInfoHeader(project = project)
+                AmountSelectorCard(
+                    projectTitle = stringResource(project.title),
+                    subtitle = stringResource(R.string.amount_stop_anytime),
+                    selectedAmount = selectedAmount,
+                    onAmountSelected = onAmountSelected
+                )
                 InfoSection(
-                    text = stringResource(R.string.about,stringResource(project.title)),
+                    text = stringResource(R.string.about, stringResource(project.title)),
                     description = stringResource(project.description)
                 )
-                DonationPlaceCard(
-                    project=project
+                DonationBreakdownCard(
+                    project = project
                 )
                 PrivacyNoteCard()
                 RegistrationNote()
@@ -100,7 +100,7 @@ fun ProjectDetailsScreen(
         }
     }
 
-        }
+}
 
 
 @Preview(showSystemUi = true, showBackground = true, locale = "ar")
