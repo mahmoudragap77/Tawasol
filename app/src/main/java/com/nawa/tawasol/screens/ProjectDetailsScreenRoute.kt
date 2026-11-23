@@ -1,5 +1,8 @@
 package com.nawa.tawasol.screens
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -7,11 +10,13 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.nawa.tawasol.R
 import com.nawa.tawasol.data.DEFAULT_AMOUNT
+import com.nawa.tawasol.data.Project
 import com.nawa.tawasol.data.projects
 import com.nawa.tawasol.ui.theme.TawasolTheme
 
@@ -19,11 +24,12 @@ import com.nawa.tawasol.ui.theme.TawasolTheme
 @Composable
 fun ProjectDetailsScreenRoute(
     itemId: Int,
+    project : List<Project>,
     onBackClick: () -> Unit,
     onShareClick: () -> Unit,
     modifier : Modifier = Modifier
 ) {
-    val project = remember(itemId) { projects.firstOrNull { it.id == itemId } }
+    val project = remember(itemId,project) { project.firstOrNull { it.id == itemId } }
     var selectedAmount by rememberSaveable { mutableIntStateOf(DEFAULT_AMOUNT) }
 
     if (project != null) {
@@ -38,9 +44,16 @@ fun ProjectDetailsScreenRoute(
             onSaveClick = {}
         )
     } else {
-        Text(
-            text =  stringResource(R.string.project_not_found)
-        )
+        Column(
+            modifier = Modifier.fillMaxSize(),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text =  stringResource(R.string.project_not_found)
+            )
+        }
+
     }
 
 
@@ -51,6 +64,7 @@ fun ProjectDetailsScreenRoute(
 private fun ProjectDetailsScreenRoutePreview() {
     TawasolTheme {
         ProjectDetailsScreenRoute(
+            project = projects,
             itemId = 1,
             onBackClick = {},
             onShareClick = {}

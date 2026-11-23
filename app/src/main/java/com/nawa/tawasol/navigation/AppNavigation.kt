@@ -49,7 +49,7 @@ fun AppNav(modifier: Modifier = Modifier) {
     Scaffold(
         modifier = Modifier,
         bottomBar = {
-            if (currentKey !is ProjectDetailKey){
+            if (currentKey !is ProjectDetailKey) {
                 NavigationBar {
                     tabs.forEachIndexed { index, tab ->
                         NavigationBarItem(
@@ -89,9 +89,11 @@ fun AppNav(modifier: Modifier = Modifier) {
                 }
                 entry<ProjectDetailKey> { key ->
                     ProjectDetailsScreenRoute(
+                        project = projects,
                         itemId = key.id,
                         onBackClick = { backStack.removeLastOrNull() },
-                        onShareClick = {})
+                        onShareClick = {}
+                    )
                 }
             }
         )

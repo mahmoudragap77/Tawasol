@@ -16,11 +16,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.nawa.tawasol.R
 import com.nawa.tawasol.components.ProjectCard
 import com.nawa.tawasol.data.Project
 import com.nawa.tawasol.data.projects
+import com.nawa.tawasol.ui.theme.TawasolTheme
 
 
 @Composable
@@ -33,12 +33,11 @@ fun ProjectsScreen(
     Column(modifier = modifier) {
         Text(
             text = stringResource(R.string.projects_list),
-            style = MaterialTheme.typography.titleLarge.copy(
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = MaterialTheme.typography.headlineSmall.copy(
+                color = MaterialTheme.colorScheme.onSurface
             ),
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Start ,
-            fontSize = 32.sp,
             modifier = Modifier.padding(horizontal = 20.dp)
         )
 
@@ -74,6 +73,7 @@ fun ProjectsScreen(
 @Preview(showSystemUi = true, locale = "ar")
 @Composable
 private fun ProjectsScreenPreview() {
-
-    ProjectsScreen(onClick = {}, projectList = projects)
+    TawasolTheme {
+        ProjectsScreen(onClick = {}, projectList = projects)
+    }
 }

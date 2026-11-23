@@ -68,7 +68,7 @@ fun ProjectDetailsScreen(
                 onShareClick = onShareClick
 
             )
-            Column (
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .offset(y = (-16).dp)
@@ -78,19 +78,19 @@ fun ProjectDetailsScreen(
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
 
-                    ProjectInfoHeader(project = project)
-                    AmountSelectorCard(
-                        projectTitle = stringResource(project.title),
-                        subtitle = stringResource(R.string.amount_stop_anytime),
-                        selectedAmount = selectedAmount,
-                        onAmountSelected = onAmountSelected
-                    )
+                ProjectInfoHeader(project = project)
+                AmountSelectorCard(
+                    projectTitle = stringResource(project.title),
+                    subtitle = stringResource(R.string.amount_stop_anytime),
+                    selectedAmount = selectedAmount,
+                    onAmountSelected = onAmountSelected
+                )
                 InfoSection(
-                    text = stringResource(R.string.about,stringResource(project.title)),
+                    text = stringResource(R.string.about, stringResource(project.title)),
                     description = stringResource(project.description)
                 )
                 DonationPlaceCard(
-                    project=project
+                    project = project
                 )
                 PrivacyNoteCard()
                 RegistrationNote()
@@ -100,7 +100,7 @@ fun ProjectDetailsScreen(
         }
     }
 
-        }
+}
 
 
 @Preview(showSystemUi = true, showBackground = true, locale = "ar")

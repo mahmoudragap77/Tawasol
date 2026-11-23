@@ -10,13 +10,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import com.nawa.tawasol.R
+import com.nawa.tawasol.ui.theme.TawasolTheme
 
 
 @Composable
-fun DonateScreen(modifier: Modifier = Modifier.fillMaxSize()) {
+fun DonateScreen(modifier: Modifier = Modifier) {
 
     Box(
-        modifier = Modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
         Text(
@@ -30,5 +31,7 @@ fun DonateScreen(modifier: Modifier = Modifier.fillMaxSize()) {
 @Preview(showSystemUi = true)
 @Composable
 private fun DonateScreenPreview() {
-    DonateScreen()
+    TawasolTheme {
+        DonateScreen()
+    }
 }
