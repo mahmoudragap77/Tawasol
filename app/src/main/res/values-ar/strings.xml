@@ -45,5 +45,12 @@
     <string name="for_charity">يصل للمستفيدين</string>
     <string name="expenses_management">تشغيل واداره</string>
     <string name="percent">%1$d%%</string>
+    <string name="food">Food</string>
+    <string name="health">Health</string>
+    <string name="Quran">Quran</string>
+    <string name="seasons">Seasons</string>
+    <string name="satr">Satr</string>
+    <string name="awqaf">Awqaf</string>
+    <string name="zakat_calc">Zakat Calculator</string>
 
 </resources>

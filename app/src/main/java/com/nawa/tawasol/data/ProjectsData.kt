@@ -25,6 +25,9 @@ val projects = listOf(
         title = R.string.winter_blanket,
         description = R.string.winter_blanket_description,
         type = ProjectType.Seasonal,
+        raised = 2000,
+        goal = 5000,
+        endDate = "20/01/2027"
     ),
     Project(
         id = 3,
