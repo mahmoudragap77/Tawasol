@@ -41,10 +41,10 @@ fun ProjectCard(
     modifier: Modifier = Modifier,
     category: ProjectType,
     title: String,
-    description: String ="",
+    description: String = "",
     badge: Int,
-    raised:Int? = null,
-    goal:Int?=null,
+    raised: Int? = null,
+    goal: Int? = null,
     onClick: () -> Unit = {},
 ) {
     val progress = if (raised != null && goal != null && goal > 0) {
@@ -53,112 +53,108 @@ fun ProjectCard(
         0f // default to 0 if values are missing or invalid
     }
 
-           val (container ,content ) = badgeColor(category)
+    val (container, content) = badgeColor(category)
 
-         Card(
-            modifier = modifier
+    Card(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(120.dp)
+            .clickable(onClick = onClick),
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface
+        ),
+        border = BorderStroke(
+            width = 1.dp,
+            color = MaterialTheme.colorScheme.outlineVariant
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+    ) {
+        Row(
+            modifier = Modifier
                 .fillMaxWidth()
-                .height(120.dp)
-                .clickable(onClick = onClick)
-                ,
-            shape = RoundedCornerShape(18.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surface
-            ),
-            border = BorderStroke(
-                width = 1.dp,
-                color = MaterialTheme.colorScheme.outlineVariant
-            ),
-            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Row(
+            Image(
+                painter = painterResource(id = R.drawable.kafala),
+                contentDescription = null,
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
+                    .size(88.dp)
+                    .clip(RoundedCornerShape(12.dp)),
+                contentScale = ContentScale.Crop,
+                alignment = Alignment.CenterEnd
+            )
+
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(start = 16.dp),
+                horizontalAlignment = Alignment.Start
             ) {
-                Image(
-                    painter = painterResource(id = R.drawable.kafala),
-                    contentDescription = null,
+                Box(
                     modifier = Modifier
-                        .size(88.dp)
-                        .clip(RoundedCornerShape(12.dp)),
-                    contentScale = ContentScale.Crop,
-                    alignment = Alignment.CenterEnd
-                )
-
-                Column(
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(start = 16.dp),
-                    horizontalAlignment = Alignment.Start
+                        .clip(RoundedCornerShape(50))
+                        .background(container)
+                        .padding(horizontal = 12.dp, vertical = 4.dp)
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(50))
-                            .background(container)
-                            .padding(horizontal = 12.dp, vertical = 4.dp)
-                    ) {
-
-                        Text(
-                            text = stringResource( badge),
-                            style = MaterialTheme.typography.labelMedium.copy(
-                                fontWeight = FontWeight.Bold,
-                                color = content
-                            ),
-                        )
-                    }
-
-
 
                     Text(
-                        text = title,
-                        style = MaterialTheme.typography.titleLarge.copy(
+                        text = stringResource(badge),
+                        style = MaterialTheme.typography.labelMedium.copy(
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            fontSize = 16.sp
+                            color = content
                         ),
-                        overflow = TextOverflow.Ellipsis,
-                        maxLines = 1
                     )
-
-                    Spacer(modifier = Modifier.height(2.dp))
-
-                    if (raised !=null &&goal != null){
-                       Column(modifier = Modifier
-                           .fillMaxWidth()
-                           .padding(top = 4.dp)) {
-                           ProgressIndicator(currentProgress = progress )
-                           Text(
-                               text = stringResource(R.string.raised_of_goal, raised, goal),
-                               style = MaterialTheme.typography.bodySmall,
-                               color = MaterialTheme.colorScheme.onSurfaceVariant
-                           )
-                       }
-                    }
-                    else{
-                        Text(
-                            text = description,
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                            ,
-                            overflow = TextOverflow.Ellipsis,
-                            maxLines = 1
-                        )
-                    }
-
-
                 }
 
 
 
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleLarge.copy(
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        fontSize = 16.sp
+                    ),
+                    overflow = TextOverflow.Ellipsis,
+                    maxLines = 1
+                )
+
+                Spacer(modifier = Modifier.height(2.dp))
+
+                if (raised != null && goal != null) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 4.dp)
+                    ) {
+                        ProgressIndicator(currentProgress = progress)
+                        Text(
+                            text = stringResource(R.string.raised_of_goal, raised, goal),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                } else {
+                    Text(
+                        text = description,
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        ),
+                        overflow = TextOverflow.Ellipsis,
+                        maxLines = 1
+                    )
+                }
+
 
             }
+
+
         }
     }
-
+}
 
 
 @Preview(showBackground = true, showSystemUi = true, locale = "ar")
@@ -175,6 +171,7 @@ private fun ProjectCardMonthlyPreview() {
         }
     }
 }
+
 @Preview(showBackground = true, showSystemUi = true, locale = "ar")
 @Composable
 private fun ProjectCardSeasonPreview() {
@@ -189,7 +186,9 @@ private fun ProjectCardSeasonPreview() {
         }
     }
 }
-@Preview(showBackground = true, showSystemUi = true, locale = "ar",
+
+@Preview(
+    showBackground = true, showSystemUi = true, locale = "ar",
     uiMode = Configuration.UI_MODE_NIGHT_YES or Configuration.UI_MODE_TYPE_NORMAL
 )
 @Composable

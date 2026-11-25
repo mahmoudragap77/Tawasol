@@ -33,7 +33,9 @@ fun AmountChip(
     Surface(
         selected = selected,
         onClick = onClick,
-        modifier = modifier.heightIn(min = 48.dp).semantics { role = Role.RadioButton },
+        modifier = modifier
+            .heightIn(min = 48.dp)
+            .semantics { role = Role.RadioButton },
         shape = RoundedCornerShape(14.dp),
         color = if (selected) colors.primaryContainer else colors.surface,
         border = BorderStroke(

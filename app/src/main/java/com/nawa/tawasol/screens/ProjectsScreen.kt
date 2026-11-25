@@ -37,7 +37,7 @@ fun ProjectsScreen(
                 color = MaterialTheme.colorScheme.onSurface
             ),
             fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.Start ,
+            textAlign = TextAlign.Start,
             modifier = Modifier.padding(horizontal = 20.dp)
         )
 

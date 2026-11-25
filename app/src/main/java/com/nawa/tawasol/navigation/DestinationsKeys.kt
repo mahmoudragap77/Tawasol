@@ -4,14 +4,14 @@ import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.Serializable
 
 @Serializable
-data object HomeKey: NavKey
+data object HomeKey : NavKey
 
 @Serializable
-data object ProjectsKey: NavKey
+data object ProjectsKey : NavKey
 
 @Serializable
-data object DonateKey: NavKey
+data object DonateKey : NavKey
 
 @Serializable
-data class ProjectDetailKey(val id: Int): NavKey
+data class ProjectDetailKey(val id: Int) : NavKey
 
