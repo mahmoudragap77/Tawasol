@@ -1,5 +1,6 @@
 package com.nawa.tawasol.components
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -10,7 +11,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.nawa.tawasol.R
+import com.nawa.tawasol.ui.theme.TawasolTheme
 
 @Composable
 fun HeaderIcon(
@@ -33,5 +39,18 @@ fun HeaderIcon(
                 modifier = Modifier.size(20.dp)
             )
         }
+    }
+}
+
+@Preview(showSystemUi = true)
+@Composable
+private fun HeaderIconPreview() {
+    TawasolTheme {
+        HeaderIcon(
+            painter = painterResource(R.drawable.bell),
+            description = stringResource(R.string.back),
+            onClick = {},
+            modifier = Modifier.background(MaterialTheme.colorScheme.surface)
+        )
     }
 }
