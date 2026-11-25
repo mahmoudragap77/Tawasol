@@ -26,7 +26,8 @@ fun ProjectImage(
     description: String,
     onBackClick: () -> Unit,
     onShareClick: () -> Unit,
-    modifier: Modifier = Modifier) {
+    modifier: Modifier = Modifier
+) {
 
     Box(
         modifier = modifier
@@ -56,7 +57,6 @@ fun ProjectImage(
                 description = stringResource(R.string.share),
                 onClick = onShareClick
             )
-
 
 
         }

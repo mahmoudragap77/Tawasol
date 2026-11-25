@@ -15,7 +15,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             TawasolTheme {
-                        AppNav(modifier = Modifier)
+                AppNav(modifier = Modifier)
             }
         }
     }

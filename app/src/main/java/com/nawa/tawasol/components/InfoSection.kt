@@ -8,7 +8,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.nawa.tawasol.ui.theme.TawasolTheme
 
 @Composable
-fun InfoSection(text :String ,description :String ,modifier: Modifier = Modifier) {
+fun InfoSection(text: String, description: String, modifier: Modifier = Modifier) {
 
     Column(
         modifier = modifier.fillMaxWidth(),

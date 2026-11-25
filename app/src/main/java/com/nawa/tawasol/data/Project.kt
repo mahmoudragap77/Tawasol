@@ -11,6 +11,6 @@ data class Project(
     val type: ProjectType,
     val raised: Int? = null,   // لهدف التمويل بس
     val goal: Int? = null,
-    val endDate : String ="",
+    val endDate: String? = null,
     val beneficiariesPercent: Float = 0.9f
 )
