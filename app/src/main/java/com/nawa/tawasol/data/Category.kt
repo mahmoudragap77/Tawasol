@@ -14,7 +14,7 @@ data class Category(
 val categories = listOf(
     Category(
         id = 1,
-        name = R.string.orphan_kafala,
+        name = R.string.category_kafalat,
         icon = R.drawable.heart
     ),
     Category(

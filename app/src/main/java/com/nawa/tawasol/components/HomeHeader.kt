@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -26,17 +27,17 @@ import com.nawa.tawasol.ui.theme.TawasolTheme
 @Composable
 fun HomeHeader(onNotificationClick: () -> Unit, modifier: Modifier = Modifier) {
 
-    Column {
+    Column(modifier =modifier) {
         Row(
-            modifier = modifier
+            modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 20.dp, start = 20.dp, end = 20.dp),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Image(
-                painter = painterResource(R.mipmap.ic_launcher),
+                painter = painterResource(R.drawable.logo),
                 contentDescription = stringResource(R.string.charity_logo),
-                modifier = Modifier
+                modifier = Modifier.size(44.dp).clip(CircleShape)
 
             )
             Column(
@@ -44,11 +45,11 @@ fun HomeHeader(onNotificationClick: () -> Unit, modifier: Modifier = Modifier) {
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 SectionDescription(
-                    text = stringResource(R.string.alsalam_aliekum),
+                    text = stringResource(R.string.greeting_salam),
                     style = MaterialTheme.typography.titleSmall
                 )
                 SectionDescription(
-                    text = stringResource(R.string.name),
+                    text = stringResource(R.string.charity_name),
                     style = MaterialTheme.typography.titleLarge.copy(
                         fontWeight = FontWeight.Bold
                     ),
@@ -61,7 +62,8 @@ fun HomeHeader(onNotificationClick: () -> Unit, modifier: Modifier = Modifier) {
                 onClick = onNotificationClick,
                 modifier = Modifier
                     .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.surface)
+                    .background(MaterialTheme.colorScheme.outlineVariant)
+
             )
         }
         SectionDescription(

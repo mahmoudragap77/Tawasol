@@ -2,11 +2,11 @@
 <resources>
     <string name="charity_logo">لوجو الجمعية</string>
     <string name="app_name">تواصل</string>
-    <string name="name">جمعية تواصل الخيرية</string>
+    <string name="charity_name">جمعية تواصل الخيرية</string>
     <string name="skip">تخطي</string>
-    <string name="alsalam_aliekum">السلام عليكم</string>
+    <string name="greeting_salam">السلام عليكم</string>
     <string name="tawasol_charity">جمعية تواصل الخيرية</string>
-    <string name="shoha_mansoura_egypt">شها - المنصورة - مصر</string>
+    <string name="shoha_mansoura_egypt">قرية شُها · المنصورة · مصر</string>
     <string name="friday">صدقة الجمعة</string>
     <string name="friday_donate_little_is_enough">اليوم الجمعة تبرع ولو بالقليل</string>
     <string name="season_project">مشروع موسمي</string>
