@@ -54,5 +54,7 @@
     <string name="zakat_calc">حاسبة الزكاة</string>
     <string name="category_kafalat">كفالات</string>
     <string name="notification">الاشعارات</string>
+    <string name="today_is">صدقة %1$s</string>
+    <string name="today_is_donate_with_little">اليوم %1$s، تبرع ولو بالقليل</string>
 
 </resources>

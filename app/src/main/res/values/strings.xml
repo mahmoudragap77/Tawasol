@@ -53,5 +53,7 @@
     <string name="zakat_calc">Zakat Calculator</string>
     <string name="category_kafalat">kafalat</string>
     <string name="notification">Notification</string>
+    <string name="today_is">Donation Of %1$s</string>
+    <string name="today_is_donate_with_little">Today is %1$s , Donate With Little</string>
 
 </resources>

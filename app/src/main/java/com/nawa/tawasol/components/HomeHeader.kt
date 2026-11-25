@@ -2,7 +2,6 @@ package com.nawa.tawasol.components
 
 import android.content.res.Configuration
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -27,7 +26,7 @@ import com.nawa.tawasol.ui.theme.TawasolTheme
 @Composable
 fun HomeHeader(onNotificationClick: () -> Unit, modifier: Modifier = Modifier) {
 
-    Column(modifier =modifier) {
+    Column(modifier = modifier) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -37,7 +36,9 @@ fun HomeHeader(onNotificationClick: () -> Unit, modifier: Modifier = Modifier) {
             Image(
                 painter = painterResource(R.drawable.logo),
                 contentDescription = stringResource(R.string.charity_logo),
-                modifier = Modifier.size(44.dp).clip(CircleShape)
+                modifier = Modifier
+                    .size(44.dp)
+                    .clip(CircleShape)
 
             )
             Column(
@@ -61,8 +62,6 @@ fun HomeHeader(onNotificationClick: () -> Unit, modifier: Modifier = Modifier) {
                 description = stringResource(R.string.notification),
                 onClick = onNotificationClick,
                 modifier = Modifier
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.outlineVariant)
 
             )
         }

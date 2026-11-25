@@ -1,6 +1,6 @@
 package com.nawa.tawasol.components
 
-import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -30,7 +30,8 @@ fun HeaderIcon(
         onClick = onClick,
         modifier = modifier.size(48.dp),
         shape = CircleShape,
-        color = MaterialTheme.colorScheme.surface
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
     ) {
         Box(contentAlignment = Alignment.Center) {
             Icon(
@@ -48,9 +49,8 @@ private fun HeaderIconPreview() {
     TawasolTheme {
         HeaderIcon(
             painter = painterResource(R.drawable.bell),
-            description = stringResource(R.string.back),
+            description = stringResource(R.string.notification),
             onClick = {},
-            modifier = Modifier.background(MaterialTheme.colorScheme.surface)
         )
     }
 }
