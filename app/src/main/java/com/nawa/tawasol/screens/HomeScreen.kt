@@ -33,17 +33,19 @@ fun HomeScreen(
 
     Box(
         modifier = modifier.fillMaxSize()
-            .padding(horizontal = 20.dp, vertical = 20.dp),
+
     ) {
         Column {
             HomeHeader(
-                onNotificationClick = {}
+                onNotificationClick = {},
+                modifier = Modifier.padding(20.dp)
             )
             Spacer(modifier = Modifier.height(16.dp))
             DayBanner(
                 currentDay = currentDay,
-
-                onDonateClick = {}
+    
+                onDonateClick = {},
+                modifier = Modifier.padding(horizontal = 20.dp)
             )
         }
     }
