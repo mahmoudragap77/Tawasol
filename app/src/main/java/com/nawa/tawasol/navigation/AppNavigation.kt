@@ -8,7 +8,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -41,7 +41,7 @@ fun AppNav(modifier: Modifier = Modifier) {
         Tab(DonateKey, stringResource(R.string.donate), icon = painterResource(R.drawable.heart)),
     )
     val backStack = rememberNavBackStack(HomeKey)
-    var selectedTab by rememberSaveable { mutableStateOf(0) }
+    var selectedTab by rememberSaveable { mutableIntStateOf(0) }
     val currentKey = backStack.lastOrNull()
     Scaffold(
         modifier = Modifier,
@@ -74,7 +74,7 @@ fun AppNav(modifier: Modifier = Modifier) {
             backStack = backStack,
             modifier = modifier.padding(innerPadding),
             entryProvider = entryProvider {
-                entry<HomeKey> { HomeScreen() }
+                entry<HomeKey> { HomeScreen(project = projects.random()) }
                 entry<DonateKey> { DonateScreen() }
                 entry<ProjectsKey> {
                     ProjectsScreen(
