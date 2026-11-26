@@ -3,12 +3,13 @@ package com.nawa.tawasol.components
 import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -22,29 +23,25 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.nawa.tawasol.R
 import com.nawa.tawasol.ui.theme.TawasolTheme
 
 @Composable
 fun DayBanner(currentDay: String, onDonateClick: () -> Unit, modifier: Modifier = Modifier) {
 
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(20.dp)
-            .clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.secondaryContainer)
-    ) {
 
         Row(
-            modifier = Modifier
+            modifier = modifier
                 .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+                .background(MaterialTheme.colorScheme.secondaryContainer)
                 .padding(20.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(
-                modifier = Modifier.weight(3f)
+                modifier = Modifier.weight(1f)
             ) {
                 SectionDescription(
                     text = stringResource(R.string.today_is, currentDay),
@@ -59,7 +56,8 @@ fun DayBanner(currentDay: String, onDonateClick: () -> Unit, modifier: Modifier 
                     text = stringResource(R.string.today_is_donate_with_little, currentDay),
                     style = MaterialTheme.typography.titleMedium.copy(
                         color = MaterialTheme.colorScheme.onSurface,
-                        fontWeight = FontWeight.ExtraBold
+                        fontWeight = FontWeight.ExtraBold,
+                        fontSize = 20.sp
                     )
 
                 )
@@ -68,21 +66,22 @@ fun DayBanner(currentDay: String, onDonateClick: () -> Unit, modifier: Modifier 
             Button(
                 onClick = { onDonateClick() },
                 modifier = Modifier
-                    .size(64.dp, 48.dp)
-                    .weight(1f),
-                shape = RoundedCornerShape(32.dp),
+                    .size(64.dp, 48.dp),
+                shape = CircleShape,
+                contentPadding = PaddingValues(0.dp
+                )
             ) {
                 Text(
                     text = stringResource(R.string.donate),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth(),
+
 
                     )
             }
 
-        }
+
     }
 }
 

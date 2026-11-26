@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
@@ -29,8 +28,7 @@ fun HomeHeader(onNotificationClick: () -> Unit, modifier: Modifier = Modifier) {
     Column(modifier = modifier) {
         Row(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 20.dp, start = 20.dp, end = 20.dp),
+                .fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Image(
@@ -67,7 +65,6 @@ fun HomeHeader(onNotificationClick: () -> Unit, modifier: Modifier = Modifier) {
         }
         SectionDescription(
             text = stringResource(R.string.shoha_mansoura_egypt),
-            modifier = Modifier.padding(horizontal = 20.dp)
         )
     }
 }
