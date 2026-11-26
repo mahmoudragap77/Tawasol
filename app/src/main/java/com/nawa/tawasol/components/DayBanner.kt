@@ -31,55 +31,56 @@ import com.nawa.tawasol.ui.theme.TawasolTheme
 fun DayBanner(currentDay: String, onDonateClick: () -> Unit, modifier: Modifier = Modifier) {
 
 
-        Row(
-            modifier = modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(16.dp))
-                .background(MaterialTheme.colorScheme.secondaryContainer)
-                .padding(20.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(MaterialTheme.colorScheme.secondaryContainer)
+            .padding(20.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(
+            modifier = Modifier.weight(1f)
         ) {
-            Column(
-                modifier = Modifier.weight(1f)
-            ) {
-                SectionDescription(
-                    text = stringResource(R.string.today_is, currentDay),
-                    style = MaterialTheme.typography.labelLarge.copy(
-                        color = MaterialTheme.colorScheme.onSurface,
-                        fontWeight = FontWeight.ExtraBold
-                    )
-
+            SectionDescription(
+                text = stringResource(R.string.today_is, currentDay),
+                style = MaterialTheme.typography.labelLarge.copy(
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontWeight = FontWeight.ExtraBold
                 )
 
-                SectionDescription(
-                    text = stringResource(R.string.today_is_donate_with_little, currentDay),
-                    style = MaterialTheme.typography.titleMedium.copy(
-                        color = MaterialTheme.colorScheme.onSurface,
-                        fontWeight = FontWeight.ExtraBold,
-                        fontSize = 20.sp
-                    )
+            )
+
+            SectionDescription(
+                text = stringResource(R.string.today_is_donate_with_little, currentDay),
+                style = MaterialTheme.typography.titleMedium.copy(
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontWeight = FontWeight.ExtraBold,
+                    fontSize = 20.sp
+                )
+
+            )
+        }
+
+        Button(
+            onClick = { onDonateClick() },
+            modifier = Modifier
+                .size(64.dp, 48.dp),
+            shape = CircleShape,
+            contentPadding = PaddingValues(
+                0.dp
+            )
+        ) {
+            Text(
+                text = stringResource(R.string.donate),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+
 
                 )
-            }
-
-            Button(
-                onClick = { onDonateClick() },
-                modifier = Modifier
-                    .size(64.dp, 48.dp),
-                shape = CircleShape,
-                contentPadding = PaddingValues(0.dp
-                )
-            ) {
-                Text(
-                    text = stringResource(R.string.donate),
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Center,
-
-
-                    )
-            }
+        }
 
 
     }
