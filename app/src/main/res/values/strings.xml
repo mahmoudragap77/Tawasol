@@ -55,5 +55,15 @@
     <string name="notification">Notification</string>
     <string name="today_is">Donation Of %1$s</string>
     <string name="today_is_donate_with_little">Today is %1$s , Donate With Little</string>
+    <string name="orphan_kafala_tagline">200 EGP a month can change an orphan\'s life</string>
+    <string name="winter_blanket_tagline">One Blanket is Enough for Whole Family</string>
+
+    <string name="total_amount_egp">%1$,d EGP</string>
+    <string name="of_goal_egp">From %1$,d EGP</string>
+    <string name="ramaining">Remain %1$,d EGP</string>
+    <string name="ends_on">Ends %1$s</string>
+
+    <string name="donate_now_with_amount">Donate now %1$d EGP</string>
+
 
 </resources>

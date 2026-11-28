@@ -8,14 +8,19 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.nawa.tawasol.R
 import com.nawa.tawasol.components.DayBanner
-import com.nawa.tawasol.components.FeatureProjectCard
+import com.nawa.tawasol.components.FeaturedProjectCard
 import com.nawa.tawasol.components.HomeHeader
+import com.nawa.tawasol.data.FEATURED_DEFAULT_AMOUNT
 import com.nawa.tawasol.data.Project
 import com.nawa.tawasol.data.ProjectType
 import com.nawa.tawasol.ui.theme.TawasolTheme
@@ -35,27 +40,27 @@ fun HomeScreen(
             .dayOfWeek
             .getDisplayName(TextStyle.FULL, arabicLocale)
     }
-
+    var selectedAmount by rememberSaveable { mutableIntStateOf(FEATURED_DEFAULT_AMOUNT) }
     Box(
-        modifier = modifier.fillMaxSize()
+        modifier = modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 20.dp)
 
     ) {
         Column {
             HomeHeader(
                 onNotificationClick = {},
-                modifier = Modifier.padding(20.dp)
             )
             Spacer(modifier = Modifier.height(16.dp))
             DayBanner(
                 currentDay = currentDay,
-
                 onDonateClick = {},
-                modifier = Modifier.padding(horizontal = 20.dp)
             )
             Spacer(modifier = Modifier.height(16.dp))
-            FeatureProjectCard(
+            FeaturedProjectCard(
                 project = project,
-                modifier = Modifier.padding(horizontal = 20.dp)
+                selectedAmount=selectedAmount,
+                onAmountSelected = {},
+                onDonateClick = {}
+
             )
         }
     }
