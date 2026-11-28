@@ -4,6 +4,9 @@ import com.nawa.tawasol.R
 
 val defaultAmounts = listOf(100, 200, 300, 500)
 const val DEFAULT_AMOUNT = 200
+
+val featuredAmounts = listOf(20, 50, 100, 200)
+const val FEATURED_DEFAULT_AMOUNT = 50
 val projects = listOf(
     Project(
         id = 0,

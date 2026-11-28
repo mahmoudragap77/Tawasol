@@ -56,5 +56,16 @@
     <string name="notification">الاشعارات</string>
     <string name="today_is">صدقة %1$s</string>
     <string name="today_is_donate_with_little">اليوم %1$s، تبرع ولو بالقليل</string>
+    <string name="orphan_kafala_tagline">بـ 200 ج.م شهريًا تغيّر حياة يتيم</string>
+    <string name="winter_blanket_tagline">بطانية واحدة تدفّي أسرة كاملة الشتاء ده</string>
+
+    <string name="total_amount_egp">%1$,d ج.م</string>
+    <string name="of_goal_egp">من %1$,d ج.م</string>
+    <string name="ramaining">المتبقي %1$,d ج.م</string>
+    <string name="ends_on">ينتهي %1$s</string>
+
+    <string name="donate_now_with_amount">تبرّع الآن بـ %1$d ج.م</string>
+
+
 
 </resources>
