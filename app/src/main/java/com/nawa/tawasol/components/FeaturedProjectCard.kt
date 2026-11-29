@@ -59,7 +59,7 @@ fun FeaturedProjectCard(
         ),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = modifier,
-    )  {
+    ) {
         Column {
             Box(
                 modifier = Modifier
@@ -78,66 +78,72 @@ fun FeaturedProjectCard(
                 )
             }
 
-           Column(
-               modifier = Modifier.padding(16.dp)
-           ) {
-               SectionTitle(
-                   text = stringResource(project.title)
-               )
-               SectionDescription(
-                   text = stringResource(project.description)
-               )
-               Spacer(modifier = Modifier.height(20.dp))
-               if (goal != null && raised != null) {
-                   val progress = (raised.toFloat() / goal).coerceIn(0f, 1f)
+            Column(
+                modifier = Modifier
+                    .padding(16.dp)
+                    .fillMaxWidth()
+            ) {
+                SectionTitle(
+                    text = stringResource(project.title)
+                )
+                SectionDescription(
+                    text = stringResource(project.description)
+                )
+                Spacer(modifier = Modifier.height(20.dp))
+                if (goal != null && raised != null) {
 
-                   Row(
-                       horizontalArrangement = Arrangement.SpaceBetween,
-                       modifier = Modifier.fillMaxWidth()
-                   ) {
-                       SectionTitle(
-                           text = stringResource(R.string.total_amount_egp, raised)
-                       )
-                       SectionDescription(
-                           text = stringResource(R.string.of_goal_egp, goal)
-                       )
-                   }
-                   Spacer(Modifier.height(8.dp))
-                   ProgressIndicator(
-                       currentProgress = progress
-                   )
-                   Spacer(Modifier.height(8.dp))
-                   Row(
-                       horizontalArrangement = Arrangement.SpaceBetween,
-                       modifier = Modifier.fillMaxWidth()
-                   ) {
+                    val progress = (raised.toFloat() / goal).coerceIn(0f, 1f)
 
-                       SectionDescription(
-                           text = stringResource(R.string.ramaining, (goal - raised).coerceAtLeast(0))
-                       )
-                       endDate?.let {
-                           SectionDescription(
-                               text = stringResource(R.string.ends_on, it)
-                           )
-                       }
-                   }
+                    Row(
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        SectionTitle(
+                            text = stringResource(R.string.total_amount_egp, raised)
+                        )
+                        SectionDescription(
+                            text = stringResource(R.string.of_goal_egp, goal)
+                        )
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    ProgressIndicator(
+                        currentProgress = progress
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    Row(
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
 
-               } else {
-                   project.tagline?.let {
-                       SectionTitle(
-                           text = stringResource(it),
-                           modifier = Modifier.align(Alignment.CenterHorizontally)
-                       )
-                   }
-               }
-           }
+                        SectionDescription(
+                            text = stringResource(
+                                R.string.ramaining,
+                                (goal - raised).coerceAtLeast(0)
+                            )
+                        )
+                        endDate?.let {
+                            SectionDescription(
+                                text = stringResource(R.string.ends_on, it)
+                            )
+                        }
+                    }
+
+                } else {
+                    project.tagline?.let {
+                        SectionTitle(
+                            text = stringResource(it),
+                            modifier = Modifier.align(Alignment.CenterHorizontally)
+                        )
+                    }
+                }
+            }
 
             Spacer(Modifier.height(16.dp))
 
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(16.dp )
+                    .padding(16.dp)
                     .selectableGroup(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
@@ -173,6 +179,7 @@ fun FeaturedProjectCard(
                     modifier = Modifier.size(20.dp)
                 )
             }
+            Spacer(Modifier.height(8.dp))
 
 
         }
