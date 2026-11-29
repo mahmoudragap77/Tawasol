@@ -56,4 +56,29 @@
     <string name="today_is">Donation Of %1$s</string>
     <string name="today_is_donate_with_little">Today is %1$s , Donate With Little</string>
 
+    <string name="orphan_kafala_tagline">Be an orphan\'s support… and a neighbor to the Prophet ﷺ in Paradise</string>
+    <string name="food_bank_tagline">No one sleeps hungry</string>
+    <string name="winter_blanket_tagline">A warm blanket… shields a family from winter\'s cold</string>
+
+    <string name="total_amount_egp">%1$,d EGP</string>
+    <string name="of_goal_egp">From %1$,d EGP</string>
+    <string name="ramaining">Remain %1$,d EGP</string>
+    <string name="ends_on">Ends %1$s</string>
+
+    <string name="donate_now_with_amount">Donate now %1$d EGP</string>
+
+    <string name="choose_category">Choose a cause</string>
+    <string name="our_impact">Our Impact</string>
+    <string name="impact_hundreds">Hundreds</string>
+    <string name="impact_families_monthly">Families monthly</string>
+    <string name="impact_thousands">Thousands</string>
+    <string name="impact_people_monthly">People monthly</string>
+    <string name="impact_tens">Tens</string>
+    <string name="impact_years_of_giving">Years of giving</string>
+    <string name="org_registered_title">Registered Charity</string>
+    <string name="org_registration_number">Registration No. 2800 of 2021</string>
+    <string name="org_address">Market St., Shoha, Mansoura</string>
+    <string name="contact_us">Contact us</string>
+
+
 </resources>
