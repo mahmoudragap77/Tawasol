@@ -62,7 +62,7 @@
 
     <string name="total_amount_egp">%1$,d EGP</string>
     <string name="of_goal_egp">From %1$,d EGP</string>
-    <string name="ramaining">Remain %1$,d EGP</string>
+    <string name="remaining">Remaining %1$,d EGP</string>
     <string name="ends_on">Ends %1$s</string>
 
     <string name="donate_now_with_amount">Donate now %1$d EGP</string>
