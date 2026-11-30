@@ -14,7 +14,6 @@ val projects = listOf(
         title = R.string.orphan_kafala,
         description = R.string.kafala_description,
         type = ProjectType.Monthly,
-        endDate = "20/01/2027",
         tagline = R.string.orphan_kafala_tagline
     ),
     Project(
@@ -23,7 +22,6 @@ val projects = listOf(
         title = R.string.food_bag,
         description = R.string.food_bag_description,
         type = ProjectType.Monthly,
-        endDate = "20/01/2027",
         tagline = R.string.food_bank_tagline
 
     ),

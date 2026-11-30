@@ -62,7 +62,7 @@
 
     <string name="total_amount_egp">%1$,d ج.م</string>
     <string name="of_goal_egp">من %1$,d ج.م</string>
-    <string name="ramaining">المتبقي %1$,d ج.م</string>
+    <string name="remaining">المتبقي %1$,d ج.م</string>
     <string name="ends_on">ينتهي %1$s</string>
 
     <string name="donate_now_with_amount">تبرّع الآن بـ %1$d ج.م</string>

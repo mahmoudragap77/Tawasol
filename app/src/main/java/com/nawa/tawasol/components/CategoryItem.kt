@@ -46,7 +46,7 @@ fun CategoryItem(
             modifier = Modifier
                 .size(58.dp)
                 .clip(RoundedCornerShape(18.dp))
-                .background(if (category.id == 8) colors.primaryContainer else colors.surface)
+                .background(if (selected) colors.primaryContainer else colors.surface)
                 .border(
                     width = 1.dp,
                     color = if (selected) colors.secondaryContainer else colors.outlineVariant,
