@@ -12,9 +12,10 @@ The app is Arabic-first (RTL) and supports Dark Mode.
 
 | Screen | Status | Description |
 |---|---|---|
-| Home | 🟡 In progress | Header with a notifications button, a day banner (shows today's name in Arabic + donate button), and a random featured project card |
+| Home | ✅ Done | Header (logo, greeting, location, notifications), a day banner with today's name, a random featured project card (progress, remaining amount, end date or a catchy tagline, amount chips and a donate button), a donation-categories grid (4×2), impact stats, and a registered-charity info card |
 | Projects | ✅ Done | List of all the charity's projects; each card shows the project type and a funding progress bar when it has a goal |
 | Project Details | ✅ Done | Project image with back & share buttons, donation amount selector, about section, donation breakdown, privacy & registration notes, and a bottom donate bar |
+| Donation Sheet | ⏳ Next | Bottom sheet for choosing the amount, donation type and transfer method (first `ViewModel` + `StateFlow`) |
 | Donate | ⏳ Not started | Placeholder for now |
 
 ### Project types
@@ -64,7 +65,7 @@ com.nawa.tawasol
 - [x] Bottom Navigation with Navigation 3
 - [x] Projects screen
 - [x] Project Details screen
-- [ ] Complete Home screen
+- [x] Home screen
 - [ ] Donate screen
 - [ ] Remaining screens (5-tab Bottom Navigation)
 - [ ] **Backend (Firebase):** Firestore for texts & numbers, Cloud Storage for images, Authentication + Security Rules for the admin — so the charity can add its own projects
