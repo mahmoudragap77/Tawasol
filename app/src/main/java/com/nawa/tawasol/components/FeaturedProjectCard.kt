@@ -90,7 +90,7 @@ fun FeaturedProjectCard(
                     text = stringResource(project.description)
                 )
                 Spacer(modifier = Modifier.height(20.dp))
-                if (goal != null && raised != null) {
+                if (goal != null && raised != null && goal > 0) {
 
                     val progress = (raised.toFloat() / goal).coerceIn(0f, 1f)
 
@@ -117,7 +117,7 @@ fun FeaturedProjectCard(
 
                         SectionDescription(
                             text = stringResource(
-                                R.string.ramaining,
+                                R.string.remaining,
                                 (goal - raised).coerceAtLeast(0)
                             )
                         )

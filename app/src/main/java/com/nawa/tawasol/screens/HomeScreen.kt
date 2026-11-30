@@ -2,11 +2,9 @@ package com.nawa.tawasol.screens
 
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -47,77 +45,73 @@ fun HomeScreen(
     project: Project,
     modifier: Modifier = Modifier,
 ) {
-    val arabicLocale = Locale.forLanguageTag("ar")
     val currentDay = remember {
         LocalDate.now()
             .dayOfWeek
-            .getDisplayName(TextStyle.FULL, arabicLocale)
+            .getDisplayName(TextStyle.FULL, Locale.getDefault())
     }
     var selectedAmount by rememberSaveable { mutableIntStateOf(FEATURED_DEFAULT_AMOUNT) }
-    var selectedCategoryId by rememberSaveable { mutableStateOf<Int?>(null) }
-    Box(
+    var selectedCategoryId by rememberSaveable { mutableStateOf<Int?>(8) }
+
+    Column(
         modifier = modifier
-            .fillMaxSize()
-            .padding(horizontal = 20.dp, vertical = 20.dp)
-
+            .verticalScroll(
+                rememberScrollState()
+            )
+            .padding(20.dp)
     ) {
+        HomeHeader(
+            onNotificationClick = {},
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+        DayBanner(
+            currentDay = currentDay,
+            onDonateClick = {},
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+        FeaturedProjectCard(
+            project = project,
+            selectedAmount = selectedAmount,
+            onAmountSelected = { selectedAmount = it },
+            onDonateClick = {},
+
+            )
+        Spacer(Modifier.height(8.dp))
         Column(
-            modifier = modifier.verticalScroll(rememberScrollState())
+            modifier = Modifier,
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            HomeHeader(
-                onNotificationClick = {},
+            SectionTitle(text = stringResource(R.string.choose_category))
+            CategoryGrid(
+                categories = categories,
+                selectedId = selectedCategoryId,
+                onCategoryClick = { selectedCategoryId = it.id }
             )
-            Spacer(modifier = Modifier.height(16.dp))
-            DayBanner(
-                currentDay = currentDay,
-                onDonateClick = {},
-            )
-            Spacer(modifier = Modifier.height(16.dp))
-            FeaturedProjectCard(
-                project = project,
-                selectedAmount = selectedAmount,
-                onAmountSelected = { selectedAmount = it },
-                onDonateClick = {},
+        }
 
-                )
-            Spacer(Modifier.height(8.dp))
-            Column(
-                modifier = Modifier,
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+        Column(
+            modifier = Modifier,
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            SectionTitle(text = stringResource(R.string.our_impact))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                SectionTitle(text = stringResource(R.string.choose_category))
-                CategoryGrid(
-                    categories = categories,
-                    selectedId = selectedCategoryId,
-                    onCategoryClick = { selectedCategoryId = it.id }
-                )
-            }
-
-            Column(
-                modifier = Modifier,
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                SectionTitle(text = stringResource(R.string.our_impact))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    impactStats.forEach { stat ->
-                        ImpactStatCard(stat = stat, modifier = Modifier.weight(1f))
-                    }
+                impactStats.forEach { stat ->
+                    ImpactStatCard(stat = stat, modifier = Modifier.weight(1f))
                 }
             }
-            Spacer(Modifier.height(8.dp))
-
-            OrganizationInfoCard(
-                onContactClick = {},
-                modifier = Modifier
-            )
-
-            Spacer(Modifier.height(8.dp))
         }
-    }
+        Spacer(Modifier.height(8.dp))
 
+        OrganizationInfoCard(
+            onContactClick = {},
+            modifier = Modifier
+        )
+
+        Spacer(Modifier.height(8.dp))
+    }
 }
 
 @Preview(showSystemUi = true, locale = "ar")
