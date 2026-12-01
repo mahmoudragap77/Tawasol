@@ -79,6 +79,20 @@
     <string name="org_registration_number">Registration No. 2800 of 2021</string>
     <string name="org_address">Market St., Shoha, Mansoura</string>
     <string name="contact_us">Contact us</string>
-
+    <string name="donation_one_time">One time</string>
+    <string name="donation_monthly">Monthly</string>
+    <string name="other_amount">Other amount</string>
+    <string name="payment_vodafone_cash">Vodafone Cash</string>
+    <string name="payment_we_cash">WE Cash</string>
+    <string name="payment_insta_pay">InstaPay</string>
+    <string name="donate_as_anonymous">Donate As Anonymous</string>
+    <string name="donation_sheet_title">Donate to this project</string>
+    <string name="donation_sheet_subtitle">%1$s · Amount in Egyptian pounds</string>
+    <string name="close">Close</string>
+    <string name="transfer_method">Transfer method</string>
+    <string name="transfer_to_number">Transfer to number</string>
+    <string name="copy_number">Copy number</string>
+    <string name="send_receipt">Transferred? Send the receipt</string>
+    <string name="donation_receipt_note">We confirm your donation and send you a receipt · Registration No. 2800 of 2021</string>
 
 </resources>

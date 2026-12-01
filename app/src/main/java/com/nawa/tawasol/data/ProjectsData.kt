@@ -7,6 +7,8 @@ const val DEFAULT_AMOUNT = 200
 
 val featuredAmounts = listOf(20, 50, 100, 200)
 const val FEATURED_DEFAULT_AMOUNT = 50
+
+val donationAmounts = listOf(20, 50, 100, 200, 500)
 val projects = listOf(
     Project(
         id = 0,
