@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import com.nawa.tawasol.R
 import com.nawa.tawasol.components.CategoryGrid
 import com.nawa.tawasol.components.DayBanner
+import com.nawa.tawasol.components.DonationSheetRoute
 import com.nawa.tawasol.components.FeaturedProjectCard
 import com.nawa.tawasol.components.HomeHeader
 import com.nawa.tawasol.components.ImpactStatCard
@@ -53,6 +54,7 @@ fun HomeScreen(
     var selectedAmount by rememberSaveable { mutableIntStateOf(FEATURED_DEFAULT_AMOUNT) }
     var selectedCategoryId by rememberSaveable { mutableStateOf<Int?>(8) }
 
+    var showDonationSheet by rememberSaveable { mutableStateOf(false) }
     Column(
         modifier = modifier
             .verticalScroll(
@@ -73,9 +75,15 @@ fun HomeScreen(
             project = project,
             selectedAmount = selectedAmount,
             onAmountSelected = { selectedAmount = it },
-            onDonateClick = {},
+            onDonateClick = {showDonationSheet=true},
 
             )
+        if (showDonationSheet) {
+            DonationSheetRoute(
+                projectName = stringResource(project.title),
+                onDismiss = { showDonationSheet = false }
+            )
+        }
         Spacer(Modifier.height(8.dp))
         Column(
             modifier = Modifier,
