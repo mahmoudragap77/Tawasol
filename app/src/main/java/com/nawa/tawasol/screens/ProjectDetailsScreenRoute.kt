@@ -7,6 +7,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -15,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.nawa.tawasol.R
+import com.nawa.tawasol.components.DonationSheetRoute
 import com.nawa.tawasol.data.DEFAULT_AMOUNT
 import com.nawa.tawasol.data.Project
 import com.nawa.tawasol.data.projects
@@ -31,6 +33,7 @@ fun ProjectDetailsScreenRoute(
 ) {
     val project = remember(itemId, projects) { projects.firstOrNull { it.id == itemId } }
     var selectedAmount by rememberSaveable { mutableIntStateOf(DEFAULT_AMOUNT) }
+    var showDonationSheet by rememberSaveable { mutableStateOf(false) }
 
     if (project != null) {
         ProjectDetailsScreen(
@@ -40,9 +43,15 @@ fun ProjectDetailsScreenRoute(
             onBackClick = onBackClick,
             onShareClick = onShareClick,
             modifier = modifier,
-            onDonateClick = {},
+            onDonateClick = {showDonationSheet=true},
             onSaveClick = {}
         )
+        if (showDonationSheet) {
+            DonationSheetRoute(
+                projectName = stringResource(project.title),
+                onDismiss = { showDonationSheet = false }
+            )
+        }
     } else {
         Column(
             modifier = modifier.fillMaxSize(),

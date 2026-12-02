@@ -80,5 +80,20 @@
     <string name="org_address">شارع السوق، قرية شُها، المنصورة</string>
     <string name="contact_us">تواصل معنا</string>
 
+    <string name="donation_one_time">مرة واحدة</string>
+    <string name="donation_monthly">شهرياً</string>
+    <string name="other_amount">مبلغ آخر</string>
+    <string name="payment_vodafone_cash">فودافون كاش</string>
+    <string name="payment_we_cash">كاش WE</string>
+    <string name="payment_insta_pay">انستا باي</string>
+    <string name="donate_as_anonymous">تبرع باسم مجهول</string>
+    <string name="donation_sheet_title">تبرّع لهذا المشروع</string>
+    <string name="donation_sheet_subtitle">%1$s · المبلغ بالجنيه المصري</string>
+    <string name="close">إغلاق</string>
+    <string name="transfer_method">طريقة التحويل</string>
+    <string name="transfer_to_number">حوّل إلى الرقم</string>
+    <string name="copy_number">نسخ الرقم</string>
+    <string name="send_receipt">حوّلت؟ أرسل صورة الإيصال</string>
+    <string name="donation_receipt_note">نؤكد تبرعك ونرسل لك إيصالاً · مشهرة برقم 2800 لسنة 2021</string>
 
 </resources>
