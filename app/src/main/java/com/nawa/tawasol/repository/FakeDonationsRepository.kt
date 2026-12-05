@@ -38,7 +38,7 @@ class FakeDonationsRepository : DonationsRepository {
         nextDate = "1 يناير 2027",
     )
 
-    override fun getDonation(): Flow<List<Donation>> = flowOf(donations)
+    override fun getDonations(): Flow<List<Donation>> = flowOf(donations)
 
-    override fun getActiveSponsorShip(): Flow<MonthlySponsorship?> = flowOf(sponsorship)
+    override fun getActiveSponsorship(): Flow<MonthlySponsorship?> = flowOf(sponsorship)
 }

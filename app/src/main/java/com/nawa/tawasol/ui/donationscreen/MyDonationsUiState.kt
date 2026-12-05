@@ -9,7 +9,7 @@ import com.nawa.tawasol.data.MonthlySponsorship
 data class MyDonationsUiState(
     val donations: List<Donation> = emptyList(),
     val activeSponsorship: MonthlySponsorship? = null,
-    val selectedFilter: ListFilters = ListFilters.ALL
+    val selectedFilter: DonationFilter = DonationFilter.ALL
 ) {
     val totalAmount: Int
         get() = donations.sumOf { it.amount }
@@ -22,13 +22,13 @@ data class MyDonationsUiState(
 
     val visibleDonations: List<Donation>
         get() = when (selectedFilter) {
-            ListFilters.ALL -> donations
-            ListFilters.RECEIPTS -> donations.filter { it.receiptNumber != null }
-            ListFilters.UPDATES -> donations.filter { it.update != null }
+            DonationFilter.ALL -> donations
+            DonationFilter.RECEIPTS -> donations.filter { it.receiptNumber != null }
+            DonationFilter.UPDATES -> donations.filter { it.update != null }
         }
 }
 
-enum class ListFilters(@StringRes val label: Int) {
+enum class DonationFilter(@StringRes val label: Int) {
     ALL(R.string.filter_all),
     RECEIPTS(R.string.filter_receipts),
     UPDATES(R.string.filter_updates),

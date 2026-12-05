@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.Flow
 
 interface DonationsRepository {
 
-    fun getDonation(): Flow<List<Donation>>
+    fun getDonations(): Flow<List<Donation>>
 
-    fun getActiveSponsorShip(): Flow<MonthlySponsorship?>
+    fun getActiveSponsorship(): Flow<MonthlySponsorship?>
 }

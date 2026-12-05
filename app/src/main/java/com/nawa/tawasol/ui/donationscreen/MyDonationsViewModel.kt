@@ -10,28 +10,28 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class MyDonationsViewModel(
-    val repository: DonationsRepository = FakeDonationsRepository()
+    private val repository: DonationsRepository = FakeDonationsRepository()
 ) : ViewModel() {
 
-    private val _uiDonationState = MutableStateFlow(MyDonationsUiState())
-    val uiDonationState = _uiDonationState.asStateFlow()
+    private val _uiState = MutableStateFlow(MyDonationsUiState())
+    val uiState = _uiState.asStateFlow()
 
     init {
 
         viewModelScope.launch {
-            repository.getDonation().collect { list ->
-                _uiDonationState.update { it.copy(donations = list) }
+            repository.getDonations().collect { list ->
+                _uiState.update { it.copy(donations = list) }
             }
         }
         viewModelScope.launch {
-            repository.getActiveSponsorShip().collect { sponsorship ->
-                _uiDonationState.update { it.copy(activeSponsorship = sponsorship) }
+            repository.getActiveSponsorship().collect { sponsorship ->
+                _uiState.update { it.copy(activeSponsorship = sponsorship) }
             }
         }
 
     }
 
-    fun onFilterSelected(filter: ListFilters) {
-        _uiDonationState.update { it.copy(selectedFilter = filter) }
+    fun onFilterSelected(filter: DonationFilter) {
+        _uiState.update { it.copy(selectedFilter = filter) }
     }
 }

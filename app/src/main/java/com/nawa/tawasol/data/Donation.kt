@@ -2,7 +2,12 @@ package com.nawa.tawasol.data
 
 import androidx.annotation.StringRes
 import com.nawa.tawasol.R
-import com.nawa.tawasol.ui.PaymentMethod
+
+enum class PaymentMethod(@StringRes val label: Int) {
+    VODAFONE_CASH(R.string.payment_vodafone_cash),
+    WE_CASH(R.string.payment_we_cash),
+    INSTA_PAY(R.string.payment_insta_pay),
+}
 
 data class Donation(
     val id: Int,

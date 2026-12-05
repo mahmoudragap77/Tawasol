@@ -1,6 +1,7 @@
 package com.nawa.tawasol.ui
 
 import androidx.lifecycle.ViewModel
+import com.nawa.tawasol.data.PaymentMethod
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
