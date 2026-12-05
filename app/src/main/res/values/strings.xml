@@ -94,5 +94,10 @@
     <string name="copy_number">Copy number</string>
     <string name="send_receipt">Transferred? Send the receipt</string>
     <string name="donation_receipt_note">We confirm your donation and send you a receipt · Registration No. 2800 of 2021</string>
+    <string name="confirm">Confiremd</string>
+    <string name="pending">Pending</string>
+    <string name="filter_all">All</string>
+    <string name="filter_receipts">الايصالات</string>
+    <string name="filter_updates">Projects Updates</string>
 
 </resources>

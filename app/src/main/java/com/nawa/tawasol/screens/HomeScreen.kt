@@ -75,7 +75,7 @@ fun HomeScreen(
             project = project,
             selectedAmount = selectedAmount,
             onAmountSelected = { selectedAmount = it },
-            onDonateClick = {showDonationSheet=true},
+            onDonateClick = { showDonationSheet = true },
 
             )
         if (showDonationSheet) {

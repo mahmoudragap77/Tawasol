@@ -95,5 +95,10 @@
     <string name="copy_number">نسخ الرقم</string>
     <string name="send_receipt">حوّلت؟ أرسل صورة الإيصال</string>
     <string name="donation_receipt_note">نؤكد تبرعك ونرسل لك إيصالاً · مشهرة برقم 2800 لسنة 2021</string>
+    <string name="confirm">تم التاكيد</string>
+    <string name="pending">قيد التنفيذ</string>
+    <string name="filter_all">All</string>
+    <string name="filter_receipts">الايصالات</string>
+    <string name="filter_updates">Projects Updates</string>
 
 </resources>
