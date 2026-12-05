@@ -3,7 +3,7 @@ package com.nawa.tawasol.repository
 import com.nawa.tawasol.data.Donation
 import com.nawa.tawasol.data.DonationStatus
 import com.nawa.tawasol.data.MonthlySponsorship
-import com.nawa.tawasol.ui.PaymentMethod
+import com.nawa.tawasol.data.PaymentMethod
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 
