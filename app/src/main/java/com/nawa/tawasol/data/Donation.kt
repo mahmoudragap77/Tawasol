@@ -27,7 +27,7 @@ data class MonthlySponsorship(
     val nextDate: String
 )
 
-enum class DonationStatus(@StringRes label: Int) {
+enum class DonationStatus(@StringRes val label: Int) {
     CONFIRMED(R.string.confirm),
     PENDING(R.string.pending)
 }

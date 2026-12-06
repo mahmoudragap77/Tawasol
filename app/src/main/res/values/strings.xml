@@ -99,5 +99,10 @@
     <string name="filter_all">All</string>
     <string name="filter_receipts">الايصالات</string>
     <string name="filter_updates">Projects Updates</string>
+    <string name="all_your_donation_this_year">All Your Donation This Year</string>
+    <string name="donations">%1$d Donations</string>
+    <string name="projects_count">%1$d Projects</string>
+    <string name="stop">Stop</string>
+    <string name="egp_next_date">"%1$s , %2$d EGP , Next Date %3$s "</string>
 
 </resources>

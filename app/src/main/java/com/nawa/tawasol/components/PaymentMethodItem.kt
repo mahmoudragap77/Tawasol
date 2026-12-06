@@ -19,7 +19,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.nawa.tawasol.ui.PaymentMethod
+import com.nawa.tawasol.data.PaymentMethod
 import com.nawa.tawasol.ui.theme.TawasolTheme
 
 @Composable
