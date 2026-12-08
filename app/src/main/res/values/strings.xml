@@ -60,7 +60,7 @@
     <string name="food_bank_tagline">No one sleeps hungry</string>
     <string name="winter_blanket_tagline">A warm blanket… shields a family from winter\'s cold</string>
 
-    <string name="total_amount_egp">%1$,d EGP</string>
+
     <string name="of_goal_egp">From %1$,d EGP</string>
     <string name="remaining">Remaining %1$,d EGP</string>
     <string name="ends_on">Ends %1$s</string>
@@ -96,13 +96,40 @@
     <string name="donation_receipt_note">We confirm your donation and send you a receipt · Registration No. 2800 of 2021</string>
     <string name="confirm">Confiremd</string>
     <string name="pending">Pending</string>
-    <string name="filter_all">All</string>
-    <string name="filter_receipts">Receipts</string>
-    <string name="filter_updates">Projects Updates</string>
+
     <string name="all_your_donation_this_year">All Your Donation This Year</string>
     <string name="donations">%1$d Donations</string>
-    <string name="projects_count">%1$d Projects</string>
     <string name="stop">Stop</string>
     <string name="egp_next_date">"%1$s , %2$d EGP , Next Date %3$s "</string>
 
+    <!-- Donation status -->
+    <string name="donation_status_confirmed">Donation confirmed</string>
+    <string name="donation_status_pending">Waiting for transfer confirmation</string>
+
+    <!-- Filters -->
+    <string name="filter_all">All</string>
+    <string name="filter_receipts">Receipts</string>
+    <string name="filter_updates">Project updates</string>
+
+    <!-- Summary card -->
+    <string name="my_donations_title">My donations</string>
+    <string name="donations_total_label">Total donated this year</string>
+    <string name="total_amount_egp">%1$,d EGP</string>
+    <string name="projects_count">%1$d projects</string>
+    <string name="donations_count">%1$d donations</string>
+
+    <!-- Active sponsorship -->
+    <string name="active_sponsorship">Active monthly sponsorship</string>
+    <string name="sponsorship_summary">%1$s · %2$,d EGP · Next reminder</string>
+    <string name="stop_sponsorship">Stop</string>
+
+    <!-- Donation card -->
+    <string name="donation_amount_egp">%1$,d EGP</string>
+    <string name="donation_meta_with_receipt">%1$s · %2$s · Receipt no. %3$s</string>
+    <string name="donation_meta_pending">%1$s · %2$s</string>
+    <string name="update_title">New update</string>
+    <string name="receipt_pdf">Receipt PDF</string>
+    <string name="donate_again">Donate again</string>
+    <string name="donation_pending_note">We\'ll review your receipt and notify you once it\'s confirmed.</string>
+    <string name="no_donations_in_filter">No donations here yet</string>
 </resources>

@@ -60,7 +60,6 @@
     <string name="food_bank_tagline">لا أحد ينام جائعًا</string>
     <string name="winter_blanket_tagline">دفء بطانية… يحمي أسرة من برد الشتاء</string>
 
-    <string name="total_amount_egp">%1$,d ج.م</string>
     <string name="of_goal_egp">من %1$,d ج.م</string>
     <string name="remaining">المتبقي %1$,d ج.م</string>
     <string name="ends_on">ينتهي %1$s</string>
@@ -97,13 +96,40 @@
     <string name="donation_receipt_note">نؤكد تبرعك ونرسل لك إيصالاً · مشهرة برقم 2800 لسنة 2021</string>
     <string name="confirm">تم التاكيد</string>
     <string name="pending">قيد التنفيذ</string>
-    <string name="filter_all">الكل</string>
-    <string name="filter_receipts">الايصالات</string>
-    <string name="filter_updates">تحديثات المشاريع</string>
+
     <string name="all_your_donation_this_year">إجمالي تبرعاتك هذا العام</string>
     <string name="donations">%1$d تبرعات</string>
-    <string name="projects_count">%1$d مشاريع</string>
     <string name="stop">ايقاف</string>
     <string name="egp_next_date">"%1$s , %2$d ج.م , التاريخ القادم %3$s "</string>
 
+    <!-- Donation status -->
+    <string name="donation_status_confirmed">تم تأكيد التبرع</string>
+    <string name="donation_status_pending">في انتظار تأكيد التحويل</string>
+
+    <!-- Filters -->
+    <string name="filter_all">الكل</string>
+    <string name="filter_receipts">الإيصالات</string>
+    <string name="filter_updates">تحديثات المشاريع</string>
+
+    <!-- Summary card -->
+    <string name="my_donations_title">تبرعاتي</string>
+    <string name="donations_total_label">إجمالي ما تبرعت به هذا العام</string>
+    <string name="total_amount_egp">%1$,d ج.م</string>
+    <string name="projects_count">%1$d مشاريع</string>
+    <string name="donations_count">%1$d تبرعات</string>
+
+    <!-- Active sponsorship -->
+    <string name="active_sponsorship">كفالة شهرية نشطة</string>
+    <string name="sponsorship_summary">%1$s · %2$,d ج.م · التذكير التالي</string>
+    <string name="stop_sponsorship">إيقاف</string>
+
+    <!-- Donation card -->
+    <string name="donation_amount_egp">%1$,d ج.م</string>
+    <string name="donation_meta_with_receipt">%1$s · %2$s · إيصال رقم %3$s</string>
+    <string name="donation_meta_pending">%1$s · %2$s</string>
+    <string name="update_title">تحديث جديد</string>
+    <string name="receipt_pdf">الإيصال PDF</string>
+    <string name="donate_again">تبرّع مجدداً</string>
+    <string name="donation_pending_note">سنراجع إيصالك ونرسل لك إشعاراً عند التأكيد.</string>
+    <string name="no_donations_in_filter">مفيش تبرعات هنا لسه</string>
 </resources>
