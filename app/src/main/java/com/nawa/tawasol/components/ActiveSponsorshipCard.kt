@@ -96,7 +96,9 @@ fun ActiveSponsorshipCard(
             }
         }
     }
-}@Preview(locale = "ar", showBackground = true, showSystemUi = true)
+}
+
+@Preview(locale = "ar", showBackground = true, showSystemUi = true)
 @Composable
 private fun ActiveSponsorshipCardPreview() {
     TawasolTheme {

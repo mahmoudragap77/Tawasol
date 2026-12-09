@@ -16,4 +16,4 @@ data class Project(
     @StringRes val tagline: Int? = null,
 
 
-)
+    )

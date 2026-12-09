@@ -1,4 +1,5 @@
 package com.nawa.tawasol.screens
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -95,7 +96,9 @@ fun MyDonationsScreen(
             }
         }
     }
-}@Preview(locale = "ar", showSystemUi = true)
+}
+
+@Preview(locale = "ar", showSystemUi = true)
 @Composable
 private fun MyDonationsScreenPreview() {
     TawasolTheme {

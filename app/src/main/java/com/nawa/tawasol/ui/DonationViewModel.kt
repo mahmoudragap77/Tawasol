@@ -25,7 +25,7 @@ class DonationViewModel : ViewModel() {
         _uiState.update {
             it.copy(
                 customAmount = text.filter(Char::isDigit).take(7),
-                )
+            )
         }
     }
 
