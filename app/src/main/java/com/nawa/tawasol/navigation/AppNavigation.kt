@@ -24,6 +24,7 @@ import com.nawa.tawasol.R
 import com.nawa.tawasol.data.projects
 import com.nawa.tawasol.screens.DonateScreen
 import com.nawa.tawasol.screens.HomeScreen
+import com.nawa.tawasol.screens.MyDonationsRoute
 import com.nawa.tawasol.screens.ProjectDetailsScreenRoute
 import com.nawa.tawasol.screens.ProjectsScreen
 
@@ -40,6 +41,11 @@ fun AppNav(modifier: Modifier = Modifier) {
             stringResource(R.string.projects), icon = painterResource(id = R.drawable.grid)
         ),
         Tab(DonateKey, stringResource(R.string.donate), icon = painterResource(R.drawable.heart)),
+        Tab(
+            MyDonationsKey,
+            stringResource(R.string.my_donations_title),
+            icon = painterResource(R.drawable.calculator),
+        ),
     )
     val backStack = rememberNavBackStack(HomeKey)
     var selectedTab by rememberSaveable { mutableIntStateOf(0) }
@@ -94,6 +100,7 @@ fun AppNav(modifier: Modifier = Modifier) {
                         onShareClick = {}
                     )
                 }
+                entry<MyDonationsKey> { MyDonationsRoute() }
             }
         )
     }

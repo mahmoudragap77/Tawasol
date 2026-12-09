@@ -22,7 +22,11 @@ class DonationViewModel : ViewModel() {
     }
 
     fun onCustomAmountChange(text: String) {
-        _uiState.update { it.copy(customAmount = text) }
+        _uiState.update {
+            it.copy(
+                customAmount = text.filter(Char::isDigit).take(7),
+                )
+        }
     }
 
     fun onAnonymousChange(isAnonymous: Boolean) {

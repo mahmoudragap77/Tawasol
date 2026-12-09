@@ -60,17 +60,16 @@ fun HomeScreen(
             .verticalScroll(
                 rememberScrollState()
             )
-            .padding(20.dp)
+            .padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         HomeHeader(
             onNotificationClick = {},
         )
-        Spacer(modifier = Modifier.height(16.dp))
         DayBanner(
             currentDay = currentDay,
             onDonateClick = {},
         )
-        Spacer(modifier = Modifier.height(16.dp))
         FeaturedProjectCard(
             project = project,
             selectedAmount = selectedAmount,
@@ -84,9 +83,8 @@ fun HomeScreen(
                 onDismiss = { showDonationSheet = false }
             )
         }
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(4.dp))
         Column(
-            modifier = Modifier,
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             SectionTitle(text = stringResource(R.string.choose_category))
@@ -98,7 +96,6 @@ fun HomeScreen(
         }
 
         Column(
-            modifier = Modifier,
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             SectionTitle(text = stringResource(R.string.our_impact))
@@ -111,14 +108,12 @@ fun HomeScreen(
                 }
             }
         }
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(4.dp))
 
         OrganizationInfoCard(
             onContactClick = {},
-            modifier = Modifier
         )
 
-        Spacer(Modifier.height(8.dp))
     }
 }
 

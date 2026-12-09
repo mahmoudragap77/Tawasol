@@ -1,6 +1,6 @@
 package com.nawa.tawasol.components
 
-import android.content.res.Configuration
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -11,106 +11,100 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.nawa.tawasol.R
 import com.nawa.tawasol.ui.theme.TawasolTheme
-import java.time.LocalDate
 
 @Composable
 fun ActiveSponsorshipCard(
-    nextDate: LocalDate,
+    title: String,
     amount: Int,
-    projectTitle: String,
-    modifier: Modifier = Modifier
+    nextDate: String,
+    onStopClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
+    val colors = MaterialTheme.colorScheme
 
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(24.dp))
-            .background(
-                color = MaterialTheme.colorScheme.surface
-            )
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp),
+        color = colors.surface,
+        border = BorderStroke(1.dp, colors.outlineVariant),
     ) {
         Row(
-            modifier = Modifier
-                .padding(12.dp)
-                .fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-            verticalAlignment = Alignment.CenterVertically
+            modifier = Modifier.padding(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
                 modifier = Modifier
-                    .size(48.dp)
+                    .size(44.dp)
                     .clip(CircleShape)
-                    .background(
-                        color = MaterialTheme.colorScheme.secondaryContainer
-                    ),
-                contentAlignment = Alignment.Center
+                    .background(colors.secondaryContainer),
+                contentAlignment = Alignment.Center,
             ) {
                 Icon(
                     painter = painterResource(R.drawable.repeat),
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSecondaryContainer
-                )
-            }
-            Column(
-                modifier = Modifier.weight(2f)
-            ) {
-                InfoSection(
-                    text = projectTitle,
-                    description = stringResource(
-                        R.string.egp_next_date,
-                        projectTitle,
-                        amount,
-                        nextDate
-                    )
+                    tint = colors.onSecondaryContainer,
                 )
             }
 
-            SectionTitle(
-                text = stringResource(R.string.stop),
-                modifier = Modifier
-            )
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                Text(
+                    text = stringResource(R.string.active_sponsorship),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                )
+                Text(
+                    text = stringResource(R.string.sponsorship_summary, title, amount),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.onSurfaceVariant,
+                )
+                Text(
+                    text = nextDate,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.onSurfaceVariant,
+                )
+            }
+
+            TextButton(
+                onClick = onStopClick,
+                colors = ButtonDefaults.textButtonColors(contentColor = colors.error),
+            ) {
+                Text(
+                    text = stringResource(R.string.stop_sponsorship),
+                    fontWeight = FontWeight.Bold,
+                )
+            }
         }
     }
-}
-
-
-@Preview(showSystemUi = true)
+}@Preview(locale = "ar", showBackground = true, showSystemUi = true)
 @Composable
 private fun ActiveSponsorshipCardPreview() {
     TawasolTheme {
         ActiveSponsorshipCard(
-            amount = 1500,
-            projectTitle = "Winter blanket for need",
-            nextDate = LocalDate.now()
-        )
-    }
-}
-
-@Preview(
-    showSystemUi = true, locale = "ar",
-    uiMode = Configuration.UI_MODE_NIGHT_YES or Configuration.UI_MODE_TYPE_NORMAL
-)
-@Composable
-private fun ActiveSponsorshipCardDarkPreview() {
-
-
-    TawasolTheme {
-        ActiveSponsorshipCard(
-            amount = 1500,
-            projectTitle = "بطانية الشتاء للمحتاجين",
-            nextDate = LocalDate.of(2027, 5, 6)
+            title = "كفالة الأيتام",
+            amount = 300,
+            nextDate = "1 يناير 2027",
+            onStopClick = {},
         )
     }
 }
