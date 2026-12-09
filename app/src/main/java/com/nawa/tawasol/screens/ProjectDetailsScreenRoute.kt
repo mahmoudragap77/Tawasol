@@ -43,7 +43,7 @@ fun ProjectDetailsScreenRoute(
             onBackClick = onBackClick,
             onShareClick = onShareClick,
             modifier = modifier,
-            onDonateClick = {showDonationSheet=true},
+            onDonateClick = { showDonationSheet = true },
             onSaveClick = {}
         )
         if (showDonationSheet) {
