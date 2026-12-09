@@ -24,9 +24,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.nawa.tawasol.R
+import com.nawa.tawasol.data.PaymentMethod
 import com.nawa.tawasol.data.WALLET_NUMBER
 import com.nawa.tawasol.ui.DonationUiState
-import com.nawa.tawasol.ui.PaymentMethod
 import com.nawa.tawasol.ui.theme.TawasolTheme
 
 @Composable

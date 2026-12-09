@@ -1,6 +1,7 @@
 package com.nawa.tawasol.ui
 
 import androidx.lifecycle.ViewModel
+import com.nawa.tawasol.data.PaymentMethod
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -21,7 +22,11 @@ class DonationViewModel : ViewModel() {
     }
 
     fun onCustomAmountChange(text: String) {
-        _uiState.update { it.copy(customAmount = text) }
+        _uiState.update {
+            it.copy(
+                customAmount = text.filter(Char::isDigit).take(7),
+            )
+        }
     }
 
     fun onAnonymousChange(isAnonymous: Boolean) {
