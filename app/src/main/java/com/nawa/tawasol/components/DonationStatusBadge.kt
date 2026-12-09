@@ -1,7 +1,9 @@
 package com.nawa.tawasol.components
 
+import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -16,9 +18,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.nawa.tawasol.R
 import com.nawa.tawasol.data.DonationStatus
+import com.nawa.tawasol.ui.theme.TawasolTheme
 
 @Composable
 fun DonationStatusBadge(
@@ -27,14 +31,14 @@ fun DonationStatusBadge(
 ) {
     val (container, content, icon) = when (status) {
         DonationStatus.CONFIRMED -> Triple(
-            MaterialTheme.colorScheme.secondary,
-            MaterialTheme.colorScheme.secondaryContainer,
+            MaterialTheme.colorScheme.primaryContainer,
+            MaterialTheme.colorScheme.onPrimaryContainer,
             R.drawable.check
         )
 
         DonationStatus.PENDING -> Triple(
-            MaterialTheme.colorScheme.tertiary,
             MaterialTheme.colorScheme.tertiaryContainer,
+            MaterialTheme.colorScheme.tertiary,
             R.drawable.clock
         )
     }
@@ -59,5 +63,37 @@ fun DonationStatusBadge(
             fontWeight = FontWeight.Bold,
             color = content,
         )
+    }
+}
+
+@Preview(locale = "ar", showBackground = true)
+@Composable
+private fun DonationStatusBadgePreview() {
+    TawasolTheme {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            DonationStatusBadge(DonationStatus.CONFIRMED)
+            DonationStatusBadge(DonationStatus.PENDING)
+        }
+    }
+}
+
+@Preview(
+    locale = "ar",
+    showBackground = true,
+    uiMode = Configuration.UI_MODE_NIGHT_YES or Configuration.UI_MODE_TYPE_NORMAL,
+)
+@Composable
+private fun DonationStatusBadgeDarkPreview() {
+    TawasolTheme {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            DonationStatusBadge(DonationStatus.CONFIRMED)
+            DonationStatusBadge(DonationStatus.PENDING)
+        }
     }
 }
