@@ -4,9 +4,7 @@ import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -83,7 +81,6 @@ fun HomeScreen(
                 onDismiss = { showDonationSheet = false }
             )
         }
-        Spacer(Modifier.height(4.dp))
         Column(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
@@ -108,7 +105,6 @@ fun HomeScreen(
                 }
             }
         }
-        Spacer(Modifier.height(4.dp))
 
         OrganizationInfoCard(
             onContactClick = {},
