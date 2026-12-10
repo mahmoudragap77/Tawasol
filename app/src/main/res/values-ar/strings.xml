@@ -94,13 +94,9 @@
     <string name="copy_number">نسخ الرقم</string>
     <string name="send_receipt">حوّلت؟ أرسل صورة الإيصال</string>
     <string name="donation_receipt_note">نؤكد تبرعك ونرسل لك إيصالاً · مشهرة برقم 2800 لسنة 2021</string>
-    <string name="confirm">تم التاكيد</string>
-    <string name="pending">قيد التنفيذ</string>
 
-    <string name="all_your_donation_this_year">إجمالي تبرعاتك هذا العام</string>
     <string name="donations">%1$d تبرعات</string>
-    <string name="stop">ايقاف</string>
-    <string name="egp_next_date">"%1$s , %2$d ج.م , التاريخ القادم %3$s "</string>
+
 
     <!-- Donation status -->
     <string name="donation_status_confirmed">تم تأكيد التبرع</string>
