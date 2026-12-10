@@ -27,8 +27,8 @@ fun DonationStatusBadge(
 ) {
     val (container, content, icon) = when (status) {
         DonationStatus.CONFIRMED -> Triple(
-            MaterialTheme.colorScheme.secondary,
-            MaterialTheme.colorScheme.secondaryContainer,
+            MaterialTheme.colorScheme.primaryContainer,
+            MaterialTheme.colorScheme.onPrimaryContainer,
             R.drawable.check
         )
 

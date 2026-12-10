@@ -28,6 +28,6 @@ data class MonthlySponsorship(
 )
 
 enum class DonationStatus(@StringRes val label: Int) {
-    CONFIRMED(R.string.confirm),
-    PENDING(R.string.pending)
+    CONFIRMED(R.string.donation_status_confirmed),
+    PENDING(R.string.donation_status_pending)
 }
