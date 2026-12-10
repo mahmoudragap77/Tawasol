@@ -109,6 +109,7 @@
 
     <!-- Summary card -->
     <string name="my_donations_title">My donations</string>
+    <string name="my_donations_tab">Donations</string>
     <string name="donations_total_label">Total donated this year</string>
     <string name="total_amount_egp">%1$,d EGP</string>
     <string name="projects_count">%1$d projects</string>
@@ -128,4 +129,5 @@
     <string name="donate_again">Donate again</string>
     <string name="donation_pending_note">We\'ll review your receipt and notify you once it\'s confirmed.</string>
     <string name="no_donations_in_filter">No donations here yet</string>
+    <string name="more">More</string>
 </resources>

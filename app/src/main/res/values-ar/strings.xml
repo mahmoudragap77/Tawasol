@@ -109,6 +109,7 @@
 
     <!-- Summary card -->
     <string name="my_donations_title">تبرعاتي</string>
+    <string name="my_donations_tab">تبرعاتي</string>
     <string name="donations_total_label">إجمالي ما تبرعت به هذا العام</string>
     <string name="total_amount_egp">%1$,d ج.م</string>
     <string name="projects_count">%1$d مشاريع</string>
@@ -128,4 +129,5 @@
     <string name="donate_again">تبرّع مجدداً</string>
     <string name="donation_pending_note">سنراجع إيصالك ونرسل لك إشعاراً عند التأكيد.</string>
     <string name="no_donations_in_filter">مفيش تبرعات هنا لسه</string>
+    <string name="more">المزيد</string>
 </resources>

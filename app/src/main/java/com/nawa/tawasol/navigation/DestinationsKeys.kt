@@ -17,3 +17,6 @@ data class ProjectDetailKey(val id: Int) : NavKey
 
 @Serializable
 data object MyDonationsKey : NavKey
+
+@Serializable
+data object MoreKey : NavKey
