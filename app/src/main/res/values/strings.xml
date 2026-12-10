@@ -94,13 +94,9 @@
     <string name="copy_number">Copy number</string>
     <string name="send_receipt">Transferred? Send the receipt</string>
     <string name="donation_receipt_note">We confirm your donation and send you a receipt · Registration No. 2800 of 2021</string>
-    <string name="confirm">Confiremd</string>
-    <string name="pending">Pending</string>
 
-    <string name="all_your_donation_this_year">All Your Donation This Year</string>
+
     <string name="donations">%1$d Donations</string>
-    <string name="stop">Stop</string>
-    <string name="egp_next_date">"%1$s , %2$d EGP , Next Date %3$s "</string>
 
     <!-- Donation status -->
     <string name="donation_status_confirmed">Donation confirmed</string>
