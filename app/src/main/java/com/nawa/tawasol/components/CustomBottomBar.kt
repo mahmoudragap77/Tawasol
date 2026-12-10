@@ -102,6 +102,7 @@ private fun TabItem(
 
     Column(
         modifier = modifier
+            .selectable(selected = selected, onClick = onClick, role = Role.Tab)
             .padding(vertical = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -110,9 +111,7 @@ private fun TabItem(
             modifier = Modifier
                 .size(width = 64.dp, height = 32.dp)
                 .clip(RoundedCornerShape(16.dp))
-                .background(pillColor)
-                .selectable(selected = selected, onClick = onClick, role = Role.Tab)
-            ,
+                .background(pillColor),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
@@ -125,7 +124,7 @@ private fun TabItem(
         Text(
             text = stringResource(tab.label),
             style = MaterialTheme.typography.labelSmall,
-            fontWeight = if (highlighted) FontWeight.ExtraBold else FontWeight.Normal,
+            fontWeight = if (highlighted) FontWeight.Bold else FontWeight.Normal,
             color = labelColor,
             maxLines = 1,
             softWrap = false,
