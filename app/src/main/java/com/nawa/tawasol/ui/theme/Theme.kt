@@ -8,31 +8,46 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColors = darkColorScheme(
-    primary = PrimaryDark,                    // 99F222
+    primary = PrimaryDark,
     onPrimary = OnPrimaryDark,
     primaryContainer = PrimaryContainerDark,
-    onPrimaryContainer = OnPrimaryContainerDark,   // E9F9CC
-    secondary = SecondaryDark,               // CBEA94
+    onPrimaryContainer = OnPrimaryContainerDark,
+
+    secondary = SecondaryDark,
     onSecondary = OnSecondaryDark,
     secondaryContainer = SecondaryContainerDark,
     onSecondaryContainer = OnSecondaryContainerDark,
+
     tertiary = TertiaryDark,
     onTertiary = OnTertiaryDark,
     tertiaryContainer = TertiaryContainerDark,
     onTertiaryContainer = OnTertiaryContainerDark,
+
     background = BackgroundDark,
     onBackground = OnBackgroundDark,
+
     surface = SurfaceDark,
     onSurface = OnSurfaceDark,
-    surfaceContainer = SurfaceContainerDark,
     surfaceVariant = SurfaceVariantDark,
     onSurfaceVariant = OnSurfaceVariantDark,
+    surfaceContainerLowest = SurfaceContainerLowestDark,
+    surfaceContainerLow = SurfaceContainerLowDark,
+    surfaceContainer = SurfaceContainerDark,
+    surfaceContainerHigh = SurfaceContainerHighDark,
+    surfaceContainerHighest = SurfaceContainerHighestDark,
+    surfaceDim = SurfaceDimDark,
+    surfaceBright = SurfaceBrightDark,
+
+    inverseSurface = InverseSurfaceDark,
+    inverseOnSurface = InverseOnSurfaceDark,
+    inversePrimary = InversePrimaryDark,
+
     outline = OutlineDark,
     outlineVariant = OutlineVariantDark,
+
     error = ErrorDark,
     onError = OnErrorDark,
     errorContainer = ErrorContainerDark,
@@ -40,31 +55,47 @@ private val DarkColors = darkColorScheme(
 )
 
 private val LightColors = lightColorScheme(
-    primary = PrimaryLight,                       // 152533 كحلي
-    onPrimary = Color.White,
-    primaryContainer = PrimaryContainerLight,     // E9F9CC
-    onPrimaryContainer = TextPrimaryLight,
-    secondary = AccentLime,                  // 99F222
-    onSecondary = PrimaryLight,
-    secondaryContainer = PrimaryBorderLight,      // CBEA94
-    onSecondaryContainer = PrimaryLight,
-    tertiary = WarningTextLight,
-    onTertiary = Color.White,
-    tertiaryContainer = WarningContainerLight,
-    onTertiaryContainer = WarningTextLight,
+    primary = PrimaryLight,
+    onPrimary = OnPrimaryLight,
+    primaryContainer = PrimaryContainerLight,
+    onPrimaryContainer = OnPrimaryContainerLight,
+
+    secondary = SecondaryLight,
+    onSecondary = OnSecondaryLight,
+    secondaryContainer = SecondaryContainerLight,
+    onSecondaryContainer = OnSecondaryContainerLight,
+
+    tertiary = TertiaryLight,
+    onTertiary = OnTertiaryLight,
+    tertiaryContainer = TertiaryContainerLight,
+    onTertiaryContainer = OnTertiaryContainerLight,
+
     background = BackgroundLight,
-    onBackground = TextPrimaryLight,
+    onBackground = OnBackgroundLight,
+
     surface = SurfaceLight,
-    onSurface = TextPrimaryLight,
+    onSurface = OnSurfaceLight,
     surfaceVariant = SurfaceVariantLight,
-    surfaceContainer = SurfaceSubtleLight,
-    onSurfaceVariant = TextSecondaryLight,
+    onSurfaceVariant = OnSurfaceVariantLight,
+    surfaceContainerLowest = SurfaceContainerLowestLight,
+    surfaceContainerLow = SurfaceContainerLowLight,
+    surfaceContainer = SurfaceContainerLight,
+    surfaceContainerHigh = SurfaceContainerHighLight,
+    surfaceContainerHighest = SurfaceContainerHighestLight,
+    surfaceDim = SurfaceDimLight,
+    surfaceBright = SurfaceBrightLight,
+
+    inverseSurface = InverseSurfaceLight,
+    inverseOnSurface = InverseOnSurfaceLight,
+    inversePrimary = InversePrimaryLight,
+
     outline = OutlineLight,
     outlineVariant = OutlineVariantLight,
-    error = ErrorTextLight,
-    onError = Color.White,
-    errorContainer = Color(0xFFFBE3E0),
-    onErrorContainer = ErrorTextLight,
+
+    error = ErrorLight,
+    onError = OnErrorLight,
+    errorContainer = ErrorContainerLight,
+    onErrorContainer = OnErrorContainerLight,
 )
 
 @Composable

@@ -73,7 +73,7 @@ fun DonationBreakdownCard(project: Project, modifier: Modifier = Modifier) {
             Spacer(modifier = Modifier.padding(vertical = 2.dp))
 
             ProgressIndicator(
-                currentProgress = operations / 100f, color = MaterialTheme.colorScheme.tertiary
+                currentProgress = operations / 100f, color = MaterialTheme.colorScheme.secondary
             )
         }
     }

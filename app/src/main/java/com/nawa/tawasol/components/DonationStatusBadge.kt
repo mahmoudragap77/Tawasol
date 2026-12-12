@@ -33,8 +33,8 @@ fun DonationStatusBadge(
         )
 
         DonationStatus.PENDING -> Triple(
-            MaterialTheme.colorScheme.tertiary,
             MaterialTheme.colorScheme.tertiaryContainer,
+            MaterialTheme.colorScheme.onTertiaryContainer,
             R.drawable.clock
         )
     }
