@@ -64,7 +64,7 @@ fun DayBanner(currentDay: String, onDonateClick: () -> Unit, modifier: Modifier 
         }
 
         Button(
-            onClick = onDonateClick ,
+            onClick = onDonateClick,
             modifier = Modifier
                 .size(64.dp, 48.dp),
             shape = CircleShape,

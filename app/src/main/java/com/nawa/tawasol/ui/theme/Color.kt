@@ -6,7 +6,6 @@ import androidx.compose.ui.graphics.Color
 val Mint = Color(0xFFDDF1D8)
 val SecondaryGreen = Color(0xFFA8D94D)
 val PrimaryGreen = Color(0xFF3D8654)
-val AccentOrange = Color(0xFFF2A477)
 val NavyText = Color(0xFF24364B)
 val Cream = Color(0xFFFFF8EC)
 
