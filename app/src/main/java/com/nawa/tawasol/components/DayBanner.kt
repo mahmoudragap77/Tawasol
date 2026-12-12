@@ -35,7 +35,7 @@ fun DayBanner(currentDay: String, onDonateClick: () -> Unit, modifier: Modifier 
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.secondaryContainer)
+            .background(MaterialTheme.colorScheme.primaryContainer)
             .padding(20.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
@@ -46,7 +46,7 @@ fun DayBanner(currentDay: String, onDonateClick: () -> Unit, modifier: Modifier 
             SectionDescription(
                 text = stringResource(R.string.today_is, currentDay),
                 style = MaterialTheme.typography.labelLarge.copy(
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
                     fontWeight = FontWeight.ExtraBold
                 )
 
@@ -55,7 +55,7 @@ fun DayBanner(currentDay: String, onDonateClick: () -> Unit, modifier: Modifier 
             SectionDescription(
                 text = stringResource(R.string.today_is_donate_with_little, currentDay),
                 style = MaterialTheme.typography.titleMedium.copy(
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
                     fontWeight = FontWeight.ExtraBold,
                     fontSize = 20.sp
                 )
@@ -64,7 +64,7 @@ fun DayBanner(currentDay: String, onDonateClick: () -> Unit, modifier: Modifier 
         }
 
         Button(
-            onClick = { onDonateClick() },
+            onClick = onDonateClick ,
             modifier = Modifier
                 .size(64.dp, 48.dp),
             shape = CircleShape,
