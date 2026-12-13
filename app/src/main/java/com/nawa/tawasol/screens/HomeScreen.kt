@@ -78,6 +78,7 @@ fun HomeScreen(
         if (showDonationSheet) {
             DonationSheetRoute(
                 projectName = stringResource(project.title),
+                initialAmount = selectedAmount,
                 onDismiss = { showDonationSheet = false }
             )
         }

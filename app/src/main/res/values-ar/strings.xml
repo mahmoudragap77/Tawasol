@@ -130,4 +130,15 @@
     <string name="donation_pending_note">سنراجع إيصالك ونرسل لك إشعاراً عند التأكيد.</string>
     <string name="no_donations_in_filter">مفيش تبرعات هنا لسه</string>
     <string name="more">المزيد</string>
+
+    <string name="more_guest">زائر</string>
+    <string name="more_guest_hint">سجّل رقمك لحفظ سجل تبرعاتك</string>
+    <string name="more_login">دخول</string>
+    <string name="more_about">عن الجمعية</string>
+    <string name="more_notifications">الإشعارات</string>
+    <string name="more_language">اللغة</string>
+    <string name="more_language_value">العربية</string>
+    <string name="more_privacy">سياسة الخصوصية</string>
+    <string name="more_delete_account">حذف الحساب</string>
+    <string name="more_version">الإصدار %1$s</string>
 </resources>
