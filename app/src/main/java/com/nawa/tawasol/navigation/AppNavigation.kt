@@ -1,7 +1,9 @@
 package com.nawa.tawasol.navigation
 
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.togetherWith
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -9,7 +11,6 @@ import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
-import com.nawa.tawasol.components.CustomBottomBar
 import com.nawa.tawasol.data.projects
 import com.nawa.tawasol.screens.DonateScreen
 import com.nawa.tawasol.screens.HomeScreen
@@ -17,66 +18,59 @@ import com.nawa.tawasol.screens.MyDonationsRoute
 import com.nawa.tawasol.screens.ProjectDetailsScreenRoute
 import com.nawa.tawasol.screens.ProjectsScreen
 
+private val noTransition = NavDisplay.transitionSpec {
+    EnterTransition.None togetherWith ExitTransition.None
+}
 
 @Composable
 fun AppNav(modifier: Modifier = Modifier) {
-
-
-    val tabs = remember {
-        listOf(
-            BottomTabs.Home,
-            BottomTabs.Projects,
-            BottomTabs.Donate,
-            BottomTabs.MyDonation,
-            BottomTabs.More,
-        )
-    }
     val backStack = rememberNavBackStack(HomeKey)
-    val currentKey = backStack.lastOrNull()
-    var selectedTab = tabs.firstOrNull { it.key == currentKey } ?: BottomTabs.Home
     val featuredProjectId = rememberSaveable { projects.random().id }
     val featuredProject = remember(featuredProjectId) {
         projects.first { it.id == featuredProjectId }
     }
-    Scaffold(
-        modifier = Modifier,
-        bottomBar = {
-            if (currentKey !is ProjectDetailKey) {
-                CustomBottomBar(
-                    tabs = tabs,
-                    selectedTab = selectedTab,
-                    onTabSelected = { tab ->
-                        backStack.clear()
-                        backStack.add(tab.key)
-                    },
+    val onTabSelected: (BottomTabs) -> Unit = { tab ->
+        backStack.clear()
+        backStack.add(tab.key)
+    }
+
+    NavDisplay(
+        backStack = backStack,
+        modifier = modifier,
+        entryProvider = entryProvider {
+
+            entry<HomeKey>(metadata = noTransition) {
+                MainScaffold(BottomTabs.Home, onTabSelected) {
+                    HomeScreen(project = featuredProject)
+                }
+            }
+            entry<DonateKey>(metadata = noTransition) {
+                MainScaffold(BottomTabs.Donate, onTabSelected) { DonateScreen() }
+            }
+            entry<ProjectsKey>(metadata = noTransition) {
+                MainScaffold(BottomTabs.Projects, onTabSelected) {
+                    ProjectsScreen(
+                        projectList = projects,
+                        onClick = { backStack.add(ProjectDetailKey(it)) }
+                    )
+                }
+            }
+            entry<ProjectDetailKey> { key ->
+                ProjectDetailsScreenRoute(
+                    projects = projects,
+                    itemId = key.id,
+                    onBackClick = { backStack.removeLastOrNull() },
+                    onShareClick = {}
                 )
             }
+            entry<MyDonationsKey>(metadata = noTransition) {
+                MainScaffold(BottomTabs.MyDonation, onTabSelected) { MyDonationsRoute() }
+            }
+            entry<MoreKey>(metadata = noTransition) {
+                MainScaffold(BottomTabs.More, onTabSelected) { Text("More") }
+            }
+
 
         }
     )
-    { innerPadding ->
-        NavDisplay(
-            backStack = backStack,
-            modifier = modifier.padding(innerPadding),
-            entryProvider = entryProvider {
-                entry<HomeKey> { HomeScreen(project = featuredProject) }
-                entry<DonateKey> { DonateScreen() }
-                entry<ProjectsKey> {
-                    ProjectsScreen(
-                        projectList = projects,
-                        onClick = { backStack.add(ProjectDetailKey(it)) })
-                }
-                entry<ProjectDetailKey> { key ->
-                    ProjectDetailsScreenRoute(
-                        projects = projects,
-                        itemId = key.id,
-                        onBackClick = { backStack.removeLastOrNull() },
-                        onShareClick = {}
-                    )
-                }
-                entry<MyDonationsKey> { MyDonationsRoute() }
-                entry<MoreKey> { /*  MoreScreen */ }
-            }
-        )
-    }
 }
