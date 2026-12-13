@@ -15,7 +15,7 @@ import androidx.navigation3.ui.NavDisplay
 import com.nawa.tawasol.data.projects
 import com.nawa.tawasol.screens.DonateScreen
 import com.nawa.tawasol.screens.HomeScreen
-import com.nawa.tawasol.screens.MoreRoute
+import com.nawa.tawasol.screens.MoreScreenRoute
 import com.nawa.tawasol.screens.MyDonationsRoute
 import com.nawa.tawasol.screens.ProjectDetailsScreenRoute
 import com.nawa.tawasol.screens.ProjectsScreen
@@ -74,7 +74,7 @@ fun AppNav(modifier: Modifier = Modifier) {
                 MainScaffold(BottomTabs.MyDonation, onTabSelected) { MyDonationsRoute() }
             }
             entry<MoreKey>(metadata = noTransition) {
-                MainScaffold(BottomTabs.More, onTabSelected) { MoreRoute() }
+                MainScaffold(BottomTabs.More, onTabSelected) { MoreScreenRoute() }
             }
 
 

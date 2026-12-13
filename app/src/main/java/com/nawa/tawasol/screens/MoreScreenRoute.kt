@@ -9,7 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 
 @Composable
-fun MoreRoute(modifier: Modifier = Modifier) {
+fun MoreScreenRoute(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val versionName = remember { context.appVersionName() }
 

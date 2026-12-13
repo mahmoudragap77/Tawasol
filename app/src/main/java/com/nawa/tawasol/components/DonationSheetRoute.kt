@@ -3,6 +3,9 @@ package com.nawa.tawasol.components
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -18,8 +21,12 @@ fun DonationSheetRoute(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
+    var initialized by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(Unit) {
-        viewModel.onAmountSelected(initialAmount)
+        if (!initialized) {
+            viewModel.onAmountSelected(initialAmount)
+            initialized = true
+        }
     }
     DonationSheet(
         projectName = projectName,
