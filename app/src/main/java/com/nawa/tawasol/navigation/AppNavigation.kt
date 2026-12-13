@@ -3,17 +3,19 @@ package com.nawa.tawasol.navigation
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.togetherWith
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.nawa.tawasol.data.projects
 import com.nawa.tawasol.screens.DonateScreen
 import com.nawa.tawasol.screens.HomeScreen
+import com.nawa.tawasol.screens.MoreRoute
 import com.nawa.tawasol.screens.MyDonationsRoute
 import com.nawa.tawasol.screens.ProjectDetailsScreenRoute
 import com.nawa.tawasol.screens.ProjectsScreen
@@ -37,6 +39,11 @@ fun AppNav(modifier: Modifier = Modifier) {
     NavDisplay(
         backStack = backStack,
         modifier = modifier,
+        entryDecorators = listOf(
+            rememberSaveableStateHolderNavEntryDecorator(),
+            rememberViewModelStoreNavEntryDecorator()
+        ),
+
         entryProvider = entryProvider {
 
             entry<HomeKey>(metadata = noTransition) {
@@ -67,7 +74,7 @@ fun AppNav(modifier: Modifier = Modifier) {
                 MainScaffold(BottomTabs.MyDonation, onTabSelected) { MyDonationsRoute() }
             }
             entry<MoreKey>(metadata = noTransition) {
-                MainScaffold(BottomTabs.More, onTabSelected) { Text("More") }
+                MainScaffold(BottomTabs.More, onTabSelected) { MoreRoute() }
             }
 
 

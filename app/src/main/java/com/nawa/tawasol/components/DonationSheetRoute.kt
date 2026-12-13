@@ -1,6 +1,7 @@
 package com.nawa.tawasol.components
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -11,11 +12,15 @@ import com.nawa.tawasol.ui.DonationViewModel
 fun DonationSheetRoute(
     projectName: String,
     onDismiss: () -> Unit,
+    initialAmount: Int,
     modifier: Modifier = Modifier,
     viewModel: DonationViewModel = viewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
+    LaunchedEffect(Unit) {
+        viewModel.onAmountSelected(initialAmount)
+    }
     DonationSheet(
         projectName = projectName,
         state = state,
