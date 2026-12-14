@@ -14,7 +14,7 @@ import com.nawa.tawasol.ui.theme.TawasolTheme
 
 @Composable
 fun DonationFilterChips(
-    selected: DonationFilter,
+    selected : DonationFilter,
     onFilterSelected: (DonationFilter) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -25,10 +25,10 @@ fun DonationFilterChips(
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         DonationFilter.entries.forEach { filter ->
-            DonationFilterCustomChip(
+            AppFilterChip(
                 text = stringResource(filter.label),
                 selected = filter == selected,
-                onFilterSelected = { onFilterSelected(filter) }
+                onClick = { onFilterSelected(filter) }
             )
         }
     }

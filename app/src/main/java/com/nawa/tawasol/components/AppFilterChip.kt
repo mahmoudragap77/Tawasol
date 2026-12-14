@@ -20,16 +20,16 @@ import androidx.compose.ui.unit.dp
 import com.nawa.tawasol.ui.theme.TawasolTheme
 
 @Composable
-fun DonationFilterCustomChip(
+fun AppFilterChip(
     text: String,
     selected: Boolean,
-    onFilterSelected: () -> Unit,
+    onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val colors = MaterialTheme.colorScheme
     Surface(
         selected = selected,
-        onClick = onFilterSelected,
+        onClick = onClick,
         modifier = modifier
             .heightIn(min = 40.dp)
             .semantics { role = Role.RadioButton },
@@ -56,12 +56,12 @@ fun DonationFilterCustomChip(
 
 @Preview(showSystemUi = true)
 @Composable
-private fun DonationFilterCustomChipPreview() {
+private fun AppFilterChipPreview() {
     TawasolTheme {
-        DonationFilterCustomChip(
+        AppFilterChip(
             text = "Receipts",
             selected = true,
-            onFilterSelected = {}
+            onClick = {}
         )
     }
 }

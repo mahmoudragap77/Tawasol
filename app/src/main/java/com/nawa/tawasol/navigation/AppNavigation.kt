@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
@@ -18,7 +19,8 @@ import com.nawa.tawasol.screens.HomeScreen
 import com.nawa.tawasol.screens.MoreScreenRoute
 import com.nawa.tawasol.screens.MyDonationsRoute
 import com.nawa.tawasol.screens.ProjectDetailsScreenRoute
-import com.nawa.tawasol.screens.ProjectsScreen
+import com.nawa.tawasol.screens.ProjectsScreenRoute
+import com.nawa.tawasol.ui.projects.ProjectsViewModel
 
 private val noTransition = NavDisplay.transitionSpec {
     EnterTransition.None togetherWith ExitTransition.None
@@ -48,17 +50,22 @@ fun AppNav(modifier: Modifier = Modifier) {
 
             entry<HomeKey>(metadata = noTransition) {
                 MainScaffold(BottomTabs.Home, onTabSelected) {
-                    HomeScreen(project = featuredProject)
+                    HomeScreen(
+                        project = featuredProject,
+                        onCategoryClick = { id ->
+                            if (id != 8) backStack.add(ProjectsKey(id)) // TODO: zakat calculator
+                        }
+                    )
                 }
             }
             entry<DonateKey>(metadata = noTransition) {
                 MainScaffold(BottomTabs.Donate, onTabSelected) { DonateScreen() }
             }
-            entry<ProjectsKey>(metadata = noTransition) {
+            entry<ProjectsKey>(metadata = noTransition) { key ->
                 MainScaffold(BottomTabs.Projects, onTabSelected) {
-                    ProjectsScreen(
-                        projectList = projects,
-                        onClick = { backStack.add(ProjectDetailKey(it)) }
+                    ProjectsScreenRoute(
+                        viewModel = viewModel { ProjectsViewModel(key.categoryId) },
+                        onProjectClick = { backStack.add(ProjectDetailKey(it)) }
                     )
                 }
             }

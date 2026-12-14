@@ -18,7 +18,8 @@ val projects = listOf(
         title = R.string.orphan_kafala,
         description = R.string.kafala_description,
         type = ProjectType.Monthly,
-        tagline = R.string.orphan_kafala_tagline
+        categoryId = 1,
+        tagline = R.string.orphan_kafala_tagline,
     ),
     Project(
         id = 1,
@@ -26,8 +27,8 @@ val projects = listOf(
         title = R.string.food_bag,
         description = R.string.food_bag_description,
         type = ProjectType.Monthly,
-        tagline = R.string.food_bank_tagline
-
+        categoryId = 2,
+        tagline = R.string.food_bank_tagline,
     ),
     Project(
         id = 2,
@@ -35,10 +36,11 @@ val projects = listOf(
         title = R.string.winter_blanket,
         description = R.string.winter_blanket_description,
         type = ProjectType.Seasonal,
+        categoryId = 5,
         raised = 2000,
         goal = 5000,
         endDate = "20/01/2027",
-        tagline = R.string.winter_blanket_tagline
+        tagline = R.string.winter_blanket_tagline,
     ),
     Project(
         id = 3,
@@ -46,6 +48,7 @@ val projects = listOf(
         title = R.string.patient_card,
         description = R.string.patient_card_description,
         type = ProjectType.Monthly,
+        categoryId = 3,
     ),
     Project(
         id = 4,
@@ -53,8 +56,9 @@ val projects = listOf(
         title = R.string.full_charity_hospital,
         description = R.string.full_charity_hospital_description,
         type = ProjectType.FundingGoal,
+        categoryId = 3,
         raised = 2000,
-        goal = 50000
+        goal = 50000,
     ),
     Project(
         id = 5,
@@ -62,8 +66,8 @@ val projects = listOf(
         title = R.string.full_charity_hospital,
         description = R.string.full_charity_hospital_description,
         type = ProjectType.FundingGoal,
+        categoryId = 3,
         raised = 20000,
-        goal = 5000
+        goal = 5000,
     ),
-
-    )
+)
