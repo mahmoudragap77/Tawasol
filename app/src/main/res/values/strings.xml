@@ -141,4 +141,19 @@
     <string name="more_privacy">Privacy policy</string>
     <string name="more_delete_account">Delete account</string>
     <string name="more_version">Version %1$s</string>
+
+    <string name="no_projects_in_category">No projects in this category yet</string>
+    <string name="search">Search</string>
+
+    <string name="quran_circles">Quran Memorization Circles</string>
+    <string name="quran_circles_description">Support teachers and students of the Quran in study circles</string>
+    <string name="quran_circles_tagline">The best of you are those who learn the Quran and teach it</string>
+
+    <string name="satr_marriage">Bridal Support</string>
+    <string name="satr_marriage_description">Furnishing a home for orphaned and needy brides</string>
+    <string name="satr_marriage_tagline">Protect a girl\'s dignity… and bring joy to a new home</string>
+
+    <string name="waqf_well">Water Well Waqf</string>
+    <string name="waqf_well_description">A clean drinking-water well for a village in need</string>
+    <string name="waqf_well_tagline">An ongoing charity… benefiting people for years</string>
 </resources>

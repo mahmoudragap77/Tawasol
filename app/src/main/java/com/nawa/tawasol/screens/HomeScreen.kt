@@ -42,6 +42,7 @@ import java.util.Locale
 @Composable
 fun HomeScreen(
     project: Project,
+    onCategoryClick: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val currentDay = remember {
@@ -88,8 +89,8 @@ fun HomeScreen(
             SectionTitle(text = stringResource(R.string.choose_category))
             CategoryGrid(
                 categories = categories,
-                selectedId = selectedCategoryId,
-                onCategoryClick = { selectedCategoryId = it.id }
+                selectedId = null,
+                onCategoryClick = { onCategoryClick(it.id) }
             )
         }
 
@@ -120,6 +121,7 @@ private fun HomeScreenPreview() {
     TawasolTheme {
         HomeScreen(
             project = Project(
+                categoryId = 4,
                 id = 4,
                 badge = R.string.goal,
                 title = R.string.full_charity_hospital,
@@ -128,6 +130,7 @@ private fun HomeScreenPreview() {
                 raised = 2000,
                 goal = 50000
             ),
+            onCategoryClick = {}
         )
     }
 
@@ -143,6 +146,7 @@ private fun HomeScreenNightPreview() {
     TawasolTheme {
         HomeScreen(
             project = Project(
+                categoryId = 2,
                 id = 4,
                 badge = R.string.goal,
                 title = R.string.full_charity_hospital,
@@ -151,6 +155,7 @@ private fun HomeScreenNightPreview() {
                 raised = 2000,
                 goal = 50000
             ),
+            onCategoryClick = {}
         )
     }
 

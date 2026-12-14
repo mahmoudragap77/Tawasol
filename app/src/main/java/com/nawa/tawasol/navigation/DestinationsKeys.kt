@@ -7,7 +7,7 @@ import kotlinx.serialization.Serializable
 data object HomeKey : NavKey
 
 @Serializable
-data object ProjectsKey : NavKey
+data class ProjectsKey(val categoryId: Int? = null) : NavKey
 
 @Serializable
 data object DonateKey : NavKey

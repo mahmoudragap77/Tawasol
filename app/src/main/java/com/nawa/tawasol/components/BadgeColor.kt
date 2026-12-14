@@ -80,7 +80,7 @@ private fun BadgeBoxPreview() {
                 description = R.string.full_charity_hospital_description,
                 type = ProjectType.FundingGoal,
                 raised = 2000,
-                goal = 50000
+                goal = 50000, categoryId = 5
             ),
         )
     }

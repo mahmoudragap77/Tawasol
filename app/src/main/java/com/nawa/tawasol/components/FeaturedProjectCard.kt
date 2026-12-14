@@ -198,6 +198,7 @@ private fun FeaturedProjectCardLightPreview() {
                 description = R.string.kafala_description,
                 type = ProjectType.Monthly,
                 tagline = R.string.orphan_kafala_tagline,
+                categoryId = 5
             ),
             selectedAmount = FEATURED_DEFAULT_AMOUNT,
             onDonateClick = {},
@@ -222,7 +223,8 @@ private fun FeaturedProjectCardDarkPreview() {
                 type = ProjectType.FundingGoal,
                 raised = 2000,
                 goal = 50000,
-                endDate = "20/10/2027"
+                endDate = "20/10/2027",
+                categoryId = 4
             ),
             selectedAmount = FEATURED_DEFAULT_AMOUNT,
             onDonateClick = {},

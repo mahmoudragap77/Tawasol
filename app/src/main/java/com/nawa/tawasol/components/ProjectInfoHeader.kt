@@ -66,6 +66,8 @@ private fun ProjectInfoHeaderPreview() {
                 title = R.string.orphan_kafala,
                 description = R.string.kafala_description,
                 type = ProjectType.Monthly,
+                categoryId = 0
+
             )
         )
     }
