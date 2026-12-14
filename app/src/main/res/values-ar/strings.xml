@@ -144,4 +144,16 @@
 
     <string name="no_projects_in_category">لا توجد مشاريع في هذه الفئة حالياً</string>
     <string name="search">بحث</string>
+
+    <string name="quran_circles">حلقات تحفيظ القرآن</string>
+    <string name="quran_circles_description">دعم معلمي ودارسي القرآن الكريم في الحلقات</string>
+    <string name="quran_circles_tagline">خيركم من تعلّم القرآن وعلّمه</string>
+
+    <string name="satr_marriage">تجهيز العرائس</string>
+    <string name="satr_marriage_description">تجهيز بيت الفتيات اليتيمات والمحتاجات</string>
+    <string name="satr_marriage_tagline">سَتر بنت… وفرحة بيت جديد</string>
+
+    <string name="waqf_well">وقف بئر مياه</string>
+    <string name="waqf_well_description">بئر مياه صالحة للشرب لقرية محتاجة</string>
+    <string name="waqf_well_tagline">صدقة جارية… ينتفع بها الناس لسنين</string>
 </resources>

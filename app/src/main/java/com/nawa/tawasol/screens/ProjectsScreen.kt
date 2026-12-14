@@ -145,14 +145,14 @@ private fun CategoryFilterChips(
 @Composable
 fun ChipPreview() {
 
-   TawasolTheme {
-       CategoryFilterChips(
-           categories = categories,
-           selectedCategoryId = null,
-           onCategorySelected = { },
+    TawasolTheme {
+        CategoryFilterChips(
+            categories = categories,
+            selectedCategoryId = null,
+            onCategorySelected = { },
 
-           )
-   }
+            )
+    }
 }
 
 @Preview(showSystemUi = true, locale = "ar")
@@ -161,7 +161,7 @@ private fun ProjectsScreenPreview() {
     TawasolTheme {
         ProjectsScreen(
             onProjectClick = {},
-            onSearchClick={},
+            onSearchClick = {},
             projects = projects,
             onCategorySelected = {},
             selectedCategoryId = null,

@@ -13,6 +13,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import com.nawa.tawasol.data.ZAKAT_CALCULATOR_ID
 import com.nawa.tawasol.data.projects
 import com.nawa.tawasol.screens.DonateScreen
 import com.nawa.tawasol.screens.HomeScreen
@@ -53,7 +54,7 @@ fun AppNav(modifier: Modifier = Modifier) {
                     HomeScreen(
                         project = featuredProject,
                         onCategoryClick = { id ->
-                            if (id != 8) backStack.add(ProjectsKey(id)) // TODO: zakat calculator
+                            if (id != ZAKAT_CALCULATOR_ID) backStack.add(ProjectsKey(id)) // TODO: zakat calculator
                         }
                     )
                 }

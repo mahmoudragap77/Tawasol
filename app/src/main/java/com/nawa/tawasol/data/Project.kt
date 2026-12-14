@@ -8,7 +8,7 @@ data class Project(
     @StringRes val badge: Int,
     @StringRes val title: Int,
     @StringRes val description: Int,
-    val categoryId: Int ,
+    val categoryId: Int,
     val type: ProjectType,
     val raised: Int? = null,   // لهدف التمويل بس
     val goal: Int? = null,

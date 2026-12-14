@@ -2,6 +2,7 @@ package com.nawa.tawasol.ui.projects
 
 import com.nawa.tawasol.data.Category
 import com.nawa.tawasol.data.Project
+import com.nawa.tawasol.data.ZAKAT_CALCULATOR_ID
 import com.nawa.tawasol.data.categories
 
 data class ProjectsUiState(
@@ -16,5 +17,5 @@ data class ProjectsUiState(
         } ?: projects
 
     val availableCategories: List<Category>
-        get() = categories.filter { c -> projects.any { it.categoryId == c.id } }
+        get() = categories.filter { it.id != ZAKAT_CALCULATOR_ID }
 }

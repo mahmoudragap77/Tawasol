@@ -14,7 +14,7 @@ import com.nawa.tawasol.ui.theme.TawasolTheme
 
 @Composable
 fun DonationFilterChips(
-    selected : DonationFilter,
+    selected: DonationFilter,
     onFilterSelected: (DonationFilter) -> Unit,
     modifier: Modifier = Modifier
 ) {
