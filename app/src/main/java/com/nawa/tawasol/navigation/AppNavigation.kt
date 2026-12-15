@@ -13,6 +13,7 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.nawa.tawasol.data.projects
+import com.nawa.tawasol.screens.AboutScreenRoute
 import com.nawa.tawasol.screens.DonateScreen
 import com.nawa.tawasol.screens.HomeScreen
 import com.nawa.tawasol.screens.MoreScreenRoute
@@ -73,8 +74,14 @@ fun AppNav(modifier: Modifier = Modifier) {
             entry<MyDonationsKey>(metadata = noTransition) {
                 MainScaffold(BottomTabs.MyDonation, onTabSelected) { MyDonationsRoute() }
             }
+
             entry<MoreKey>(metadata = noTransition) {
-                MainScaffold(BottomTabs.More, onTabSelected) { MoreScreenRoute() }
+                MainScaffold(BottomTabs.More, onTabSelected) {
+                    MoreScreenRoute(onAboutClick = { backStack.add(AboutKey) })
+                }
+            }
+            entry<AboutKey> {
+                AboutScreenRoute(onBackClick = { backStack.removeLastOrNull() })
             }
 
 

@@ -9,14 +9,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 
 @Composable
-fun MoreScreenRoute(modifier: Modifier = Modifier) {
+fun MoreScreenRoute(
+    onAboutClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val context = LocalContext.current
     val versionName = remember { context.appVersionName() }
 
     MoreScreen(
         versionName = versionName,
         onLoginClick = { /* TODO: auth (Firebase) */ },
-        onAboutClick = { /* TODO: about screen */ },
+        onAboutClick = onAboutClick,
         onNotificationsClick = { /* TODO: notifications screen */ },
         onLanguageClick = { /* TODO: language switch after release */ },
         onContactClick = { /* TODO: contact options */ },

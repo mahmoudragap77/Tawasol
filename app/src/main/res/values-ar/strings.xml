@@ -141,4 +141,28 @@
     <string name="more_privacy">سياسة الخصوصية</string>
     <string name="more_delete_account">حذف الحساب</string>
     <string name="more_version">الإصدار %1$s</string>
+
+    <string name="no_projects_in_category">لا توجد مشاريع في هذه الفئة حالياً</string>
+    <string name="search">بحث</string>
+
+    <string name="quran_circles">حلقات تحفيظ القرآن</string>
+    <string name="quran_circles_description">دعم معلمي ودارسي القرآن الكريم في الحلقات</string>
+    <string name="quran_circles_tagline">خيركم من تعلّم القرآن وعلّمه</string>
+
+    <string name="satr_marriage">تجهيز العرائس</string>
+    <string name="satr_marriage_description">تجهيز بيت الفتيات اليتيمات والمحتاجات</string>
+    <string name="satr_marriage_tagline">سَتر بنت… وفرحة بيت جديد</string>
+
+    <string name="waqf_well">وقف بئر مياه</string>
+    <string name="waqf_well_description">بئر مياه صالحة للشرب لقرية محتاجة</string>
+    <string name="waqf_well_tagline">صدقة جارية… ينتفع بها الناس لسنين</string>
+
+    <string name="about_us">من نحن</string>
+    <string name="about_us_body">جمعية خيرية تعمل منذ عشرات السنين، وتخدم المئات من الأسر والآلاف من الأفراد شهرياً بفضل الله، بمشاريع متنوعة للضعفاء المحتاجين ولعموم الناس.</string>
+    <string name="about_goals_title">أهدافنا القادمة</string>
+    <string name="about_goal_hospital">إنشاء مستشفى خيري متكامل</string>
+    <string name="about_goal_quran_school">إنشاء مدرسة للقرآن الكريم متكاملة</string>
+    <string name="about_goal_waqf">إقامة مشروعات وقف تخدم عموم الناس</string>
+    <string name="about_call_us">اتصل بنا</string>
+    <string name="about_whatsapp">واتساب</string>
 </resources>
