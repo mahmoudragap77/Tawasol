@@ -156,4 +156,13 @@
     <string name="waqf_well">وقف بئر مياه</string>
     <string name="waqf_well_description">بئر مياه صالحة للشرب لقرية محتاجة</string>
     <string name="waqf_well_tagline">صدقة جارية… ينتفع بها الناس لسنين</string>
+
+    <string name="about_us">من نحن</string>
+    <string name="about_us_body">جمعية خيرية تعمل منذ عشرات السنين، وتخدم المئات من الأسر والآلاف من الأفراد شهرياً بفضل الله، بمشاريع متنوعة للضعفاء المحتاجين ولعموم الناس.</string>
+    <string name="about_goals_title">أهدافنا القادمة</string>
+    <string name="about_goal_hospital">إنشاء مستشفى خيري متكامل</string>
+    <string name="about_goal_quran_school">إنشاء مدرسة للقرآن الكريم متكاملة</string>
+    <string name="about_goal_waqf">إقامة مشروعات وقف تخدم عموم الناس</string>
+    <string name="about_call_us">اتصل بنا</string>
+    <string name="about_whatsapp">واتساب</string>
 </resources>

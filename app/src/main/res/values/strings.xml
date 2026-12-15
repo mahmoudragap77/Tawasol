@@ -60,7 +60,6 @@
     <string name="food_bank_tagline">No one sleeps hungry</string>
     <string name="winter_blanket_tagline">A warm blanket… shields a family from winter\'s cold</string>
 
-
     <string name="of_goal_egp">From %1$,d EGP</string>
     <string name="remaining">Remaining %1$,d EGP</string>
     <string name="ends_on">Ends %1$s</string>
@@ -94,7 +93,6 @@
     <string name="copy_number">Copy number</string>
     <string name="send_receipt">Transferred? Send the receipt</string>
     <string name="donation_receipt_note">We confirm your donation and send you a receipt · Registration No. 2800 of 2021</string>
-
 
     <string name="donations">%1$d Donations</string>
 
@@ -156,4 +154,12 @@
     <string name="waqf_well">Water Well Waqf</string>
     <string name="waqf_well_description">A clean drinking-water well for a village in need</string>
     <string name="waqf_well_tagline">An ongoing charity… benefiting people for years</string>
+    <string name="about_us">About Us</string>
+    <string name="about_us_body">A charity that has been working for decades, serving hundreds of families and thousands of individuals every month, by the grace of God, through diverse projects for the needy and the general public.</string>
+    <string name="about_goals_title">Our upcoming goals</string>
+    <string name="about_goal_hospital">Build a fully equipped charity hospital</string>
+    <string name="about_goal_quran_school">Build a complete Quran school</string>
+    <string name="about_goal_waqf">Establish waqf projects that serve everyone</string>
+    <string name="about_call_us">Call us</string>
+    <string name="about_whatsapp">WhatsApp</string>
 </resources>
