@@ -25,10 +25,10 @@ fun DonationFilterChips(
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         DonationFilter.entries.forEach { filter ->
-            DonationFilterCustomChip(
+            AppFilterChip(
                 text = stringResource(filter.label),
                 selected = filter == selected,
-                onFilterSelected = { onFilterSelected(filter) }
+                onClick = { onFilterSelected(filter) }
             )
         }
     }

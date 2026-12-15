@@ -90,6 +90,7 @@ private fun DonationBreakdownCardPreview() {
                 title = R.string.orphan_kafala,
                 description = R.string.kafala_description,
                 type = ProjectType.Monthly,
+                categoryId = 5
             ),
         )
     }

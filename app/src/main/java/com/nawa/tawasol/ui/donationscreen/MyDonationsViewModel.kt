@@ -17,7 +17,6 @@ class MyDonationsViewModel(
     val uiState = _uiState.asStateFlow()
 
     init {
-
         viewModelScope.launch {
             repository.getDonations().collect { list ->
                 _uiState.update { it.copy(donations = list) }
