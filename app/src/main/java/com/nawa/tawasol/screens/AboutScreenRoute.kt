@@ -25,12 +25,12 @@ fun AboutScreenRoute(
     )
 }
 
-private fun Context.dial(phone: String) {
+fun Context.dial(phone: String) {
     if (phone.isBlank()) return
     safeStart(Intent(Intent.ACTION_DIAL, "tel:$phone".toUri()))
 }
 
-private fun Context.openWhatsApp(number: String) {
+fun Context.openWhatsApp(number: String) {
     if (number.isBlank()) return
     safeStart(Intent(Intent.ACTION_VIEW, "https://wa.me/$number".toUri()))
 }

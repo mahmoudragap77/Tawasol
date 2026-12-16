@@ -33,42 +33,49 @@ fun CategoryItem(
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
-    Column(
-        modifier = modifier.selectable(
-            selected = selected,
-            onClick = onClick,
-            role = Role.RadioButton
-        ),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+    Box(
+        modifier = modifier
+            .clip(RoundedCornerShape(12.dp))
+            .selectable(
+                selected = selected,
+                onClick = onClick,
+                role = Role.RadioButton,
+            ),
+        contentAlignment = Alignment.Center
     ) {
-        Box(
-            modifier = Modifier
-                .size(58.dp)
-                .clip(RoundedCornerShape(18.dp))
-                .background(if (selected) colors.primaryContainer else colors.surface)
-                .border(
-                    width = 1.dp,
-                    color = if (selected) colors.secondaryContainer else colors.outlineVariant,
-                    shape = RoundedCornerShape(18.dp)
-                ),
-            contentAlignment = Alignment.Center
+        Column(
+            modifier = Modifier,
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Icon(
-                painter = painterResource(category.icon),
-                contentDescription = null,
-                tint = colors.onSurface,
-                modifier = Modifier.size(22.dp)
+            Box(
+                modifier = Modifier
+                    .size(58.dp)
+                    .clip(RoundedCornerShape(18.dp))
+                    .background(if (selected) colors.primaryContainer else colors.surface)
+                    .border(
+                        width = 1.dp,
+                        color = if (selected) colors.secondaryContainer else colors.outlineVariant,
+                        shape = RoundedCornerShape(18.dp)
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    painter = painterResource(category.icon),
+                    contentDescription = null,
+                    tint = colors.onSurface,
+                    modifier = Modifier.size(22.dp)
+                )
+            }
+            Text(
+                text = stringResource(category.name),
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+                textAlign = TextAlign.Center,
+                maxLines = 2,
+                color = colors.onSurface
             )
         }
-        Text(
-            text = stringResource(category.name),
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-            textAlign = TextAlign.Center,
-            maxLines = 2,
-            color = colors.onSurface
-        )
     }
 }
 

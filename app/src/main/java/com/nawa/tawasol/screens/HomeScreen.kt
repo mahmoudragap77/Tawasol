@@ -26,7 +26,7 @@ import com.nawa.tawasol.components.DonationSheetRoute
 import com.nawa.tawasol.components.FeaturedProjectCard
 import com.nawa.tawasol.components.HomeHeader
 import com.nawa.tawasol.components.ImpactStatCard
-import com.nawa.tawasol.components.OrganizationInfoCard
+import com.nawa.tawasol.components.OrganizationCallInfo
 import com.nawa.tawasol.components.SectionTitle
 import com.nawa.tawasol.data.FEATURED_DEFAULT_AMOUNT
 import com.nawa.tawasol.data.Project
@@ -54,6 +54,10 @@ fun HomeScreen(
     var selectedCategoryId by rememberSaveable { mutableStateOf<Int?>(8) }
 
     var showDonationSheet by rememberSaveable { mutableStateOf(false) }
+
+    var showContactDialog by remember {
+        mutableStateOf(false)
+    }
     Column(
         modifier = modifier
             .verticalScroll(
@@ -108,9 +112,8 @@ fun HomeScreen(
             }
         }
 
-        OrganizationInfoCard(
-            onContactClick = {},
-        )
+        OrganizationCallInfo()
+
 
     }
 }

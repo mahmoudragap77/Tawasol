@@ -3,6 +3,7 @@ package com.nawa.tawasol.components
 import android.content.res.Configuration
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,6 +22,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -77,11 +79,9 @@ private fun TabItem(
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
-    val highlighted = selected || tab.isCenterAction
 
     val pillColor by animateColorAsState(
         targetValue = when {
-            tab.isCenterAction -> colors.primary
             selected -> colors.primaryContainer
             else -> Color.Transparent
         },
@@ -89,20 +89,27 @@ private fun TabItem(
     )
     val iconColor by animateColorAsState(
         targetValue = when {
-            tab.isCenterAction -> colors.onPrimary
             selected -> colors.onPrimaryContainer
             else -> colors.onSurfaceVariant
         },
         label = "tabIcon",
     )
     val labelColor by animateColorAsState(
-        targetValue = if (highlighted) colors.primary else colors.onSurfaceVariant,
+        targetValue = if (selected) colors.primary else colors.onSurfaceVariant,
         label = "tabLabel",
     )
 
+    val interaction = remember { MutableInteractionSource() }
     Column(
         modifier = modifier
-            .selectable(selected = selected, onClick = onClick, role = Role.Tab)
+            .selectable(
+                selected = selected,
+                onClick = onClick,
+                role = Role.Tab,
+                indication = null,
+                interactionSource = interaction
+            )
+            .pressScale(interaction)
             .padding(vertical = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -124,7 +131,7 @@ private fun TabItem(
         Text(
             text = stringResource(tab.label),
             style = MaterialTheme.typography.labelSmall,
-            fontWeight = if (highlighted) FontWeight.Bold else FontWeight.Normal,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
             color = labelColor,
             maxLines = 1,
             softWrap = false,

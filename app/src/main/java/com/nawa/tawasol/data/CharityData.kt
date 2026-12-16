@@ -24,7 +24,7 @@ data class AboutInfo(
 )
 
 val aboutInfo = AboutInfo(
-    logo = R.drawable.logo,
+    logo = R.mipmap.ic_launcher_round,
     name = R.string.charity_name,
     location = R.string.shoha_mansoura_egypt,
     registrationTitle = R.string.org_registered_title,

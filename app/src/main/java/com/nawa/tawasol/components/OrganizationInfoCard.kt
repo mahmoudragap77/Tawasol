@@ -92,7 +92,7 @@ fun OrganizationInfoCard(
     }
 }
 
-@Preview
+@Preview(locale = "ar")
 @Composable
 private fun OrganizationInfoCardPreview() {
     OrganizationInfoCard(
