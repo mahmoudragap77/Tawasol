@@ -13,7 +13,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 @Composable
 fun Modifier.pressScale(
     interactionSource: InteractionSource,
-    pressedScale: Float = 0.90f,
+    pressedScale: Float = 0.96f,
 ): Modifier {
     val pressed by interactionSource.collectIsPressedAsState()
     val scale: Float by animateFloatAsState(

@@ -106,8 +106,6 @@
     <string name="filter_updates">Project updates</string>
 
     <!-- Summary card -->
-    <string name="my_donations_title">My donations</string>
-    <string name="my_donations_tab">My Impact</string>
     <string name="donations_total_label">Total donated this year</string>
     <string name="total_amount_egp">%1$,d EGP</string>
     <string name="projects_count">%1$d projects</string>
@@ -160,6 +158,15 @@
     <string name="about_goal_hospital">Build a fully equipped charity hospital</string>
     <string name="about_goal_quran_school">Build a complete Quran school</string>
     <string name="about_goal_waqf">Establish waqf projects that serve everyone</string>
-    <string name="about_call_us">Call us</string>
-    <string name="about_whatsapp">WhatsApp</string>
+
+
+    <string name="contact_dialog_title">How would you like to connect?</string>
+    <string name="call_us">Call</string>
+    <string name="whatsapp">WhatsApp</string>
+    <string name="cancel">Cancel</string>
+
+
+    <string name="my_donations_tab">My Impact</string>
+    <string name="my_donations_title">My Impact</string>
+
 </resources>

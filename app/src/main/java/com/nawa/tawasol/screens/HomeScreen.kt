@@ -21,12 +21,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.nawa.tawasol.R
 import com.nawa.tawasol.components.CategoryGrid
+import com.nawa.tawasol.components.ContactOptionsDialog
 import com.nawa.tawasol.components.DayBanner
 import com.nawa.tawasol.components.DonationSheetRoute
 import com.nawa.tawasol.components.FeaturedProjectCard
 import com.nawa.tawasol.components.HomeHeader
 import com.nawa.tawasol.components.ImpactStatCard
-import com.nawa.tawasol.components.OrganizationCallInfo
+import com.nawa.tawasol.components.OrganizationInfoCard
 import com.nawa.tawasol.components.SectionTitle
 import com.nawa.tawasol.data.FEATURED_DEFAULT_AMOUNT
 import com.nawa.tawasol.data.Project
@@ -38,11 +39,13 @@ import java.time.LocalDate
 import java.time.format.TextStyle
 import java.util.Locale
 
-
 @Composable
 fun HomeScreen(
     project: Project,
     onCategoryClick: (Int) -> Unit,
+    onNotificationClick: () -> Unit,
+    onCallClick: () -> Unit,
+    onWhatsAppClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val currentDay = remember {
@@ -51,60 +54,43 @@ fun HomeScreen(
             .getDisplayName(TextStyle.FULL, Locale.getDefault())
     }
     var selectedAmount by rememberSaveable { mutableIntStateOf(FEATURED_DEFAULT_AMOUNT) }
-    var selectedCategoryId by rememberSaveable { mutableStateOf<Int?>(8) }
-
     var showDonationSheet by rememberSaveable { mutableStateOf(false) }
+    var showContactDialog by rememberSaveable { mutableStateOf(false) }
 
-    var showContactDialog by remember {
-        mutableStateOf(false)
-    }
     Column(
         modifier = modifier
-            .verticalScroll(
-                rememberScrollState()
-            )
+            .verticalScroll(rememberScrollState())
             .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        HomeHeader(
-            onNotificationClick = {},
-        )
+        HomeHeader(onNotificationClick = onNotificationClick)
+
         DayBanner(
             currentDay = currentDay,
-            onDonateClick = {},
+            onDonateClick = { showDonationSheet = true },
         )
+
         FeaturedProjectCard(
             project = project,
             selectedAmount = selectedAmount,
             onAmountSelected = { selectedAmount = it },
             onDonateClick = { showDonationSheet = true },
+        )
 
-            )
-        if (showDonationSheet) {
-            DonationSheetRoute(
-                projectName = stringResource(project.title),
-                initialAmount = selectedAmount,
-                onDismiss = { showDonationSheet = false }
-            )
-        }
-        Column(
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
+        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             SectionTitle(text = stringResource(R.string.choose_category))
             CategoryGrid(
                 categories = categories,
                 selectedId = null,
-                onCategoryClick = { onCategoryClick(it.id) }
+                onCategoryClick = { onCategoryClick(it.id) },
             )
         }
 
-        Column(
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             SectionTitle(text = stringResource(R.string.our_impact))
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 impactStats.forEach { stat ->
                     ImpactStatCard(stat = stat, modifier = Modifier.weight(1f))
@@ -112,54 +98,66 @@ fun HomeScreen(
             }
         }
 
-        OrganizationCallInfo()
+        OrganizationInfoCard(onContactClick = { showContactDialog = true })
+    }
 
+    if (showDonationSheet) {
+        DonationSheetRoute(
+            projectName = stringResource(project.title),
+            initialAmount = selectedAmount,
+            onDismiss = { showDonationSheet = false },
+        )
+    }
 
+    if (showContactDialog) {
+        ContactOptionsDialog(
+            onDismiss = { showContactDialog = false },
+            onCallClick = onCallClick,
+            onWhatsAppClick = onWhatsAppClick,
+        )
     }
 }
+
+private val previewProject = Project(
+    categoryId = 4,
+    id = 4,
+    badge = R.string.goal,
+    title = R.string.full_charity_hospital,
+    description = R.string.full_charity_hospital_description,
+    type = ProjectType.FundingGoal,
+    raised = 2000,
+    goal = 50000,
+)
 
 @Preview(showSystemUi = true, locale = "ar")
 @Composable
 private fun HomeScreenPreview() {
     TawasolTheme {
         HomeScreen(
-            project = Project(
-                categoryId = 4,
-                id = 4,
-                badge = R.string.goal,
-                title = R.string.full_charity_hospital,
-                description = R.string.full_charity_hospital_description,
-                type = ProjectType.FundingGoal,
-                raised = 2000,
-                goal = 50000
-            ),
-            onCategoryClick = {}
+            project = previewProject,
+            onCategoryClick = {},
+            onNotificationClick = {},
+            onCallClick = {},
+            onWhatsAppClick = {},
         )
     }
-
 }
 
 @Preview(
-    showSystemUi = true, locale = "ar",
+    showSystemUi = true,
+    locale = "ar",
     uiMode = Configuration.UI_MODE_NIGHT_YES or Configuration.UI_MODE_TYPE_NORMAL,
-    showBackground = true
+    showBackground = true,
 )
 @Composable
 private fun HomeScreenNightPreview() {
     TawasolTheme {
         HomeScreen(
-            project = Project(
-                categoryId = 2,
-                id = 4,
-                badge = R.string.goal,
-                title = R.string.full_charity_hospital,
-                description = R.string.full_charity_hospital_description,
-                type = ProjectType.FundingGoal,
-                raised = 2000,
-                goal = 50000
-            ),
-            onCategoryClick = {}
+            project = previewProject,
+            onCategoryClick = {},
+            onNotificationClick = {},
+            onCallClick = {},
+            onWhatsAppClick = {},
         )
     }
-
 }

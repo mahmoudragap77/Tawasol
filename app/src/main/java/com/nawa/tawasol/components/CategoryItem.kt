@@ -2,6 +2,7 @@ package com.nawa.tawasol.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,6 +13,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -33,49 +35,49 @@ fun CategoryItem(
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
-    Box(
+    val interaction = remember { MutableInteractionSource() }
+
+    Column(
         modifier = modifier
             .clip(RoundedCornerShape(12.dp))
             .selectable(
                 selected = selected,
                 onClick = onClick,
                 role = Role.RadioButton,
-            ),
-        contentAlignment = Alignment.Center
+                indication = null,
+                interactionSource = interaction,
+            )
+            .pressScale(interaction),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Column(
-            modifier = Modifier,
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+        Box(
+            modifier = Modifier
+                .size(58.dp)
+                .clip(RoundedCornerShape(18.dp))
+                .background(if (selected) colors.primaryContainer else colors.surface)
+                .border(
+                    width = 1.dp,
+                    color = if (selected) colors.secondaryContainer else colors.outlineVariant,
+                    shape = RoundedCornerShape(18.dp)
+                ),
+            contentAlignment = Alignment.Center
         ) {
-            Box(
-                modifier = Modifier
-                    .size(58.dp)
-                    .clip(RoundedCornerShape(18.dp))
-                    .background(if (selected) colors.primaryContainer else colors.surface)
-                    .border(
-                        width = 1.dp,
-                        color = if (selected) colors.secondaryContainer else colors.outlineVariant,
-                        shape = RoundedCornerShape(18.dp)
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    painter = painterResource(category.icon),
-                    contentDescription = null,
-                    tint = colors.onSurface,
-                    modifier = Modifier.size(22.dp)
-                )
-            }
-            Text(
-                text = stringResource(category.name),
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-                textAlign = TextAlign.Center,
-                maxLines = 2,
-                color = colors.onSurface
+            Icon(
+                painter = painterResource(category.icon),
+                contentDescription = null,
+                tint = colors.onSurface,
+                modifier = Modifier.size(22.dp)
             )
         }
+        Text(
+            text = stringResource(category.name),
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+            textAlign = TextAlign.Center,
+            maxLines = 2,
+            color = colors.onSurface
+        )
     }
 }
 

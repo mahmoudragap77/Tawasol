@@ -2,6 +2,7 @@ package com.nawa.tawasol.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,6 +19,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -32,6 +34,7 @@ import com.nawa.tawasol.components.IconTextRow
 import com.nawa.tawasol.components.OutlinedInfoCard
 import com.nawa.tawasol.components.RegistrationCard
 import com.nawa.tawasol.components.ScreenHeader
+import com.nawa.tawasol.components.pressScale
 import com.nawa.tawasol.data.AboutInfo
 import com.nawa.tawasol.data.aboutInfo
 import com.nawa.tawasol.ui.theme.TawasolTheme
@@ -45,6 +48,7 @@ fun AboutScreen(
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
+    val interaction = remember { MutableInteractionSource() }
 
     Column(
         modifier = modifier
@@ -118,12 +122,18 @@ fun AboutScreen(
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     OutlinedButton(
                         onClick = onCallClick,
-                        modifier = Modifier.weight(1f)
-                    ) { Text(stringResource(R.string.about_call_us)) }
+                        interactionSource = interaction,
+                        modifier = Modifier
+                            .weight(1f)
+                            .pressScale(interaction),
+                    ) { Text(stringResource(R.string.call_us)) }
                     Button(
                         onClick = onWhatsAppClick,
-                        modifier = Modifier.weight(1f)
-                    ) { Text(stringResource(R.string.about_whatsapp)) }
+                        interactionSource = interaction,
+                        modifier = Modifier
+                            .weight(1f)
+                            .pressScale(interaction)
+                    ) { Text(stringResource(R.string.whatsapp)) }
                 }
             }
         }
