@@ -30,7 +30,7 @@ fun ScreenHeader(
         verticalAlignment = Alignment.CenterVertically
     ) {
         HeaderIcon(
-            painter = painterResource(R.drawable.arrow_right),
+            painter = painterResource(R.drawable.arrow_back),
             description = stringResource(R.string.back),
             onClick = onBackClick,
             containerColor = MaterialTheme.colorScheme.background

@@ -17,7 +17,7 @@ import com.nawa.tawasol.data.ZAKAT_CALCULATOR_ID
 import com.nawa.tawasol.data.projects
 import com.nawa.tawasol.screens.AboutScreenRoute
 import com.nawa.tawasol.screens.DonateScreen
-import com.nawa.tawasol.screens.HomeScreen
+import com.nawa.tawasol.screens.HomeScreenRoute
 import com.nawa.tawasol.screens.MoreScreenRoute
 import com.nawa.tawasol.screens.MyDonationsRoute
 import com.nawa.tawasol.screens.ProjectDetailsScreenRoute
@@ -52,11 +52,12 @@ fun AppNav(modifier: Modifier = Modifier) {
 
             entry<HomeKey>(metadata = noTransition) {
                 MainScaffold(BottomTabs.Home, onTabSelected) {
-                    HomeScreen(
+                    HomeScreenRoute(
                         project = featuredProject,
                         onCategoryClick = { id ->
                             if (id != ZAKAT_CALCULATOR_ID) backStack.add(ProjectsKey(id)) // TODO: zakat calculator
-                        }
+                        },
+                        onNotificationClick = {},
                     )
                 }
             }
