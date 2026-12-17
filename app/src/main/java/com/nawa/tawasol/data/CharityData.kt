@@ -36,6 +36,6 @@ val aboutInfo = AboutInfo(
         AboutGoal(R.drawable.waqf, R.string.about_goal_waqf),
     ),
     address = R.string.org_address,
-    phone = "01091137944",
-    whatsApp = "+201091137944",
+    phone = "0100000000",
+    whatsApp = "20100000000",
 )

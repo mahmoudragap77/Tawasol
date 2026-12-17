@@ -3,6 +3,7 @@ package com.nawa.tawasol.components
 import android.content.res.Configuration
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,6 +24,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -51,6 +53,8 @@ fun FeaturedProjectCard(
     val raised = project.raised
     val goal = project.goal
     val endDate = project.endDate
+
+    val interaction = remember { MutableInteractionSource() }
 
     Card(
         shape = RoundedCornerShape(12.dp),
@@ -161,10 +165,12 @@ fun FeaturedProjectCard(
 
             Button(
                 onClick = onDonateClick,
+                interactionSource = interaction,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp)
-                    .height(56.dp),
+                    .height(56.dp)
+                    .pressScale(interaction),
                 shape = RoundedCornerShape(28.dp)
             ) {
                 Text(

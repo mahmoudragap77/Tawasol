@@ -2,6 +2,7 @@ package com.nawa.tawasol.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,6 +18,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -154,23 +156,29 @@ private fun DonationActions(
     onReceiptClick: () -> Unit,
     onDonateAgainClick: () -> Unit,
 ) {
+    val receiptInteraction = remember { MutableInteractionSource() }
+    val donateAgainInteraction = remember { MutableInteractionSource() }
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         OutlinedButton(
             onClick = onReceiptClick,
+            interactionSource = receiptInteraction,
             modifier = Modifier
                 .weight(1f)
-                .height(48.dp),
+                .height(48.dp)
+                .pressScale(receiptInteraction),
         ) {
             Text(stringResource(R.string.receipt_pdf))
         }
         Button(
             onClick = onDonateAgainClick,
+            interactionSource = donateAgainInteraction,
             modifier = Modifier
                 .weight(1f)
-                .height(48.dp),
+                .height(48.dp)
+                .pressScale(donateAgainInteraction),
         ) {
             Text(stringResource(R.string.donate_again))
         }

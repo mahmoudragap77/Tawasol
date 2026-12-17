@@ -2,6 +2,7 @@ package com.nawa.tawasol.components
 
 import android.content.res.Configuration
 import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -15,6 +16,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -30,7 +32,7 @@ import com.nawa.tawasol.ui.theme.TawasolTheme
 @Composable
 fun DayBanner(currentDay: String, onDonateClick: () -> Unit, modifier: Modifier = Modifier) {
 
-
+    val interaction = remember { MutableInteractionSource() }
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -66,7 +68,9 @@ fun DayBanner(currentDay: String, onDonateClick: () -> Unit, modifier: Modifier 
         Button(
             onClick = onDonateClick,
             modifier = Modifier
-                .size(64.dp, 48.dp),
+                .size(64.dp, 48.dp)
+                .pressScale(interaction),
+            interactionSource = interaction,
             shape = CircleShape,
             contentPadding = PaddingValues(
                 0.dp

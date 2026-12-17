@@ -108,8 +108,7 @@
     <string name="filter_updates">تحديثات المشاريع</string>
 
     <!-- Summary card -->
-    <string name="my_donations_title">تبرعاتي</string>
-    <string name="my_donations_tab">تبرعاتي</string>
+
     <string name="donations_total_label">إجمالي ما تبرعت به هذا العام</string>
     <string name="total_amount_egp">%1$,d ج.م</string>
     <string name="projects_count">%1$d مشاريع</string>
@@ -163,6 +162,15 @@
     <string name="about_goal_hospital">إنشاء مستشفى خيري متكامل</string>
     <string name="about_goal_quran_school">إنشاء مدرسة للقرآن الكريم متكاملة</string>
     <string name="about_goal_waqf">إقامة مشروعات وقف تخدم عموم الناس</string>
-    <string name="about_call_us">اتصل بنا</string>
-    <string name="about_whatsapp">واتساب</string>
+
+
+    <string name="contact_dialog_title">إزاي تحب تتواصل معنا؟</string>
+    <string name="call_us">اتصال</string>
+    <string name="whatsapp">واتساب</string>
+    <string name="cancel">إلغاء</string>
+
+    <string name="my_donations_tab">أثري</string>
+    <string name="my_donations_title">أثري</string>
+
+
 </resources>

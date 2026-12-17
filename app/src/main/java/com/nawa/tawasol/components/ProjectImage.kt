@@ -46,9 +46,8 @@ fun ProjectImage(
                 .padding(8.dp),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-
             HeaderIcon(
-                painter = painterResource(R.drawable.arrow_right),
+                painter = painterResource(R.drawable.arrow_back),
                 description = stringResource(R.string.back),
                 onClick = onBackClick
             )
