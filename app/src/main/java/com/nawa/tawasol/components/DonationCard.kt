@@ -156,28 +156,29 @@ private fun DonationActions(
     onReceiptClick: () -> Unit,
     onDonateAgainClick: () -> Unit,
 ) {
-    val interaction = remember { MutableInteractionSource() }
+    val receiptInteraction = remember { MutableInteractionSource() }
+    val donateAgainInteraction = remember { MutableInteractionSource() }
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         OutlinedButton(
             onClick = onReceiptClick,
-            interactionSource = interaction,
+            interactionSource = receiptInteraction,
             modifier = Modifier
                 .weight(1f)
                 .height(48.dp)
-                .pressScale(interaction),
+                .pressScale(receiptInteraction),
         ) {
             Text(stringResource(R.string.receipt_pdf))
         }
         Button(
             onClick = onDonateAgainClick,
-            interactionSource = interaction,
+            interactionSource = donateAgainInteraction,
             modifier = Modifier
                 .weight(1f)
                 .height(48.dp)
-                .pressScale(interaction),
+                .pressScale(donateAgainInteraction),
         ) {
             Text(stringResource(R.string.donate_again))
         }
