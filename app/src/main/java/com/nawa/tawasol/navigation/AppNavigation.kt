@@ -7,7 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
@@ -67,7 +67,9 @@ fun AppNav(modifier: Modifier = Modifier) {
             entry<ProjectsKey>(metadata = noTransition) { key ->
                 MainScaffold(BottomTabs.Projects, onTabSelected) {
                     ProjectsScreenRoute(
-                        viewModel = viewModel { ProjectsViewModel(key.categoryId) },
+                        viewModel = hiltViewModel<ProjectsViewModel, ProjectsViewModel.Factory>(
+                            creationCallback = { factory -> factory.create(key.categoryId) }
+                        ),
                         onProjectClick = { backStack.add(ProjectDetailKey(it)) }
                     )
                 }

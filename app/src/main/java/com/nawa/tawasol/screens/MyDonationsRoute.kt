@@ -3,14 +3,14 @@ package com.nawa.tawasol.screens
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nawa.tawasol.ui.donationscreen.MyDonationsViewModel
 
 @Composable
 fun MyDonationsRoute(
     modifier: Modifier = Modifier,
-    viewModel: MyDonationsViewModel = viewModel(),
+    viewModel: MyDonationsViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 

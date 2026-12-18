@@ -34,6 +34,7 @@ The app is Arabic-first (RTL) and supports Dark Mode.
 | UI | Jetpack Compose + Material 3 |
 | Navigation | Navigation 3 (`NavKey` + `NavDisplay`) with a Bottom Navigation (the 5-tab layout comes later) |
 | State | `ViewModel` + `StateFlow` (`collectAsStateWithLifecycle`), Kotlin Coroutines & `Flow` |
+| Dependency Injection | Hilt (with KSP) + `hilt-lifecycle-viewmodel-compose` for `hiltViewModel()` |
 | Serialization | kotlinx.serialization (for nav keys) |
 | Font | IBM Plex (`res/font/ibmfont.ttf`) |
 | Min SDK / Target SDK | 30 / 37 |
@@ -44,15 +45,17 @@ The app is Arabic-first (RTL) and supports Dark Mode.
 
 ```
 com.nawa.tawasol
-├── MainActivity.kt          # Entry point → TawasolTheme + AppNav
+├── TawasolApp.kt            # @HiltAndroidApp Application class
+├── MainActivity.kt          # @AndroidEntryPoint entry point → TawasolTheme + AppNav
+├── di/                      # RepositoryModule (@Binds: repository interface → implementation)
 ├── navigation/
 │   ├── AppNavigation.kt     # Scaffold + NavigationBar + NavDisplay
 │   └── DestinationsKeys.kt  # HomeKey, ProjectsKey, DonateKey, MyDonationsKey, ProjectDetailKey(id)
 ├── screens/                 # Home, Projects, ProjectDetails, MyDonations (Route + Screen), Donate
 ├── components/              # Reusable composables (cards, header, chips, donation sheet...)
 ├── data/                    # Project, Donation, MonthlySponsorship, PaymentMethod + static data
-├── repository/              # DonationsRepository (interface) + FakeDonationsRepository
-└── ui/                      # DonationViewModel, MyDonationsViewModel + UI states, theme (light & dark)
+├── repository/              # Projects/Donations repositories (interfaces) + their Fake implementations
+└── ui/                      # @HiltViewModel ViewModels (Donation, MyDonations, Projects) + UI states, theme (light & dark)
 ```
 
 - **screens:** each screen lives in its own file with Light and Dark previews.
@@ -60,7 +63,9 @@ com.nawa.tawasol
 - **data:** static data for now (`ProjectsData.kt`, `Category.kt`); all texts live in `strings.xml` (Arabic in `values-ar`).
 - **ProjectDetailsScreenRoute:** takes the `id` from the nav key, finds the project and holds the state (selected amount), while `ProjectDetailsScreen` is stateless and only renders.
 - **Route / Screen split:** `MyDonationsRoute` reads the `ViewModel`, while `MyDonationsScreen` is stateless and previewable.
-- **Repository pattern:** the `ViewModel` depends on the `DonationsRepository` interface, so the fake data source can later be replaced by Room or an API without touching the UI.
+- **Repository pattern:** the `ViewModel` depends on the `DonationsRepository` / `ProjectsRepository` interfaces, so the fake data source can later be replaced by Room or Firebase without touching the UI.
+- **Dependency injection (Hilt):** `RepositoryModule` binds each repository interface to its implementation, and ViewModels receive them through their constructor (`@HiltViewModel` + `@Inject`). Swapping the data source later means changing one line in the module.
+- **`ProjectsViewModel`** needs the category id from the navigation key, so it uses assisted injection (`@AssistedInject` + `@AssistedFactory`) and is created with `hiltViewModel(creationCallback = ...)` inside the Navigation 3 entry.
 - **Derived values** (total amount, projects count, filtered list) are computed from the donations list instead of being stored in the UI state.
 
 ---
@@ -74,7 +79,7 @@ com.nawa.tawasol
 - [x] Home screen
 - [x] Donation sheet (with `ViewModel`)
 - [x] My Donations screen (with `Flow` + Repository)
-- [ ] Dependency injection (Hilt)
+- [x] Dependency injection (Hilt)
 - [ ] Local database (Room) and notifications
 - [ ] Donate screen
 - [ ] Remaining screens (5-tab Bottom Navigation)

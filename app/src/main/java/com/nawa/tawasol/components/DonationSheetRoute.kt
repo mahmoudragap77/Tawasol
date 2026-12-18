@@ -7,8 +7,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nawa.tawasol.ui.DonationViewModel
 
 @Composable
@@ -17,7 +17,7 @@ fun DonationSheetRoute(
     onDismiss: () -> Unit,
     initialAmount: Int,
     modifier: Modifier = Modifier,
-    viewModel: DonationViewModel = viewModel(),
+    viewModel: DonationViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 

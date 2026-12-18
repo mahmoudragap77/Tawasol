@@ -2,13 +2,15 @@ package com.nawa.tawasol.ui
 
 import androidx.lifecycle.ViewModel
 import com.nawa.tawasol.data.PaymentMethod
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import javax.inject.Inject
 
-
-class DonationViewModel : ViewModel() {
+@HiltViewModel
+class DonationViewModel @Inject constructor() : ViewModel() {
 
     private val _uiState = MutableStateFlow(DonationUiState())
     val uiState: StateFlow<DonationUiState> = _uiState.asStateFlow()

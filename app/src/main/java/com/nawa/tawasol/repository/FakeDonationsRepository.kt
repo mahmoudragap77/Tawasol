@@ -6,8 +6,9 @@ import com.nawa.tawasol.data.MonthlySponsorship
 import com.nawa.tawasol.data.PaymentMethod
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
+import javax.inject.Inject
 
-class FakeDonationsRepository : DonationsRepository {
+class FakeDonationsRepository @Inject constructor() : DonationsRepository {
 
     private val donations = listOf(
         Donation(
