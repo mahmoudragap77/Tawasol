@@ -1,7 +1,6 @@
 package com.nawa.tawasol.screens
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -23,7 +22,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.nawa.tawasol.R
 import com.nawa.tawasol.components.AppFilterChip
+import com.nawa.tawasol.components.EmptyView
+import com.nawa.tawasol.components.ErrorView
 import com.nawa.tawasol.components.HeaderIcon
+import com.nawa.tawasol.components.LoadingView
 import com.nawa.tawasol.components.ProjectCard
 import com.nawa.tawasol.data.Category
 import com.nawa.tawasol.data.Project
@@ -37,6 +39,9 @@ fun ProjectsScreen(
     projects: List<Project>,
     categories: List<Category>,
     selectedCategoryId: Int?,
+    isLoading: Boolean,
+    isError: Boolean,
+    onRetryClick: () -> Unit,
     onCategorySelected: (Int?) -> Unit,
     onProjectClick: (Int) -> Unit,
     onSearchClick: () -> Unit,
@@ -62,7 +67,6 @@ fun ProjectsScreen(
                 onClick = onSearchClick
             )
         }
-
         CategoryFilterChips(
             categories = categories,
             selectedCategoryId = selectedCategoryId,
@@ -70,21 +74,24 @@ fun ProjectsScreen(
             modifier = Modifier.padding(vertical = 16.dp),
         )
 
-        if (projects.isEmpty()) {
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth(),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = stringResource(R.string.no_projects_in_category),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        } else {
-            LazyColumn(
+        val contentModifier = Modifier
+            .weight(1f)
+            .fillMaxWidth()
+
+        when {
+            isLoading -> LoadingView(contentModifier)
+            isError -> ErrorView(
+                message = stringResource(R.string.error_generic),
+                onRetryClick = onRetryClick,
+                modifier = contentModifier,
+            )
+
+            projects.isEmpty() -> EmptyView(
+                message = stringResource(R.string.no_projects_in_category),
+                modifier = contentModifier,
+            )
+
+            else -> LazyColumn(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 contentPadding = PaddingValues(horizontal = 20.dp, vertical = 4.dp),
@@ -165,7 +172,10 @@ private fun ProjectsScreenPreview() {
             projects = projects,
             onCategorySelected = {},
             selectedCategoryId = null,
-            categories = categories
+            categories = categories,
+            isLoading = false,
+            isError = false,
+            onRetryClick = {}
         )
     }
 }

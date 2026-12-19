@@ -40,9 +40,14 @@ fun DonationSheetContent(
     onAnonymousChange: (Boolean) -> Unit,
     onMethodSelected: (PaymentMethod) -> Unit,
     onCopyNumberClick: () -> Unit,
+    onPickReceiptClick: () -> Unit,
+    onRemoveReceiptClick: () -> Unit,
     onSendReceiptClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+
+    val methodName = stringResource(state.selectedMethod.label)
+
     Column(
         modifier = modifier
             .verticalScroll(rememberScrollState())
@@ -107,11 +112,25 @@ fun DonationSheetContent(
             }
         }
 
+        val methodName = stringResource(state.selectedMethod.label)
+
         TransferNumberCard(
+            summary = stringResource(
+                if (state.isMonthly) R.string.transfer_summary_monthly else R.string.transfer_summary,
+                state.amount,
+                methodName,
+            ),
             number = WALLET_NUMBER,
             onCopyClick = onCopyNumberClick
         )
-        SendReceiptSection(onSendReceiptClick = onSendReceiptClick)
+        SendReceiptSection(
+            status = state.receiptStatus,
+            enabled = state.canSendReceipt,
+            sentSummary = stringResource(R.string.receipt_sent_summary, state.amount, methodName),
+            onPickClick = onPickReceiptClick,
+            onRemoveClick = onRemoveReceiptClick,
+            onSendClick = onSendReceiptClick,
+        )
     }
 }
 
@@ -127,6 +146,8 @@ fun DonationSheet(
     onAnonymousChange: (Boolean) -> Unit,
     onMethodSelected: (PaymentMethod) -> Unit,
     onCopyNumberClick: () -> Unit,
+    onPickReceiptClick: () -> Unit,
+    onRemoveReceiptClick: () -> Unit,
     onSendReceiptClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -148,7 +169,9 @@ fun DonationSheet(
             onAnonymousChange = onAnonymousChange,
             onMethodSelected = onMethodSelected,
             onCopyNumberClick = onCopyNumberClick,
-            onSendReceiptClick = onSendReceiptClick
+            onSendReceiptClick = onSendReceiptClick,
+            onPickReceiptClick = onPickReceiptClick,
+            onRemoveReceiptClick = onRemoveReceiptClick
         )
     }
 }
@@ -167,7 +190,9 @@ private fun DonationSheetContentPreview() {
             onAnonymousChange = {},
             onMethodSelected = {},
             onCopyNumberClick = {},
-            onSendReceiptClick = {}
+            onSendReceiptClick = {},
+            onPickReceiptClick = {},
+            onRemoveReceiptClick = {}
         )
     }
 }

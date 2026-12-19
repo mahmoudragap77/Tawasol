@@ -25,6 +25,7 @@ import com.nawa.tawasol.ui.theme.TawasolTheme
 
 @Composable
 fun TransferNumberCard(
+    summary: String,
     number: String,
     onCopyClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -42,6 +43,12 @@ fun TransferNumberCard(
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Column {
+            Text(
+                text = summary,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = colors.primary
+            )
             Text(
                 text = stringResource(R.string.transfer_to_number),
                 style = MaterialTheme.typography.labelMedium,
@@ -74,6 +81,7 @@ fun TransferNumberCard(
 private fun TransferNumberCardPreview() {
     TawasolTheme {
         TransferNumberCard(
+            summary = "حوّل 100 ج.م عبر فودافون كاش",
             number = "01011121221",
             onCopyClick = {}
         )

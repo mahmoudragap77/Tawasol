@@ -22,6 +22,9 @@ fun ProjectsScreenRoute(
         onCategorySelected = viewModel::onCategorySelected,
         onProjectClick = onProjectClick,
         onSearchClick = { /* TODO: search */ },
-        modifier = modifier.fillMaxSize()
+        modifier = modifier.fillMaxSize(),
+        isLoading = state.isLoading,
+        isError = state.isError,
+        onRetryClick = viewModel::onRetry,
     )
 }
