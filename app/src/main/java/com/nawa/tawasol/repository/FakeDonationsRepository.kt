@@ -4,8 +4,11 @@ import com.nawa.tawasol.data.Donation
 import com.nawa.tawasol.data.DonationStatus
 import com.nawa.tawasol.data.MonthlySponsorship
 import com.nawa.tawasol.data.PaymentMethod
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
+import java.io.IOException
 
 class FakeDonationsRepository : DonationsRepository {
 
@@ -38,7 +41,13 @@ class FakeDonationsRepository : DonationsRepository {
         nextDate = "1 يناير 2027",
     )
 
-    override fun getDonations(): Flow<List<Donation>> = flowOf(donations)
+    private  val SIMULATE_ERROR = false //  true عشان تجرّب شاشة الخطأ
+
+    override fun getDonations(): Flow<List<Donation>> = flow {
+        delay(800)
+        if (SIMULATE_ERROR) throw IOException("fake network error")
+        emit(donations)
+    }
 
     override fun getActiveSponsorship(): Flow<MonthlySponsorship?> = flowOf(sponsorship)
 }

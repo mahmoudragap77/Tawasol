@@ -8,8 +8,8 @@ import com.nawa.tawasol.data.categories
 data class ProjectsUiState(
     val projects: List<Project> = emptyList(),
     val selectedCategoryId: Int? = null,
-    val isLoading: Boolean = false,
-    val errorMessage: String? = null,
+    val isLoading: Boolean = true,
+    val isError: Boolean = false,
 ) {
     val visibleProjects: List<Project>
         get() = selectedCategoryId?.let { id ->

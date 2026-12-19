@@ -1,8 +1,11 @@
 package com.nawa.tawasol.screens
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
@@ -22,6 +25,9 @@ import com.nawa.tawasol.components.ActiveSponsorshipCard
 import com.nawa.tawasol.components.DonationCard
 import com.nawa.tawasol.components.DonationFilterChips
 import com.nawa.tawasol.components.DonationsSummaryCard
+import com.nawa.tawasol.components.EmptyView
+import com.nawa.tawasol.components.ErrorView
+import com.nawa.tawasol.components.LoadingView
 import com.nawa.tawasol.data.Donation
 import com.nawa.tawasol.data.DonationStatus
 import com.nawa.tawasol.data.MonthlySponsorship
@@ -32,6 +38,53 @@ import com.nawa.tawasol.ui.theme.TawasolTheme
 
 @Composable
 fun MyDonationsScreen(
+    uiState: MyDonationsUiState,
+    onFilterSelected: (DonationFilter) -> Unit,
+    onStopSponsorshipClick: () -> Unit,
+    onReceiptClick: (Donation) -> Unit,
+    onDonateAgainClick: (Donation) -> Unit,
+    onRetryClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val showContent = !uiState.isLoading && !uiState.isError && uiState.donations.isNotEmpty()
+
+    if (showContent) {
+        MyDonationsContent(
+            uiState = uiState,
+            onFilterSelected = onFilterSelected,
+            onStopSponsorshipClick = onStopSponsorshipClick,
+            onReceiptClick = onReceiptClick,
+            onDonateAgainClick = onDonateAgainClick,
+            modifier = modifier,
+        )
+    } else {
+        Column(modifier = modifier.fillMaxSize().padding(20.dp)) {
+            Text(
+                text = stringResource(R.string.my_donations_title),
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
+            )
+            val stateModifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+            when {
+                uiState.isLoading -> LoadingView(stateModifier)
+                uiState.isError -> ErrorView(
+                    message = stringResource(R.string.error_generic),
+                    onRetryClick = onRetryClick,
+                    modifier = stateModifier,
+                )
+                else -> EmptyView(
+                    message = stringResource(R.string.no_donations_yet),
+                    modifier = stateModifier,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun MyDonationsContent(
     uiState: MyDonationsUiState,
     onFilterSelected: (DonationFilter) -> Unit,
     onStopSponsorshipClick: () -> Unit,
@@ -116,6 +169,7 @@ private fun MyDonationsScreenPreview() {
             onStopSponsorshipClick = {},
             onReceiptClick = {},
             onDonateAgainClick = {},
+            onRetryClick={},
         )
     }
 }

@@ -9,7 +9,9 @@ import com.nawa.tawasol.data.MonthlySponsorship
 data class MyDonationsUiState(
     val donations: List<Donation> = emptyList(),
     val activeSponsorship: MonthlySponsorship? = null,
-    val selectedFilter: DonationFilter = DonationFilter.ALL
+    val selectedFilter: DonationFilter = DonationFilter.ALL,
+    val isLoading: Boolean = true,
+    val isError: Boolean = false,
 ) {
     val totalAmount: Int
         get() = donations.sumOf { it.amount }

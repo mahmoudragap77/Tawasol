@@ -20,6 +20,7 @@ fun MyDonationsRoute(
         onStopSponsorshipClick = { /* TODO: stop sponsorship */ },
         onReceiptClick = { /* TODO: open receipt PDF */ },
         onDonateAgainClick = { /* TODO: open donation sheet for this project */ },
+        onRetryClick = viewModel::onRetry,
         modifier = modifier,
     )
 }
