@@ -169,4 +169,20 @@
     <string name="my_donations_tab">My Impact</string>
     <string name="my_donations_title">My Impact</string>
 
+    <string name="number_copied">Number copied</string>
+    <string name="receipt_picked">Receipt image selected</string>
+    <string name="receipt_change">Change</string>
+    <string name="receipt_remove">Remove</string>
+    <string name="receipt_send_now">Send receipt</string>
+    <string name="receipt_sending">Sending…</string>
+    <string name="receipt_sent_title">We got your receipt</string>
+    <string name="receipt_sent_body">We will review your donation and confirm it in your notifications.</string>
+
+    <string name="transfer_summary">Transfer EGP %1$d via %2$s</string>
+    <string name="transfer_summary_monthly">Transfer EGP %1$d monthly via %2$s</string>
+    <string name="receipt_sent_summary">Donation of EGP %1$d via %2$s</string>
+
+    <string name="retry">Try again</string>
+    <string name="error_generic">Something went wrong. Check your connection and try again.</string>
+    <string name="no_donations_yet">No donations yet. Your first donation will appear here.</string>
 </resources>

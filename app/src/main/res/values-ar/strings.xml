@@ -172,5 +172,20 @@
     <string name="my_donations_tab">أثري</string>
     <string name="my_donations_title">أثري</string>
 
+    <string name="number_copied">تم نسخ الرقم</string>
+    <string name="receipt_picked">تم اختيار صورة الإيصال</string>
+    <string name="receipt_change">تغيير</string>
+    <string name="receipt_remove">إزالة</string>
+    <string name="receipt_send_now">إرسال الإيصال</string>
+    <string name="receipt_sending">جاري الإرسال…</string>
+    <string name="receipt_sent_title">وصلنا إيصالك</string>
+    <string name="receipt_sent_body">هنراجع تبرعك ونبعتلك تأكيد في الإشعارات. جزاك الله خيراً.</string>
 
+    <string name="transfer_summary">حوّل %1$d ج.م عبر %2$s</string>
+    <string name="transfer_summary_monthly">حوّل %1$d ج.م شهرياً عبر %2$s</string>
+    <string name="receipt_sent_summary">تبرع بقيمة %1$d ج.م عبر %2$s</string>
+
+    <string name="retry">حاول مرة أخرى</string>
+    <string name="error_generic">حصلت مشكلة في التحميل. اتأكد من الإنترنت وجرّب تاني.</string>
+    <string name="no_donations_yet">لسه ما تبرعتش. أول تبرع ليك هيظهر هنا.</string>
 </resources>
