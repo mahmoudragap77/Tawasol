@@ -145,7 +145,6 @@ private fun TabItem(
 private val previewTabs = listOf(
     BottomTabs.Home,
     BottomTabs.Projects,
-    BottomTabs.Donate,
     BottomTabs.MyDonation,
     BottomTabs.More,
 )

@@ -9,8 +9,6 @@ data object HomeKey : NavKey
 @Serializable
 data class ProjectsKey(val categoryId: Int? = null) : NavKey
 
-@Serializable
-data object DonateKey : NavKey
 
 @Serializable
 data object AboutKey : NavKey

@@ -16,7 +16,6 @@ import androidx.navigation3.ui.NavDisplay
 import com.nawa.tawasol.data.ZAKAT_CALCULATOR_ID
 import com.nawa.tawasol.data.projects
 import com.nawa.tawasol.screens.AboutScreenRoute
-import com.nawa.tawasol.screens.DonateScreen
 import com.nawa.tawasol.screens.HomeScreenRoute
 import com.nawa.tawasol.screens.MoreScreenRoute
 import com.nawa.tawasol.screens.MyDonationsRoute
@@ -61,9 +60,7 @@ fun AppNav(modifier: Modifier = Modifier) {
                     )
                 }
             }
-            entry<DonateKey>(metadata = noTransition) {
-                MainScaffold(BottomTabs.Donate, onTabSelected) { DonateScreen() }
-            }
+
             entry<ProjectsKey>(metadata = noTransition) { key ->
                 MainScaffold(BottomTabs.Projects, onTabSelected) {
                     ProjectsScreenRoute(
