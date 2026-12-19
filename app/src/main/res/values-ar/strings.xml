@@ -188,4 +188,15 @@
     <string name="retry">حاول مرة أخرى</string>
     <string name="error_generic">حصلت مشكلة في التحميل. اتأكد من الإنترنت وجرّب تاني.</string>
     <string name="no_donations_yet">لسه ما تبرعتش. أول تبرع ليك هيظهر هنا.</string>
+
+    <string name="notifications_today">اليوم</string>
+    <string name="notifications_older">أقدم</string>
+    <string name="notifications_empty">مفيش إشعارات دلوقتي</string>
+    <string name="notif_donation_confirmed_title">تم تأكيد تبرعك</string>
+    <string name="notif_donation_confirmed_body">إيصال رقم 1024 جاهز للتحميل.</string>
+    <string name="notif_charity_update_title">تحديث من كفالة الأيتام</string>
+    <string name="notif_charity_update_body">تحديث عام من الجمعية، دون أسماء المستفيدين.</string>
+    <string name="notif_monthly_title">تذكير بالكفالة الشهرية</string>
+    <string name="notif_monthly_body">موعد كفالتك الشهرية قرب.</string>
+
 </resources>

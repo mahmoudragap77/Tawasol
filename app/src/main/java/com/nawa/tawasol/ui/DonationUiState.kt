@@ -14,7 +14,7 @@ data class DonationUiState(
     val selectedMethod: PaymentMethod = PaymentMethod.VODAFONE_CASH,
     val receiptUri: Uri? = null,
     val receiptStatus: ReceiptStatus = ReceiptStatus.Idle,
-){
+) {
     val amount: Int
         get() = customAmount.toIntOrNull()?.takeIf { it > 0 } ?: selectedAmount
 

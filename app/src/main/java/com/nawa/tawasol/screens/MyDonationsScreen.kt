@@ -58,7 +58,9 @@ fun MyDonationsScreen(
             modifier = modifier,
         )
     } else {
-        Column(modifier = modifier.fillMaxSize().padding(20.dp)) {
+        Column(modifier = modifier
+            .fillMaxSize()
+            .padding(20.dp)) {
             Text(
                 text = stringResource(R.string.my_donations_title),
                 style = MaterialTheme.typography.headlineSmall,
@@ -74,6 +76,7 @@ fun MyDonationsScreen(
                     onRetryClick = onRetryClick,
                     modifier = stateModifier,
                 )
+
                 else -> EmptyView(
                     message = stringResource(R.string.no_donations_yet),
                     modifier = stateModifier,
@@ -169,7 +172,7 @@ private fun MyDonationsScreenPreview() {
             onStopSponsorshipClick = {},
             onReceiptClick = {},
             onDonateAgainClick = {},
-            onRetryClick={},
+            onRetryClick = {},
         )
     }
 }

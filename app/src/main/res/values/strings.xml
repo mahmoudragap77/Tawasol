@@ -185,4 +185,13 @@
     <string name="retry">Try again</string>
     <string name="error_generic">Something went wrong. Check your connection and try again.</string>
     <string name="no_donations_yet">No donations yet. Your first donation will appear here.</string>
+    <string name="notifications_today">Today</string>
+    <string name="notifications_older">Earlier</string>
+    <string name="notifications_empty">No notifications yet</string>
+    <string name="notif_donation_confirmed_title">Your donation is confirmed</string>
+    <string name="notif_donation_confirmed_body">Receipt no. 1024 is ready to download.</string>
+    <string name="notif_charity_update_title">Orphan sponsorship update</string>
+    <string name="notif_charity_update_body">A general update from the charity, with no beneficiary names.</string>
+    <string name="notif_monthly_title">Monthly sponsorship reminder</string>
+    <string name="notif_monthly_body">Your monthly sponsorship is due soon.</string>
 </resources>

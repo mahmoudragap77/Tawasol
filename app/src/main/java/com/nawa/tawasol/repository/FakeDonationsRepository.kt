@@ -41,7 +41,7 @@ class FakeDonationsRepository : DonationsRepository {
         nextDate = "1 يناير 2027",
     )
 
-    private  val SIMULATE_ERROR = false //  true عشان تجرّب شاشة الخطأ
+    private val SIMULATE_ERROR = false //  true عشان تجرّب شاشة الخطأ
 
     override fun getDonations(): Flow<List<Donation>> = flow {
         delay(800)

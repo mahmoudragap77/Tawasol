@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import com.nawa.tawasol.R
 import com.nawa.tawasol.ui.ReceiptStatus
 import com.nawa.tawasol.ui.theme.TawasolTheme
+
 @Composable
 fun SendReceiptSection(
     status: ReceiptStatus,

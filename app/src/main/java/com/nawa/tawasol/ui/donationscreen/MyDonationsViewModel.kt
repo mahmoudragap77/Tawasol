@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+
 class MyDonationsViewModel(
     private val repository: DonationsRepository = FakeDonationsRepository()
 ) : ViewModel() {

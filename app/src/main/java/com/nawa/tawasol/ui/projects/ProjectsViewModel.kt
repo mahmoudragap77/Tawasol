@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+
 class ProjectsViewModel(
     initialCategoryId: Int? = null,
     private val projectsRepository: ProjectsRepository = FakeProjectsRepository()

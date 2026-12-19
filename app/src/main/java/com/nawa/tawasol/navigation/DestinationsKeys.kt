@@ -21,3 +21,6 @@ data object MyDonationsKey : NavKey
 
 @Serializable
 data object MoreKey : NavKey
+
+@Serializable
+data object NotificationsKey : NavKey
